@@ -1,0 +1,63 @@
+# HKHAANNS iOS: builds an unsigned .ipa on a GitHub macOS runner.
+# Install it with Sideloadly / AltStore using a free Apple ID (they sign it on the way).
+name: iOS build
+
+on:
+  push:
+    branches: [ios]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Xcode
+        run: |
+          sudo xcode-select -s /Applications/Xcode_16.4.app 2>/dev/null || true
+          xcodebuild -version
+
+      - name: Generate Xcode project
+        run: |
+          brew install xcodegen
+          xcodegen generate
+
+      - name: Build (unsigned)
+        run: |
+          set -o pipefail
+          xcodebuild -project HKHAANNS.xcodeproj -target HKHAANNS \
+            -configuration Release -sdk iphoneos \
+            SYMROOT="$PWD/build" \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            build | tee build.log | grep -E "error:|warning: unre|BUILD" || true
+          test -d build/Release-iphoneos/HKHAANNS.app
+
+      - name: Package .ipa
+        run: |
+          mkdir -p Payload
+          cp -R build/Release-iphoneos/HKHAANNS.app Payload/
+          zip -qry HKHAANNS.ipa Payload
+          ls -la HKHAANNS.ipa
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: HKHAANNS-ipa
+          path: HKHAANNS.ipa
+
+      - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VER=$(grep MARKETING_VERSION project.yml | head -1 | sed 's/.*"\(.*\)".*/\1/')
+          TAG="ios-v${VER}-b${{ github.run_number }}"
+          gh release create "$TAG" HKHAANNS.ipa --target ios --prerelease --title "HKHAANNS iOS ${VER} (derleme ${{ github.run_number }})" \
+            --notes "Sideloadly ile kurun: HKHAANNS.ipa dosyasını indirip Sideloadly'ye sürükleyin, Apple ID girip Start'a basın."
+
+      - name: Show errors
+        if: failure()
+        run: grep -E "error:" -A3 build.log | head -80 || true

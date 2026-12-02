@@ -1,0 +1,64 @@
+import SwiftUI
+import AVFoundation
+
+@main
+struct HKHAANNSApp: App {
+    @UIApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
+    @StateObject private var store = Store.shared
+    @AppStorage("theme") private var theme = 0
+
+    var body: some Scene {
+        WindowGroup {
+            RootView()
+                .environmentObject(store)
+                .environment(\.hk, HKPalette.at(theme))
+                .preferredColorScheme(.dark)
+                .tint(HKPalette.at(theme).accent)
+        }
+    }
+}
+
+final class AppDelegate: NSObject, UIApplicationDelegate {
+    /// Orientations the app allows right now (the player narrows it for "Hep yatay / Hep dikey").
+    static var orientationLock: UIInterfaceOrientationMask = .allButUpsideDown
+
+    func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
+        try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .moviePlayback)
+        return true
+    }
+
+    func application(_ application: UIApplication, supportedInterfaceOrientationsFor window: UIWindow?) -> UIInterfaceOrientationMask {
+        AppDelegate.orientationLock
+    }
+}
+
+@MainActor
+enum Orientation {
+    /// 0 otomatik, 1 hep yatay, 2 hep dikey.
+    static func apply(_ mode: Int) {
+        let mask: UIInterfaceOrientationMask
+        switch mode {
+        case 1: mask = .landscape
+        case 2: mask = .portrait
+        default: mask = UIDevice.current.userInterfaceIdiom == .pad ? .all : .allButUpsideDown
+        }
+        set(mask)
+    }
+
+    static func set(_ mask: UIInterfaceOrientationMask) {
+        AppDelegate.orientationLock = mask
+        guard let scene = UIApplication.shared.connectedScenes.compactMap({ $0 as? UIWindowScene }).first else { return }
+        scene.requestGeometryUpdate(.iOS(interfaceOrientations: mask)) { _ in }
+        scene.windows.first?.rootViewController?.setNeedsUpdateOfSupportedInterfaceOrientations()
+    }
+
+    static var isLandscape: Bool {
+        let s = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first
+        return s?.interfaceOrientation.isLandscape ?? false
+    }
+
+    /// The ⟳ button: flip between portrait and landscape right now.
+    static func flip() {
+        set(isLandscape ? .portrait : .landscape)
+    }
+}
