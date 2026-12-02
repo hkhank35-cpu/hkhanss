@@ -1,7 +1,7 @@
 {
-    "versionCode":  7,
-    "versionName":  "4.1.0",
-    "apk":  "HKHAANNS-v4.1.0.apk",
-    "sha256":  "c23a887e603dc36dcd45e58e00cde901f6ace7bf26f030678c3efd7d7d83f956",
-    "notes":  "v4.1: Canli yayini durdur/geri sar, kayit, gol bildirimi, favori takim, TV rehberi, profiller ve cocuk kilidi, film detay sayfasi, izleme listesi, akilli ve sesli arama, PiP, altyazi arama, kanal sagligi, ana ekran kisayolu, yedekleme, telefon kumanda"
+    "versionCode":  8,
+    "versionName":  "5.0.0",
+    "apk":  "HKHAANNS-v5.0.0.apk",
+    "sha256":  "e4828ff92bfe51b7ec319f314cf0090bb1e19c1cb6ad56c8e8d6b569c50418fc",
+    "notes":  "v5.0 premium tema ve düzeltmeler"
 }
