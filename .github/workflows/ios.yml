@@ -53,7 +53,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          VER=$(grep MARKETING_VERSION project.yml | head -1 | sed 's/.*"\(.*\)".*/\1/')
+          VER=$(grep "MARKETING_VERSION: \"" project.yml | head -1 | sed 's/.*"\(.*\)".*/\1/')
           TAG="ios-v${VER}-b${{ github.run_number }}"
           gh release create "$TAG" HKHAANNS.ipa --target ios --prerelease --title "HKHAANNS iOS ${VER} (derleme ${{ github.run_number }})" \
             --notes "Sideloadly ile kurun: HKHAANNS.ipa dosyasını indirip Sideloadly'ye sürükleyin, Apple ID girip Start'a basın."
