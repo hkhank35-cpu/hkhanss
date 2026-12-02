@@ -1,7 +1,7 @@
 {
-    "versionCode":  8,
-    "versionName":  "5.0.0",
-    "apk":  "HKHAANNS-v5.0.0.apk",
-    "sha256":  "e4828ff92bfe51b7ec319f314cf0090bb1e19c1cb6ad56c8e8d6b569c50418fc",
-    "notes":  "v5.0 premium tema ve düzeltmeler"
+    "versionCode":  9,
+    "versionName":  "5.0.1",
+    "apk":  "HKHAANNS-v5.0.1.apk",
+    "sha256":  "da6f5a7b84b4bba427f510e2c6b5b992f90d8f4ed96635c57e46373696a815d5",
+    "notes":  "v5.0.1: premium tema ve düzeltmeler (yeniden derleme)"
 }
