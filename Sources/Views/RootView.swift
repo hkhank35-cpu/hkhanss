@@ -106,12 +106,20 @@ struct WelcomeView: View {
             RadialGradient(colors: [hk.accent.opacity(0.25), .clear], center: .top, startRadius: 10, endRadius: 420).ignoresSafeArea()
             VStack(spacing: 22) {
                 Spacer()
-                Image(systemName: "play.tv.fill").font(.system(size: 64)).foregroundStyle(hk.gradient)
-                Text("HKHAANNS").font(hk.f(34, .bold)).foregroundColor(.white)
+                Image("Emblem").resizable().scaledToFit().frame(width: 170, height: 170)
+                    .shadow(color: Color(red: 0.91, green: 0.78, blue: 0.43).opacity(0.35), radius: 24)
+                Text("GÖKTÜRKSS").font(.system(size: 36, weight: .bold, design: .serif))
+                    .foregroundStyle(LinearGradient(colors: [Color(red: 1, green: 0.95, blue: 0.75), Color(red: 0.89, green: 0.73, blue: 0.35), Color(red: 0.61, green: 0.42, blue: 0.1)], startPoint: .top, endPoint: .bottom))
+                Text("IPTV PLAYER").font(hk.f(14, .semibold)).tracking(6).foregroundColor(hk.dim)
                 Text("Başlamak için M3U listenizi veya Xtream hesabınızı ekleyin.")
                     .font(hk.f(16)).foregroundColor(hk.dim).multilineTextAlignment(.center)
                 Spacer()
                 GradientButton(title: "Liste Ekle", icon: "plus") { adding = true }
+                NavigationLink { LiveView(kind: .radio) } label: {
+                    Label("341 Türk Radyosunu Dinle", systemImage: "radio.fill").font(hk.f(16, .semibold)).foregroundColor(.white)
+                        .frame(maxWidth: .infinity).padding(.vertical, 14)
+                        .background(RoundedRectangle(cornerRadius: 14).stroke(Color.white.opacity(0.25)))
+                }
             }
             .padding(28)
         }

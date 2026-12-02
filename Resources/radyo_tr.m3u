@@ -1,0 +1,683 @@
+#EXTM3U
+#EXTINF:-1 tvg-id="radiotr-damarturk-fm" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/damarturk-fm.webp" group-title="Türk Radyoları · Arabesk" radio="true",DamarTürk FM
+https://live.radyositesihazir.com/7000/stream
+#EXTINF:-1 tvg-id="radiotr-kral-pop-radyo" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/kral-pop-radyo.webp" group-title="Türk Radyoları · Türkçe Pop" radio="true",Kral Pop Radyo
+https://dygedge.radyotvonline.net/kralpop/playlist.m3u8
+#EXTINF:-1 tvg-id="radiotr-kral-fm" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/kral-fm.webp" group-title="Türk Radyoları · Arabesk" radio="true",Kral FM
+https://dygedge2.radyotvonline.net/kralfm/playlist.m3u8
+#EXTINF:-1 tvg-id="radiotr-powerturk-fm" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/powerturk-fm.webp" group-title="Türk Radyoları · Türkçe Pop" radio="true",PowerTürk FM
+https://live.powerapp.com.tr/powerturk/abr/playlist.m3u8
+#EXTINF:-1 tvg-id="radiotr-radyo-7" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radyo-7.webp" group-title="Türk Radyoları · Türkçe Pop" radio="true",Radyo 7
+https://moondigitaledge.radyotvonline.net/radyo7/playlist.m3u8
+#EXTINF:-1 tvg-id="radiotr-super-fm" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/super-fm.webp" group-title="Türk Radyoları · Türkçe Pop" radio="true",Süper FM
+https://playerservices.streamtheworld.com/api/livestream-redirect/SUPER_FM_SC
+#EXTINF:-1 tvg-id="radiotr-baba-radyo" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/baba-radyo.webp" group-title="Türk Radyoları · Türk Sanat Müziği" radio="true",Baba Radyo
+https://officialbabaradyo.radyotvonline.net/babaofficial
+#EXTINF:-1 tvg-id="radiotr-slowturk" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/slowturk.webp" group-title="Türk Radyoları · Slow" radio="true",SlowTürk
+https://stream.radyotvonline.net/hls/play/slowturk.m3u8
+#EXTINF:-1 tvg-id="radiotr-radyo-seymen" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radyo-seymen.webp" group-title="Türk Radyoları · Türk Halk Müziği" radio="true",Radyo Seymen
+https://yayin.radyoseymen.com.tr:1070/stream
+#EXTINF:-1 tvg-id="radiotr-virgin-radio-turkiye" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/virgin-radio-turkiye.webp" group-title="Türk Radyoları · Rap" radio="true",Virgin Radio Türkiye
+https://playerservices.streamtheworld.com/api/livestream-redirect/VIRGIN_RADIO_SC
+#EXTINF:-1 tvg-id="radiotr-alem-fm" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/alem-fm.webp" group-title="Türk Radyoları · Türkçe Pop" radio="true",Alem FM
+https://alemfm.radyotvonline.net/alemfmaac
+#EXTINF:-1 tvg-id="radiotr-arabesk-damar-fm" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/arabesk-damar-fm.webp" group-title="Türk Radyoları · Arabesk" radio="true",Arabesk Damar Fm
+https://arabeskdamarfm.kesintisizyayin.com/9306/stream
+#EXTINF:-1 tvg-id="radiotr-radyo-45-lik" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radyo-45-lik.webp" group-title="Türk Radyoları · Nostalji" radio="true",Radyo 45'lik
+https://stream.radyo45lik.com:4545/stream
+#EXTINF:-1 tvg-id="radiotr-kalp-fm" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/kalp-fm.webp" group-title="Türk Radyoları · Arabesk" radio="true",Kalp FM
+https://yayin.kalpfm.com:8080/stream
+#EXTINF:-1 tvg-id="radiotr-gonul-turkuleri" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/gonul-turkuleri.webp" group-title="Türk Radyoları · Türk Halk Müziği" radio="true",Gönül Türküleri
+https://playerservices.streamtheworld.com/api/livestream-redirect/GONUL_TURKULERI_SC
+#EXTINF:-1 tvg-id="radiotr-kafa-radyo" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/kafa-radyo.webp" group-title="Türk Radyoları · Haber" radio="true",Kafa Radyo
+https://moondigitaledge2.radyotvonline.net/kafaradyo/playlist.m3u8
+#EXTINF:-1 tvg-id="radiotr-arabeskin-merkezi-fm" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/arabeskin-merkezi-fm.webp" group-title="Türk Radyoları · Arabesk" radio="true",Arabeskin Merkezi FM
+https://canli.arabeskinmerkezi.com/9180/stream
+#EXTINF:-1 tvg-id="radiotr-trt-turku" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/trt-turku.webp" group-title="Türk Radyoları · Türk Halk Müziği" radio="true",TRT Türkü
+https://rd-trtturku.medya.trt.com.tr/master.m3u8
+#EXTINF:-1 tvg-id="radiotr-best-fm" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/best-fm.webp" group-title="Türk Radyoları · Türkçe Pop" radio="true",Best FM
+https://ssldyg.radyotvonline.com/best/bestfm.stream/playlist.m3u8
+#EXTINF:-1 tvg-id="radiotr-park-fm" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/park-fm.webp" group-title="Türk Radyoları · Arabesk" radio="true",Park FM
+https://stream.netradyom.com/listen/parkfm/radio.mp3
+#EXTINF:-1 tvg-id="radiotr-ask-fm" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/ask-fm.webp" group-title="Türk Radyoları · Arabesk" radio="true",Aşk FM
+https://stream.netradyom.com/listen/askfm1/radio.mp3
+#EXTINF:-1 tvg-id="radiotr-a-haber-radyo" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/a-haber-radyo.webp" group-title="Türk Radyoları · Haber" radio="true",A Haber Radyo
+https://trkvz-radyolar.ercdn.net/ahaberradyo/playlist.m3u8
+#EXTINF:-1 tvg-id="radiotr-radyo-ekin-94-4" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radyo-ekin-94-4.webp" group-title="Türk Radyoları · Türk Halk Müziği" radio="true",Radyo Ekin 94.4
+https://yayin.turkhosted.com/6006/stream
+#EXTINF:-1 tvg-id="radiotr-show-90-lar" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/show-90-lar.webp" group-title="Türk Radyoları · Nostalji" radio="true",Show 90'lar
+https://ssl4.radyotvonline.com/radyohome/90lar.stream_aac/playlist.m3u8
+#EXTINF:-1 tvg-id="radiotr-show-radyo" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/show-radyo.webp" group-title="Türk Radyoları · Türkçe Pop" radio="true",Show Radyo
+https://edge1.radyotvonline.net/shoutcast/play/showradyo
+#EXTINF:-1 tvg-id="radiotr-power-pop" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/power-pop.webp" group-title="Türk Radyoları · Yabancı Hit" radio="true",Power POP
+https://live.powerapp.com.tr/powerpop/abr/playlist.m3u8
+#EXTINF:-1 tvg-id="radiotr-cnn-turk-radyo" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/cnn-turk-radyo.webp" group-title="Türk Radyoları · Haber" radio="true",CNN Türk Radyo
+https://moondigitaledge2.radyotvonline.net/cnnturk/playlist.m3u8
+#EXTINF:-1 tvg-id="radiotr-radyo-fenomen-turk" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radyo-fenomen-turk.webp" group-title="Türk Radyoları · Türkçe Pop" radio="true",Radyo Fenomen Türk
+https://live.radyofenomen.com/fenomenturk/abr/playlist.m3u8
+#EXTINF:-1 tvg-id="radiotr-radyo-turkuvaz" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radyo-turkuvaz.webp" group-title="Türk Radyoları · Türkçe Pop" radio="true",Radyo Turkuvaz
+https://trkvz-radyolar.ercdn.net/radyoturkuvaz/playlist.m3u8
+#EXTINF:-1 tvg-id="radiotr-metro-fm" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/metro-fm.webp" group-title="Türk Radyoları · Yabancı Hit" radio="true",Metro FM
+https://playerservices.streamtheworld.com/api/livestream-redirect/METRO_FM_SC
+#EXTINF:-1 tvg-id="radiotr-karadeniz-fm" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/karadeniz-fm.webp" group-title="Türk Radyoları · Yöresel" radio="true",Karadeniz FM
+https://moondigitaledge.radyotvonline.net/karadenizfm/playlist.m3u8
+#EXTINF:-1 tvg-id="radiotr-radyo-fenomen" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radyo-fenomen.webp" group-title="Türk Radyoları · Yabancı Hit" radio="true",Radyo Fenomen
+https://live.radyofenomen.com/fenomen/abr/playlist.m3u8
+#EXTINF:-1 tvg-id="radiotr-a-spor-radyo" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/a-spor-radyo.webp" group-title="Türk Radyoları · Spor" radio="true",A Spor Radyo
+https://trkvz-radyolar.ercdn.net/asporradyo/playlist.m3u8
+#EXTINF:-1 tvg-id="radiotr-trt-fm" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/trt-fm.webp" group-title="Türk Radyoları · Türkçe Pop" radio="true",TRT FM
+https://trt.radyotvonline.net/trtfm
+#EXTINF:-1 tvg-id="radiotr-radyo-home-ankara-havalari" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radyo-home-ankara-havalari.webp" group-title="Türk Radyoları · Yöresel" radio="true",Radyo Home - Ankara Havaları
+https://moondigitaledge.radyotvonline.net/ankarahavalari/playlist.m3u8
+#EXTINF:-1 tvg-id="radiotr-radyo-7-turku" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radyo-7-turku.webp" group-title="Türk Radyoları · Türk Halk Müziği" radio="true",Radyo 7 Türkü
+https://moondigitaledge2.radyotvonline.net/radyo7turku/playlist.m3u8
+#EXTINF:-1 tvg-id="radiotr-arabesk-7" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/arabesk-7.webp" group-title="Türk Radyoları · Arabesk" radio="true",Arabesk 7
+https://moondigitaledge2.radyotvonline.net/radyo7arabesk/playlist.m3u8
+#EXTINF:-1 tvg-id="radiotr-radyo-home-turkulerle-turkiye" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radyo-home-turkulerle-turkiye.webp" group-title="Türk Radyoları · Türk Halk Müziği" radio="true",Radyo Home - Türkülerle Türkiye
+https://ssl4.radyotvonline.com/radyohome/turkulerleturkiye.stream_aac/playlist.m3u8
+#EXTINF:-1 tvg-id="radiotr-arabeskland" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/arabeskland.webp" group-title="Türk Radyoları · Arabesk" radio="true",Arabeskland
+https://moondigitaledge.radyotvonline.net/arabeskland/playlist.m3u8
+#EXTINF:-1 tvg-id="radiotr-karadeniz-sesi-fm" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/karadeniz-sesi-fm.webp" group-title="Türk Radyoları · Yöresel" radio="true",Karadeniz Sesi Fm
+https://radyo3.okeylisans.com:8008/stream
+#EXTINF:-1 tvg-id="radiotr-radyo-alaturka" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radyo-alaturka.webp" group-title="Türk Radyoları · Türk Sanat Müziği" radio="true",Radyo Alaturka
+https://yayin.jumboserver.net:9100/stream
+#EXTINF:-1 tvg-id="radiotr-radyo-7-ferdi-muslum-orhan" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radyo-7-ferdi-muslum-orhan.webp" group-title="Türk Radyoları · Arabesk" radio="true",Radyo 7 Ferdi Müslüm Orhan
+https://moondigitaledge2.radyotvonline.net/radyo7fmo/playlist.m3u8
+#EXTINF:-1 tvg-id="radiotr-radyo-arabesk-turk" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radyo-arabesk-turk.webp" group-title="Türk Radyoları · Arabesk" radio="true",Radyo Arabesk Türk
+https://arabeskturk.80.yayin.com.tr/stream
+#EXTINF:-1 tvg-id="radiotr-turku-radyo" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/turku-radyo.webp" group-title="Türk Radyoları · Türk Halk Müziği" radio="true",Türkü Radyo
+https://yayin.turkhosted.com/4591/stream
+#EXTINF:-1 tvg-id="radiotr-joyturk" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/joyturk.webp" group-title="Türk Radyoları · Slow" radio="true",JoyTürk
+https://playerservices.streamtheworld.com/api/livestream-redirect/JOY_TURK_SC
+#EXTINF:-1 tvg-id="radiotr-radyo-viva" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radyo-viva.webp" group-title="Türk Radyoları · Türkçe Pop" radio="true",Radyo Viva
+https://edge1.radyotvonline.net/shoutcast/play/radyoviva
+#EXTINF:-1 tvg-id="radiotr-radyo-banko" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radyo-banko.webp" group-title="Türk Radyoları · Arabesk" radio="true",Radyo Banko
+https://stream.netradyom.com/listen/radyobanko/radio.mp3
+#EXTINF:-1 tvg-id="radiotr-trt-radyo-1" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/trt-radyo-1.webp" group-title="Türk Radyoları · Haber" radio="true",TRT Radyo 1
+https://trt.radyotvonline.net/trt1
+#EXTINF:-1 tvg-id="radiotr-super2" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/super2.webp" group-title="Türk Radyoları · Türkçe Pop" radio="true",Süper2
+https://playerservices.streamtheworld.com/api/livestream-redirect/SUPER2_SC
+#EXTINF:-1 tvg-id="radiotr-radyospor" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radyospor.webp" group-title="Türk Radyoları · Spor" radio="true",Radyospor
+https://moondigitaledge.radyotvonline.net/radyospor/playlist.m3u8
+#EXTINF:-1 tvg-id="radiotr-istanbul-fm" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/istanbul-fm.webp" group-title="Türk Radyoları · Türkçe Pop" radio="true",İstanbul FM
+https://yayin.istanbulfm.com.tr/istanbulfm/playlist.m3u8
+#EXTINF:-1 tvg-id="radiotr-radyo-fenomen-karisik" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radyo-fenomen-karisik.webp" group-title="Türk Radyoları · Yabancı Hit" radio="true",Radyo Fenomen Karışık
+https://rdfenlive.mediatriple.net/fenomen/fenomenkarisik/playlist.m3u8
+#EXTINF:-1 tvg-id="radiotr-kral-turk-fm" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/kral-turk-fm.webp" group-title="Türk Radyoları · Arabesk" radio="true",Kral Türk FM
+https://live.radyositesihazir.com/8032/stream
+#EXTINF:-1 tvg-id="radiotr-efkar" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/efkar.webp" group-title="Türk Radyoları · Arabesk" radio="true",Efkar
+https://playerservices.streamtheworld.com/api/livestream-redirect/EFKAR_SC
+#EXTINF:-1 tvg-id="radiotr-power-fm" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/power-fm.webp" group-title="Türk Radyoları · Yabancı Hit" radio="true",Power FM
+https://live.powerapp.com.tr/powerfmadver/abr/playlist.m3u8
+#EXTINF:-1 tvg-id="radiotr-radyo-gol" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radyo-gol.webp" group-title="Türk Radyoları · Spor" radio="true",Radyo Gol
+https://edge1.radyotvonline.net/shoutcast/play/radyogol
+#EXTINF:-1 tvg-id="radiotr-radyo-90" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radyo-90.webp" group-title="Türk Radyoları · Nostalji" radio="true",Radyo 90
+https://live.radyo.in/9054/stream
+#EXTINF:-1 tvg-id="radiotr-haberturk-radyo" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/haberturk-radyo.webp" group-title="Türk Radyoları · Haber" radio="true",Habertürk Radyo
+https://haberturkradyo.radyotvonline.net/haberturkradyo
+#EXTINF:-1 tvg-id="radiotr-x-radio" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/x-radio.webp" group-title="Türk Radyoları · Türkçe Pop" radio="true",X Radio
+https://stream.xradio.com.tr:8770/stream
+#EXTINF:-1 tvg-id="radiotr-radyo-ozgur" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radyo-ozgur.webp" group-title="Türk Radyoları · Türkçe Pop" radio="true",Radyo Özgür
+https://radyoozgur.kesintisizyayin.com:9898/;*.nsv
+#EXTINF:-1 tvg-id="radiotr-arabesk-fm" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/arabesk-fm.webp" group-title="Türk Radyoları · Arabesk" radio="true",Arabesk FM
+https://yayin.arabeskfm.biz:8042/stream
+#EXTINF:-1 tvg-id="radiotr-dedemin-radyosu" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/dedemin-radyosu.webp" group-title="Türk Radyoları · Nostalji" radio="true",Dedemin Radyosu
+https://anadolu.liderhost.com.tr/9002/stream
+#EXTINF:-1 tvg-id="radiotr-karadenizim-fm-101-9" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/karadenizim-fm-101-9.webp" group-title="Türk Radyoları · Yöresel" radio="true",Karadenizim FM 101.9
+https://karadenizimfm.kesintisizyayin.com:9990/;
+#EXTINF:-1 tvg-id="radiotr-acs-radyosu" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/acs-radyosu.webp" group-title="Türk Radyoları · Klasik" radio="true",AÇS Radyosu
+https://ip169.ozelip.com/8312/stream
+#EXTINF:-1 tvg-id="radiotr-tutku-fm" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/tutku-fm.webp" group-title="Türk Radyoları · Türkçe Pop" radio="true",Tutku FM
+https://sslyayin.radyoyayini.com/8012/stream/
+#EXTINF:-1 tvg-id="radiotr-trt-nagme" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/trt-nagme.webp" group-title="Türk Radyoları · Türk Sanat Müziği" radio="true",TRT Nağme
+https://rd-trtnagme.medya.trt.com.tr/master.m3u8
+#EXTINF:-1 tvg-id="radiotr-vav-radyo" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/vav-radyo.webp" group-title="Türk Radyoları · Dini" radio="true",Vav Radyo
+https://trkvz-radyolar.ercdn.net/radyovav/playlist.m3u8
+#EXTINF:-1 tvg-id="radiotr-mekke-fm" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/mekke-fm.webp" group-title="Türk Radyoları · Dini" radio="true",Mekke FM
+https://radyodinle.cansuyufm.com:17175/stream
+#EXTINF:-1 tvg-id="radiotr-radyo-arabesk" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radyo-arabesk.webp" group-title="Türk Radyoları · Arabesk" radio="true",Radyo Arabesk
+https://yayin.radyoarabesk.com.tr:8000/stream
+#EXTINF:-1 tvg-id="radiotr-hayatmix" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/hayatmix.webp" group-title="Türk Radyoları · Arabesk" radio="true",HAYATMiX
+https://hayatmix.yayin.com.tr/mp3
+#EXTINF:-1 tvg-id="radiotr-radyo-pal-nostalji" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radyo-pal-nostalji.webp" group-title="Türk Radyoları · Nostalji" radio="true",Radyo Pal Nostalji
+https://moondigitaledge.radyotvonline.net/palnostalji/playlist.m3u8
+#EXTINF:-1 tvg-id="radiotr-radyo-durak" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radyo-durak.webp" group-title="Türk Radyoları · Arabesk" radio="true",Radyo Durak
+https://radyo.yayindakiler.com:8018/stream
+#EXTINF:-1 tvg-id="radiotr-radyo-arabesk-alemi" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radyo-arabesk-alemi.webp" group-title="Türk Radyoları · Arabesk" radio="true",Radyo Arabesk Alemi
+https://arabeskrd.radyotvonline.net:9025/
+#EXTINF:-1 tvg-id="radiotr-radyo-mars" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radyo-mars.webp" group-title="Türk Radyoları · Türkçe Pop" radio="true",Radyo Mars
+https://yayin.radyomadyo.com:9400/stream
+#EXTINF:-1 tvg-id="radiotr-imbat-fm" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/imbat-fm.webp" group-title="Türk Radyoları · Arabesk" radio="true",İmbat FM
+https://radyo.medyahost.com.tr/8034/stream/;
+#EXTINF:-1 tvg-id="radiotr-yon-radyo" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/yon-radyo.webp" group-title="Türk Radyoları · Türk Halk Müziği" radio="true",Yön Radyo
+https://stream.radyolarburada.com:8020/;
+#EXTINF:-1 tvg-id="radiotr-pal-fm" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/pal-fm.webp" group-title="Türk Radyoları · Arabesk" radio="true",Pal FM
+https://moondigitaledge.radyotvonline.net/palfm/playlist.m3u8
+#EXTINF:-1 tvg-id="radiotr-radyo-boombox" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radyo-boombox.webp" group-title="Türk Radyoları · Rap" radio="true",Radyo BoomBox
+https://rdfenlive.mediatriple.net/fenomen/radyoboombox/playlist.m3u8
+#EXTINF:-1 tvg-id="radiotr-diyanet-radyo" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/diyanet-radyo.webp" group-title="Türk Radyoları · Dini" radio="true",Diyanet Radyo
+https://eustr76.mediatriple.net/videoonlylive/mtikoimxnztxlive/broadcast_5e3c1171d7d2a.smil/playlist.m3u8
+#EXTINF:-1 tvg-id="radiotr-powerturk-slow" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/powerturk-slow.webp" group-title="Türk Radyoları · Slow" radio="true",PowerTürk Slow
+https://live.powerapp.com.tr/powerturkslow/abr/playlist.m3u8
+#EXTINF:-1 tvg-id="radiotr-radyo-fenomen-pop" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radyo-fenomen-pop.webp" group-title="Türk Radyoları · Türkçe Pop" radio="true",Radyo Fenomen Pop
+https://live.radyofenomen.com/fenomenpop/abr/playlist.m3u8
+#EXTINF:-1 tvg-id="radiotr-arabesk-efsane-fm" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/arabesk-efsane-fm.webp" group-title="Türk Radyoları · Arabesk" radio="true",Arabesk Efsane FM
+https://stream.zeno.fm/x5n4sfyy9nhvv
+#EXTINF:-1 tvg-id="radiotr-star-arti-fm" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/star-arti-fm.webp" group-title="Türk Radyoları · Arabesk" radio="true",Star Artı FM
+https://ritim.80.yayin.com.tr/;stream.mp3
+#EXTINF:-1 tvg-id="radiotr-radyo-piryolu" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radyo-piryolu.webp" group-title="Türk Radyoları · Türk Halk Müziği" radio="true",Radyo Piryolu
+https://radyo.yayin.com.tr:8165/stream/1/?icy=http
+#EXTINF:-1 tvg-id="radiotr-ntv-radyo" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/ntv-radyo.webp" group-title="Türk Radyoları · Haber" radio="true",NTV Radyo
+https://dygedge.radyotvonline.net/ntvradyo/playlist.m3u8
+#EXTINF:-1 tvg-id="radiotr-powerturk-dans" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/powerturk-dans.webp" group-title="Türk Radyoları · Dans" radio="true",PowerTürk Dans
+https://live.powerapp.com.tr/powerturkdans/abr/playlist.m3u8
+#EXTINF:-1 tvg-id="radiotr-radyo-avrasya-turk" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radyo-avrasya-turk.webp" group-title="Türk Radyoları · Türk Halk Müziği" radio="true",Radyo Avrasya Türk
+https://sslyayin.netyayin.net:10909/stream?icy=http
+#EXTINF:-1 tvg-id="radiotr-yol-arkadasim" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/yol-arkadasim.webp" group-title="Türk Radyoları · Türkçe Pop" radio="true",Yol Arkadaşım
+https://playerservices.streamtheworld.com/api/livestream-redirect/YOL_ARKADASIM_SC
+#EXTINF:-1 tvg-id="radiotr-joyturk-akustik" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/joyturk-akustik.webp" group-title="Türk Radyoları · Slow" radio="true",JoyTürk Akustik
+https://playerservices.streamtheworld.com/api/livestream-redirect/JOYTURK_AKUSTIK_SC
+#EXTINF:-1 tvg-id="radiotr-can-radyo" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/can-radyo.webp" group-title="Türk Radyoları · Türk Halk Müziği" radio="true",Can Radyo
+https://radyo.yayindakiler.com:3124/;
+#EXTINF:-1 tvg-id="radiotr-pal-station" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/pal-station.webp" group-title="Türk Radyoları · Yabancı Hit" radio="true",Pal Station
+https://moondigitaledge.radyotvonline.net/palstation/playlist.m3u8
+#EXTINF:-1 tvg-id="radiotr-pal-doga" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/pal-doga.webp" group-title="Türk Radyoları · Türk Halk Müziği" radio="true",Pal Doğa
+https://moondigitaledge.radyotvonline.net/paldoga/playlist.m3u8
+#EXTINF:-1 tvg-id="radiotr-diyanet-kur-an-radyo" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/diyanet-kur-an-radyo.webp" group-title="Türk Radyoları · Dini" radio="true",Diyanet Kur'an Radyo
+https://eustr76.mediatriple.net/videoonlylive/mtikoimxnztxlive/broadcast_5e3c14192aa92.smil/playlist.m3u8
+#EXTINF:-1 tvg-id="radiotr-power-dance" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/power-dance.webp" group-title="Türk Radyoları · Dans" radio="true",Power Dance
+https://live.powerapp.com.tr/powerdance/abr/playlist.m3u8
+#EXTINF:-1 tvg-id="radiotr-radyo-tatlises" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radyo-tatlises.webp" group-title="Türk Radyoları · Arabesk" radio="true",Radyo Tatlıses
+https://sslyayin.radyoyayini.com:7009/;
+#EXTINF:-1 tvg-id="radiotr-hos-mix" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/hos-mix.webp" group-title="Türk Radyoları · Dans" radio="true",HOŞ MiX
+https://anadolu.liderhost.com.tr:10871/stream
+#EXTINF:-1 tvg-id="radiotr-damardan-kalbe-fm" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/damardan-kalbe-fm.webp" group-title="Türk Radyoları · Arabesk" radio="true",Damardan Kalbe FM
+https://radyo.radyoimza.com:8060/stream
+#EXTINF:-1 tvg-id="radiotr-radyo-megasite" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radyo-megasite.webp" group-title="Türk Radyoları · Türkçe Pop" radio="true",Radyo Megasite
+https://stream.netradyom.com/listen/megasite/radio.mp3
+#EXTINF:-1 tvg-id="radiotr-istanbul-fm-slow" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/istanbul-fm-slow.webp" group-title="Türk Radyoları · Slow" radio="true",İstanbul FM Slow
+https://yayin.istanbulfm.com.tr/istanbulfm/slow/playlist.m3u8
+#EXTINF:-1 tvg-id="radiotr-gozyasi-fm" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/gozyasi-fm.webp" group-title="Türk Radyoları · Dini" radio="true",Gözyaşı FM
+https://yayin2.canliyayin.org:8700/;
+#EXTINF:-1 tvg-id="radiotr-slow-turkuler" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/slow-turkuler.webp" group-title="Türk Radyoları · Slow" radio="true",Slow Türküler
+https://akustikturkuler.radyotvonline.net:8020/akustikturkuler
+#EXTINF:-1 tvg-id="radiotr-can-radyo-nigde" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/can-radyo-nigde.webp" group-title="Türk Radyoları · Arabesk" radio="true",Can Radyo Niğde
+https://stream.turkiyeradyolari.com/8156/stream
+#EXTINF:-1 tvg-id="radiotr-radyo-turan" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radyo-turan.webp" group-title="Türk Radyoları · Türkçe Pop" radio="true",Radyo Turan
+https://anadolu.liderhost.com.tr:9444/stream
+#EXTINF:-1 tvg-id="radiotr-radyo-turkiyem" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radyo-turkiyem.webp" group-title="Türk Radyoları · Türk Halk Müziği" radio="true",Radyo Türkiyem
+https://radyo.yayindakiler.com:5254/stream
+#EXTINF:-1 tvg-id="radiotr-hamsi-fm" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/hamsi-fm.webp" group-title="Türk Radyoları · Yöresel" radio="true",Hamsi FM
+https://anadolu.liderhost.com.tr:8028/stream
+#EXTINF:-1 tvg-id="radiotr-radyo-mevlana" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radyo-mevlana.webp" group-title="Türk Radyoları · Dini" radio="true",Radyo Mevlana
+https://radyo.radyomevlana.com:9786/stream
+#EXTINF:-1 tvg-id="radiotr-bayram-fm" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/bayram-fm.webp" group-title="Türk Radyoları · Dini" radio="true",Bayram FM
+https://sslyayin.netyayin.net/3442/strem
+#EXTINF:-1 tvg-id="radiotr-karadeniz-akustik" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/karadeniz-akustik.webp" group-title="Türk Radyoları · Yöresel" radio="true",Karadeniz Akustik
+https://karadenizakustik.radyotvonline.net/stream/1/
+#EXTINF:-1 tvg-id="radiotr-turkuvaz-anadolu" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/turkuvaz-anadolu.webp" group-title="Türk Radyoları · Türk Halk Müziği" radio="true",Turkuvaz Anadolu
+https://trkvz-radyolar.ercdn.net/turkuvazanadolu/playlist.m3u8
+#EXTINF:-1 tvg-id="radiotr-altin-sarkilar" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/altin-sarkilar.webp" group-title="Türk Radyoları · Nostalji" radio="true",Altın Şarkılar
+https://moondigitalmaster.radyotvonline.net/altinsarkilar/playlist.m3u8
+#EXTINF:-1 tvg-id="radiotr-dost-fm" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/dost-fm.webp" group-title="Türk Radyoları · Dini" radio="true",Dost FM
+https://dost.stream.emsal.im/fm/5
+#EXTINF:-1 tvg-id="radiotr-akra-fm" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/akra-fm.webp" group-title="Türk Radyoları · Dini" radio="true",Akra FM
+https://cdn3.akradyo.net/akracanli2/_definst_/livestream_aac/playlist.m3u8
+#EXTINF:-1 tvg-id="radiotr-lalegul-fm" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/lalegul-fm.webp" group-title="Türk Radyoları · Dini" radio="true",Lalegül FM
+https://icecast.netmedya.net/lalegulfm
+#EXTINF:-1 tvg-id="radiotr-radyo-7-slow-hit" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radyo-7-slow-hit.webp" group-title="Türk Radyoları · Slow" radio="true",Radyo 7 Slow Hit
+https://moondigitaledge2.radyotvonline.net/radyo7slow/playlist.m3u8
+#EXTINF:-1 tvg-id="radiotr-radyo-nostaljinin-sesi" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radyo-nostaljinin-sesi.webp" group-title="Türk Radyoları · Nostalji" radio="true",Radyo Nostaljinin Sesi
+https://usa3.fastcast4u.com/proxy/nostaljininsesi?mp=/stream
+#EXTINF:-1 tvg-id="radiotr-radyo-7-kuran-meali" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radyo-7-kuran-meali.webp" group-title="Türk Radyoları · Dini" radio="true",Radyo 7 Kuran Meali
+https://ssl4.radyotvonline.com/radyohome/kuranmeal.stream_aac/playlist.m3u8
+#EXTINF:-1 tvg-id="radiotr-radyo-fenomen-2010-lar" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radyo-fenomen-2010-lar.webp" group-title="Türk Radyoları · Nostalji" radio="true",Radyo Fenomen 2010'lar
+https://rdfenlive.mediatriple.net/fenomen/fenomen2010/icecast.audio
+#EXTINF:-1 tvg-id="radiotr-radyo-d" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radyo-d.webp" group-title="Türk Radyoları · Türkçe Pop" radio="true",Radyo D
+https://moondigitaledge2.radyotvonline.net/radyod/playlist.m3u8
+#EXTINF:-1 tvg-id="radiotr-arabesk-vadisi" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/arabesk-vadisi.webp" group-title="Türk Radyoları · Arabesk" radio="true",Arabesk Vadisi
+https://arabeskv.80.yayin.com.tr/;
+#EXTINF:-1 tvg-id="radiotr-istanbul-un-sesi-radyosu" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/istanbul-un-sesi-radyosu.webp" group-title="Türk Radyoları · Türkçe Pop" radio="true",İstanbul'un Sesi Radyosu
+https://yayin.radyomadyo.com:9180/stream
+#EXTINF:-1 tvg-id="radiotr-turkuvaz-efsane" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/turkuvaz-efsane.webp" group-title="Türk Radyoları · Türkçe Pop" radio="true",Turkuvaz Efsane
+https://trkvz-radyolar.ercdn.net/turkuvazefsane/playlist.m3u8
+#EXTINF:-1 tvg-id="radiotr-biber-fm" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/biber-fm.webp" group-title="Türk Radyoları · Türk Sanat Müziği" radio="true",Biber FM
+https://radyo1.radyo-dinle.tc/8136/stream
+#EXTINF:-1 tvg-id="radiotr-24-radyo" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/24-radyo.webp" group-title="Türk Radyoları · Haber" radio="true",24 Radyo
+https://radyo24.radyotvonline.net/radyo24
+#EXTINF:-1 tvg-id="radiotr-genc-kral-fm" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/genc-kral-fm.webp" group-title="Türk Radyoları · Arabesk" radio="true",Genç KraL Fm
+https://anadolu.liderhost.com.tr:8090/stream/;
+#EXTINF:-1 tvg-id="radiotr-emek-radyo" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/emek-radyo.webp" group-title="Türk Radyoları · Türkçe Pop" radio="true",Emek Radyo
+https://yayin5.radyohizmeti.com:10992/stream/;stream.mp3
+#EXTINF:-1 tvg-id="radiotr-ostim-radyo" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/ostim-radyo.webp" group-title="Türk Radyoları · Türk Halk Müziği" radio="true",Ostim Radyo
+https://stream.netradyom.com/radio/8010/radio.mp3
+#EXTINF:-1 tvg-id="radiotr-kemence-fm" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/kemence-fm.webp" group-title="Türk Radyoları · Yöresel" radio="true",Kemençe FM
+https://radyo.yayin.com.tr:4140/stream
+#EXTINF:-1 tvg-id="radiotr-karadeniz-turk" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/karadeniz-turk.webp" group-title="Türk Radyoları · Yöresel" radio="true",Karadeniz Türk
+https://furuncu.kesintisizyayin.com:8042/stream
+#EXTINF:-1 tvg-id="radiotr-powerturk-taptaze" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/powerturk-taptaze.webp" group-title="Türk Radyoları · Türkçe Pop" radio="true",PowerTürk Taptaze
+https://live.powerapp.com.tr/powerturktaptaze/abr/playlist.m3u8
+#EXTINF:-1 tvg-id="radiotr-radyo-romantik-turk" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radyo-romantik-turk.webp" group-title="Türk Radyoları · Slow" radio="true",Radyo Romantik Türk
+https://radyo.yayin.com.tr:6042/;stream.mp3
+#EXTINF:-1 tvg-id="radiotr-number1-turk-90-lar" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/number1-turk-90-lar.webp" group-title="Türk Radyoları · Nostalji" radio="true",Number1 Türk 90'lar
+https://ssldyg2.radyotvonline.com/live/turkce90lar.stream/playlist.m3u8
+#EXTINF:-1 tvg-id="radiotr-karadeniz" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/karadeniz.webp" group-title="Türk Radyoları · Yöresel" radio="true",Karadeniz
+https://playerservices.streamtheworld.com/api/livestream-redirect/KARADENIZ_SC
+#EXTINF:-1 tvg-id="radiotr-radyo-7-muhtesem-dortlu" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radyo-7-muhtesem-dortlu.webp" group-title="Türk Radyoları · Türk Halk Müziği" radio="true",Radyo 7 Muhteşem Dörtlü
+https://moondigitaledge2.radyotvonline.net/radyo7muhtesem4lu/playlist.m3u8
+#EXTINF:-1 tvg-id="radiotr-radyo-gul" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radyo-gul.webp" group-title="Türk Radyoları · Dini" radio="true",Radyo Gül
+https://yayin2.canliyayin.org:10989/;*.mp3
+#EXTINF:-1 tvg-id="radiotr-radyo-usta" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radyo-usta.webp" group-title="Türk Radyoları · Arabesk" radio="true",Radyo Usta
+https://yayin.turkhosted.com/usta/stream/;
+#EXTINF:-1 tvg-id="radiotr-slow-karadeniz-fm" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/slow-karadeniz-fm.webp" group-title="Türk Radyoları · Slow" radio="true",Slow Karadeniz FM
+https://dinle.slowkaradenizfm.com:9578/;
+#EXTINF:-1 tvg-id="radiotr-yoruk-fm" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/yoruk-fm.webp" group-title="Türk Radyoları · Türk Halk Müziği" radio="true",Yörük FM
+https://tr2.socialsmart.tv/tepemedya/yorukfm/icecast.audio
+#EXTINF:-1 tvg-id="radiotr-radyo-karadeniz" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radyo-karadeniz.webp" group-title="Türk Radyoları · Yöresel" radio="true",Radyo Karadeniz
+https://dinle.radyokaradeniz.com/stream
+#EXTINF:-1 tvg-id="radiotr-gebze-fm" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/gebze-fm.webp" group-title="Türk Radyoları · Arabesk" radio="true",Gebze FM
+https://sslyayin.radyoyayini.com:7010/stream
+#EXTINF:-1 tvg-id="radiotr-radyo-hazar" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radyo-hazar.webp" group-title="Türk Radyoları · Arabesk" radio="true",Radyo Hazar
+https://radyo.yayin.com.tr:8286/;
+#EXTINF:-1 tvg-id="radiotr-radyo44" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radyo44.webp" group-title="Türk Radyoları · Arabesk" radio="true",Radyo44
+https://radyo44.80.yayin.com.tr/stream
+#EXTINF:-1 tvg-id="radiotr-number1-turk-rap" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/number1-turk-rap.webp" group-title="Türk Radyoları · Rap" radio="true",Number1 Türk Rap
+https://ssldyg2.radyotvonline.com/live/turkcerap.stream/playlist.m3u8
+#EXTINF:-1 tvg-id="radiotr-tgrt-fm" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/tgrt-fm.webp" group-title="Türk Radyoları · Türkçe Pop" radio="true",TGRT FM
+https://icecasttgrt.ihlasdigitalassets.com/tgrtfm
+#EXTINF:-1 tvg-id="radiotr-radyo-home-ege-havalari" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radyo-home-ege-havalari.webp" group-title="Türk Radyoları · Yöresel" radio="true",Radyo Home - Ege Havaları
+https://moondigitalmaster.radyotvonline.net/egehavalari/playlist.m3u8
+#EXTINF:-1 tvg-id="radiotr-mydonoseturk" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/mydonoseturk.webp" group-title="Türk Radyoları · Dans" radio="true",MydonoseTürk
+https://playerservices.streamtheworld.com/api/livestream-redirect/MYDONOSE_TURK_SC
+#EXTINF:-1 tvg-id="radiotr-trt-turkiye-nin-sesi" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/trt-turkiye-nin-sesi.webp" group-title="Türk Radyoları · Haber" radio="true",TRT Türkiye'nin Sesi
+https://radio-trttsr.medya.trt.com.tr/master.m3u8
+#EXTINF:-1 tvg-id="radiotr-radyo-kordelya" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radyo-kordelya.webp" group-title="Türk Radyoları · Türkçe Pop" radio="true",Radyo Kordelya
+https://radyo.medyahost.com.tr/8048/stream
+#EXTINF:-1 tvg-id="radiotr-radyo-ulku" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radyo-ulku.webp" group-title="Türk Radyoları · Türk Halk Müziği" radio="true",Radyo Ülkü
+https://radyo.yayindakiler.com:4112/stream
+#EXTINF:-1 tvg-id="radiotr-hayatmix-arabesk" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/hayatmix-arabesk.webp" group-title="Türk Radyoları · Arabesk" radio="true",HaYaTMiX Arabesk
+https://radyo.yayin.com.tr:4078/mp3
+#EXTINF:-1 tvg-id="radiotr-joy-fm" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/joy-fm.webp" group-title="Türk Radyoları · Yabancı Hit" radio="true",Joy FM
+https://playerservices.streamtheworld.com/api/livestream-redirect/JOY_FM_SC
+#EXTINF:-1 tvg-id="radiotr-radyo-7-pop-hit" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radyo-7-pop-hit.webp" group-title="Türk Radyoları · Türkçe Pop" radio="true",Radyo 7 Pop Hit
+https://moondigitaledge2.radyotvonline.net/radyo7pophit/playlist.m3u8
+#EXTINF:-1 tvg-id="radiotr-istanbul-fm-nostalji" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/istanbul-fm-nostalji.webp" group-title="Türk Radyoları · Nostalji" radio="true",İstanbul FM Nostalji
+https://yayin.istanbulfm.com.tr/istanbulfm/nostalji/playlist.m3u8
+#EXTINF:-1 tvg-id="radiotr-powerturk-rap" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/powerturk-rap.webp" group-title="Türk Radyoları · Rap" radio="true",PowerTürk Rap
+https://listen.powerapp.com.tr/powerturkrap/abr/powerturkrap/128/playlist.m3u8
+#EXTINF:-1 tvg-id="radiotr-turkuvaz-nostalji" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/turkuvaz-nostalji.webp" group-title="Türk Radyoları · Nostalji" radio="true",Turkuvaz Nostalji
+https://trkvz-radyolar.ercdn.net/turkuvaznostalji/playlist.m3u8
+#EXTINF:-1 tvg-id="radiotr-power-love" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/power-love.webp" group-title="Türk Radyoları · Slow" radio="true",Power Love
+https://live.powerapp.com.tr/powerlove/abr/playlist.m3u8
+#EXTINF:-1 tvg-id="radiotr-best-kina" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/best-kina.webp" group-title="Türk Radyoları · Türkçe Pop" radio="true",Best Kına
+https://hepsibest.radyotvonline.net/bestkina
+#EXTINF:-1 tvg-id="radiotr-radio-mydonose" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radio-mydonose.webp" group-title="Türk Radyoları · Dans" radio="true",Radio Mydonose
+https://playerservices.streamtheworld.com/api/livestream-redirect/RADIO_MYDONOSE_SC
+#EXTINF:-1 tvg-id="radiotr-istanbul-fm-fantezi" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/istanbul-fm-fantezi.webp" group-title="Türk Radyoları · Arabesk" radio="true",İstanbul FM Fantezi
+https://yayin.istanbulfm.com.tr/istanbulfm/fantezi/playlist.m3u8
+#EXTINF:-1 tvg-id="radiotr-diyanet-risalet-radyo" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/diyanet-risalet-radyo.webp" group-title="Türk Radyoları · Dini" radio="true",Diyanet Risalet Radyo
+https://eustr73.mediatriple.net/videoonlylive/mtikoimxnztxlive/broadcast_5e3c1520b2626.smil/playlist.m3u8
+#EXTINF:-1 tvg-id="radiotr-powerturk-akustik" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/powerturk-akustik.webp" group-title="Türk Radyoları · Slow" radio="true",PowerTürk Akustik
+https://live.powerapp.com.tr/powerturkakustik/abr/playlist.m3u8
+#EXTINF:-1 tvg-id="radiotr-fg-93-8" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/fg-93-8.webp" group-title="Türk Radyoları · Dans" radio="true",FG 93.8
+https://edge1.radyotvonline.net/shoutcast/play/fg
+#EXTINF:-1 tvg-id="radiotr-radyo-en" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radyo-en.webp" group-title="Türk Radyoları · Dini" radio="true",Radyo EN
+https://yayin2.canliyayin.org:7222/;
+#EXTINF:-1 tvg-id="radiotr-lokum-fm" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/lokum-fm.webp" group-title="Türk Radyoları · Türkçe Pop" radio="true",Lokum FM
+https://www.radyoplay.net/proxy.php
+#EXTINF:-1 tvg-id="radiotr-92-7-keyf-fm" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/92-7-keyf-fm.webp" group-title="Türk Radyoları · Arabesk" radio="true",92.7 Keyf FM
+https://radyo.yayin.com.tr:6150/;
+#EXTINF:-1 tvg-id="radiotr-dogan-21-fm" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/dogan-21-fm.webp" group-title="Türk Radyoları · Türk Halk Müziği" radio="true",Doğan 21 FM
+https://radyo.yayindakiler.com:3024/stream
+#EXTINF:-1 tvg-id="radiotr-radyo-alevi" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radyo-alevi.webp" group-title="Türk Radyoları · Türk Halk Müziği" radio="true",Radyo Alevi
+https://alevifm.80.yayin.com.tr/stream/;
+#EXTINF:-1 tvg-id="radiotr-number1-turk-eller-havaya" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/number1-turk-eller-havaya.webp" group-title="Türk Radyoları · Türkçe Pop" radio="true",Number1 Türk Eller Havaya
+https://ssldyg2.radyotvonline.com/live/ellerhavaya.stream/playlist.m3u8
+#EXTINF:-1 tvg-id="radiotr-radyo-2000-osmaniye" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radyo-2000-osmaniye.webp" group-title="Türk Radyoları · Arabesk" radio="true",Radyo 2000 Osmaniye
+https://sslyayin.netyayin.net:10915/;.mp3
+#EXTINF:-1 tvg-id="radiotr-cagri-fm" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/cagri-fm.webp" group-title="Türk Radyoları · Dini" radio="true",Çağrı FM
+https://anadolu.liderhost.com.tr/8002/stream
+#EXTINF:-1 tvg-id="radiotr-dada-radyo" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/dada-radyo.webp" group-title="Türk Radyoları · Türkçe Pop" radio="true",Dada Radyo
+https://radyo.yayin.com.tr:5088/stream
+#EXTINF:-1 tvg-id="radiotr-radyo-enerji" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radyo-enerji.webp" group-title="Türk Radyoları · Dans" radio="true",Radyo Enerji
+https://trkvz-radyolar.ercdn.net/radyoenergy/playlist.m3u8
+#EXTINF:-1 tvg-id="radiotr-kur-an-arapca-turkce-meal" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/kur-an-arapca-turkce-meal.webp" group-title="Türk Radyoları · Dini" radio="true",Kur-an Arapça - Türkçe Meal
+https://ssl4.radyotvonline.com/radyohome/kuranarapca.stream_aac/playlist.m3u8
+#EXTINF:-1 tvg-id="radiotr-lig-radyo" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/lig-radyo.webp" group-title="Türk Radyoları · Spor" radio="true",Lig Radyo
+https://ligradyo.radyotvonline.net/ligradyo
+#EXTINF:-1 tvg-id="radiotr-power-r-b-hip-hop" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/power-r-b-hip-hop.webp" group-title="Türk Radyoları · Rap" radio="true",Power R&B Hip Hop
+https://live.powerapp.com.tr/powerrbhiphop/abr/playlist.m3u8
+#EXTINF:-1 tvg-id="radiotr-semerkand-radyo" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/semerkand-radyo.webp" group-title="Türk Radyoları · Dini" radio="true",Semerkand Radyo
+https://semerkandshoutcast.mediatriple.net/semerkandradyolive/semerkandshoutcast.stream/Playlist.m3u8
+#EXTINF:-1 tvg-id="radiotr-kiss-tr-kiss-turk-rap" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/kiss-tr-kiss-turk-rap.webp" group-title="Türk Radyoları · Rap" radio="true",Kiss.tr - Kiss Türk Rap
+https://dijimedya.radyotvonline.net/turkrap
+#EXTINF:-1 tvg-id="radiotr-turkuvaz-musiki" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/turkuvaz-musiki.webp" group-title="Türk Radyoları · Türk Sanat Müziği" radio="true",Turkuvaz Musiki
+https://trkvz-radyolar.ercdn.net/turkuvazmusiki/playlist.m3u8
+#EXTINF:-1 tvg-id="radiotr-radyo-fenomen-dans" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radyo-fenomen-dans.webp" group-title="Türk Radyoları · Dans" radio="true",Radyo Fenomen Dans
+https://rdfenlive.mediatriple.net/fenomen/fenomendans/playlist.m3u8
+#EXTINF:-1 tvg-id="radiotr-radyo-akdeniz" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radyo-akdeniz.webp" group-title="Türk Radyoları · Türkçe Pop" radio="true",Radyo Akdeniz
+https://yayin.radyoakdeniz.com:9470/stream
+#EXTINF:-1 tvg-id="radiotr-slow-fm" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/slow-fm.webp" group-title="Türk Radyoları · Slow" radio="true",Slow FM
+https://radyoserver61.okeylisans.com:8598/stream/;
+#EXTINF:-1 tvg-id="radiotr-number-1-fm" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/number-1-fm.webp" group-title="Türk Radyoları · Yabancı Hit" radio="true",Number 1 FM
+https://number1.radyotvonline.net/hls/play/number1_fm.m3u8
+#EXTINF:-1 tvg-id="radiotr-istanbul-fm-alaturka" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/istanbul-fm-alaturka.webp" group-title="Türk Radyoları · Türk Sanat Müziği" radio="true",İstanbul FM Alaturka
+https://yayin.istanbulfm.com.tr/istanbulfm/alaturka/playlist.m3u8
+#EXTINF:-1 tvg-id="radiotr-kiss-turk" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/kiss-turk.webp" group-title="Türk Radyoları · Türkçe Pop" radio="true",Kiss Türk
+https://kiss.radyotvonline.net/kissturk
+#EXTINF:-1 tvg-id="radiotr-pop90" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/pop90.webp" group-title="Türk Radyoları · Nostalji" radio="true",Pop90
+https://playerservices.streamtheworld.com/api/livestream-redirect/POP90_SC
+#EXTINF:-1 tvg-id="radiotr-erkam-radyo" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/erkam-radyo.webp" group-title="Türk Radyoları · Dini" radio="true",Erkam Radyo
+https://api-tv5.yayin.com.tr:8002/mp3
+#EXTINF:-1 tvg-id="radiotr-radyo-turk" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radyo-turk.webp" group-title="Türk Radyoları · Türk Halk Müziği" radio="true",Radyo Türk
+https://radyo.yayindakiler.com:4028/;
+#EXTINF:-1 tvg-id="radiotr-trt-radyo-3" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/trt-radyo-3.webp" group-title="Türk Radyoları · Klasik" radio="true",TRT Radyo 3
+https://rd-trtradyo3.medya.trt.com.tr/master.m3u8
+#EXTINF:-1 tvg-id="radiotr-metropol-fm" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/metropol-fm.webp" group-title="Türk Radyoları · Türkçe Pop" radio="true",Metropol FM
+https://stream2.rtvtakip.com:7034/stream
+#EXTINF:-1 tvg-id="radiotr-radyo-dogubayazit" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radyo-dogubayazit.webp" group-title="Türk Radyoları · Türkçe Pop" radio="true",Radyo Doğubayazıt
+https://radyo1.radyo-dinle.tc/8156/stream
+#EXTINF:-1 tvg-id="radiotr-hatay-radyo-melodi" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/hatay-radyo-melodi.webp" group-title="Türk Radyoları · Yöresel" radio="true",Hatay Radyo Melodi
+https://radyomelodi.80.yayin.com.tr/;stream.nsv
+#EXTINF:-1 tvg-id="radiotr-radyo-fenerbahce" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radyo-fenerbahce.webp" group-title="Türk Radyoları · Spor" radio="true",Radyo Fenerbahçe
+https://radyofenerbahce.fenerbahce.org/radyofenerbahce/radyofenerbahce.stream_aac/playlist.m3u8
+#EXTINF:-1 tvg-id="radiotr-radyo-ege" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radyo-ege.webp" group-title="Türk Radyoları · Türkçe Pop" radio="true",Radyo Ege
+https://istek.ozelip.com/radyoege
+#EXTINF:-1 tvg-id="radiotr-joyturk-rock" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/joyturk-rock.webp" group-title="Türk Radyoları · Rock" radio="true",JoyTürk Rock
+https://playerservices.streamtheworld.com/api/livestream-redirect/JOYTURK_ROCK_SC
+#EXTINF:-1 tvg-id="radiotr-turkuvaz-romantik" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/turkuvaz-romantik.webp" group-title="Türk Radyoları · Slow" radio="true",Turkuvaz Romantik
+https://trkvz-radyolar.ercdn.net/turkuvazromantik/playlist.m3u8
+#EXTINF:-1 tvg-id="radiotr-radyo-voyage" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radyo-voyage.webp" group-title="Türk Radyoları · Yabancı Hit" radio="true",Radyo Voyage
+https://dygedge.radyotvonline.net/radyovoyage/playlist.m3u8
+#EXTINF:-1 tvg-id="radiotr-kiss-fm" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/kiss-fm.webp" group-title="Türk Radyoları · Yabancı Hit" radio="true",Kiss FM
+https://kiss.radyotvonline.net/kissfm
+#EXTINF:-1 tvg-id="radiotr-retroturk" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/retroturk.webp" group-title="Türk Radyoları · Nostalji" radio="true",RetroTürk
+https://playerservices.streamtheworld.com/api/livestream-redirect/RETROTURK_SC
+#EXTINF:-1 tvg-id="radiotr-radyo-ahenk" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radyo-ahenk.webp" group-title="Türk Radyoları · Türk Sanat Müziği" radio="true",Radyo Ahenk
+https://yayin.radyomadyo.com:8014/stream
+#EXTINF:-1 tvg-id="radiotr-armoni-fm" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/armoni-fm.webp" group-title="Türk Radyoları · Arabesk" radio="true",Armoni FM
+https://radyo.yayindakiler.com:4084/stream
+#EXTINF:-1 tvg-id="radiotr-radyo-remix" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radyo-remix.webp" group-title="Türk Radyoları · Türkçe Pop" radio="true",Radyo Remix
+https://radyo.yayin.com.tr:5250/playlist.mp3
+#EXTINF:-1 tvg-id="radiotr-radyo-pop-mix" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radyo-pop-mix.webp" group-title="Türk Radyoları · Yabancı Hit" radio="true",Radyo Pop Mix
+https://anadolu.liderhost.com.tr:6010/stream
+#EXTINF:-1 tvg-id="radiotr-radyo-duygusal" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radyo-duygusal.webp" group-title="Türk Radyoları · Slow" radio="true",Radyo Duygusal
+https://radyoduygusal.kesintisizyayin.com:9596/;*.nsv
+#EXTINF:-1 tvg-id="radiotr-kilis-sultan-radyo" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/kilis-sultan-radyo.webp" group-title="Türk Radyoları · Türk Halk Müziği" radio="true",Kilis Sultan Radyo
+https://kilissul.80.yayin.com.tr//stream
+#EXTINF:-1 tvg-id="radiotr-radyo-7-tasavvuf" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radyo-7-tasavvuf.webp" group-title="Türk Radyoları · Dini" radio="true",Radyo 7 Tasavvuf
+https://moondigitaledge2.radyotvonline.net/radyo7tasavvuf/playlist.m3u8
+#EXTINF:-1 tvg-id="radiotr-radyo-feza-97-4-fm" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radyo-feza-97-4-fm.webp" group-title="Türk Radyoları · Dini" radio="true",Radyo Feza 97.4 FM
+https://yayin.radyofeza.com/8002/stream
+#EXTINF:-1 tvg-id="radiotr-radyo-home-90-lar" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radyo-home-90-lar.webp" group-title="Türk Radyoları · Nostalji" radio="true",Radyo Home - 90'lar
+https://moondigitaledge.radyotvonline.net/90lar/playlist.m3u8
+#EXTINF:-1 tvg-id="radiotr-radyo-cem" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radyo-cem.webp" group-title="Türk Radyoları · Türk Halk Müziği" radio="true",Radyo Cem
+https://erzincan.80.yayin.com.tr/stream/1/?icy=http
+#EXTINF:-1 tvg-id="radiotr-gurbetci-fm" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/gurbetci-fm.webp" group-title="Türk Radyoları · Türk Halk Müziği" radio="true",Gurbetçi FM
+https://live.radyositesihazir.com/8062/stream
+#EXTINF:-1 tvg-id="radiotr-konya-fm" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/konya-fm.webp" group-title="Türk Radyoları · Türk Halk Müziği" radio="true",Konya FM
+https://stream.turkiyeradyolari.com:8022/stream
+#EXTINF:-1 tvg-id="radiotr-rize-turk" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/rize-turk.webp" group-title="Türk Radyoları · Yöresel" radio="true",Rize Türk
+https://furuncu.kesintisizyayin.com:8044/;
+#EXTINF:-1 tvg-id="radiotr-radyo-viva-tv100-haber" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radyo-viva-tv100-haber.webp" group-title="Türk Radyoları · Haber" radio="true",Radyo Viva - Tv100 Haber
+https://ssldyg2.radyotvonline.com/live/tv100radyo.stream/playlist.m3u8
+#EXTINF:-1 tvg-id="radiotr-radyo-viva-pop" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radyo-viva-pop.webp" group-title="Türk Radyoları · Türkçe Pop" radio="true",Radyo Viva Pop
+https://listen.radyotvonline.net/hls/play/viva_pop.m3u8
+#EXTINF:-1 tvg-id="radiotr-dt-nostalji" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/dt-nostalji.webp" group-title="Türk Radyoları · Nostalji" radio="true",DT NOSTALJİ
+https://canli.dtnostalji.com.tr/9999/stream
+#EXTINF:-1 tvg-id="radiotr-radyo-yakamoz" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radyo-yakamoz.webp" group-title="Türk Radyoları · Türkçe Pop" radio="true",Radyo Yakamoz
+https://ssldyg.radyotvonline.com/smil/radyoyakamoz.stream/playlist.m3u8
+#EXTINF:-1 tvg-id="radiotr-vuslat-fm" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/vuslat-fm.webp" group-title="Türk Radyoları · Dini" radio="true",Vuslat FM
+https://anadolu.liderhost.com.tr/8168/stream
+#EXTINF:-1 tvg-id="radiotr-radyo-viva-efkar" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radyo-viva-efkar.webp" group-title="Türk Radyoları · Arabesk" radio="true",Radyo Viva Efkar
+https://listen.radyotvonline.net/hls/play/viva_efkar.m3u8
+#EXTINF:-1 tvg-id="radiotr-radyo-34" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radyo-34.webp" group-title="Türk Radyoları · Türkçe Pop" radio="true",Radyo 34
+https://sslyayin.radyoyayini.com:7103/stream
+#EXTINF:-1 tvg-id="radiotr-arabesk-keyif-radyo" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/arabesk-keyif-radyo.webp" group-title="Türk Radyoları · Arabesk" radio="true",Arabesk Keyif Radyo
+https://radyo.yayin.com.tr:4122/stream
+#EXTINF:-1 tvg-id="radiotr-slowhome" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/slowhome.webp" group-title="Türk Radyoları · Slow" radio="true",SlowHome
+https://ssl4.radyotvonline.com/radyohome/slowhome.stream_aac/playlist.m3u8
+#EXTINF:-1 tvg-id="radiotr-trt-memleketim-fm" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/trt-memleketim-fm.webp" group-title="Türk Radyoları · Türk Halk Müziği" radio="true",TRT Memleketim FM
+https://radio-trtmemleketimfm.medya.trt.com.tr/master.m3u8
+#EXTINF:-1 tvg-id="radiotr-kent-fm" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/kent-fm.webp" group-title="Türk Radyoları · Türk Halk Müziği" radio="true",Kent FM
+https://radyo1.radyo-dinle.tc/8122/stream
+#EXTINF:-1 tvg-id="radiotr-mavi-radyo" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/mavi-radyo.webp" group-title="Türk Radyoları · Türk Halk Müziği" radio="true",Mavi Radyo
+https://yayin.turkhosted.com/elazigmaviradyo/stream
+#EXTINF:-1 tvg-id="radiotr-istanbul-fm-akustik" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/istanbul-fm-akustik.webp" group-title="Türk Radyoları · Slow" radio="true",İstanbul FM Akustik
+https://yayin.istanbulfm.com.tr/istanbulfm/akustik/playlist.m3u8
+#EXTINF:-1 tvg-id="radiotr-akdag-oguz-fm" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/akdag-oguz-fm.webp" group-title="Türk Radyoları · Yöresel" radio="true",Akdağ Oğuz Fm
+https://anadolu.liderhost.com.tr/8188/stream
+#EXTINF:-1 tvg-id="radiotr-radyo-fenomen-akustik" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radyo-fenomen-akustik.webp" group-title="Türk Radyoları · Slow" radio="true",Radyo Fenomen Akustik
+https://live.radyofenomen.com/fenomenakustik/abr/playlist.m3u8
+#EXTINF:-1 tvg-id="radiotr-rize-fm" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/rize-fm.webp" group-title="Türk Radyoları · Yöresel" radio="true",RİZE FM
+https://radyo.medyahost.com.tr/8036/stream
+#EXTINF:-1 tvg-id="radiotr-radyo-ihya" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radyo-ihya.webp" group-title="Türk Radyoları · Dini" radio="true",Radyo İhya
+https://radyo.yayin.com.tr:2727/stream
+#EXTINF:-1 tvg-id="radiotr-radyo-izmir-fm" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radyo-izmir-fm.webp" group-title="Türk Radyoları · Türkçe Pop" radio="true",Radyo Izmir FM
+https://usa4.fastcast4u.com/proxy/radyoizmirfm/mp3stream128
+#EXTINF:-1 tvg-id="radiotr-viva-turka" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/viva-turka.webp" group-title="Türk Radyoları · Türk Sanat Müziği" radio="true",Viva Turka
+https://listen.radyotvonline.net/hls/play/viva_turca.m3u8
+#EXTINF:-1 tvg-id="radiotr-kayseri-gozde-fm" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/kayseri-gozde-fm.webp" group-title="Türk Radyoları · Arabesk" radio="true",Kayseri Gözde FM
+https://sslyayin.radyoyayini.com:7067/stream
+#EXTINF:-1 tvg-id="radiotr-ribat-fm" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/ribat-fm.webp" group-title="Türk Radyoları · Dini" radio="true",Ribat FM
+https://yayin2.canliyayin.org:7010/;
+#EXTINF:-1 tvg-id="radiotr-radyo-mucizem" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radyo-mucizem.webp" group-title="Türk Radyoları · Arabesk" radio="true",Radyo Mucizem
+https://live.radyositesihazir.com/8036/stream
+#EXTINF:-1 tvg-id="radiotr-radyo-mastika" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radyo-mastika.webp" group-title="Türk Radyoları · Türk Halk Müziği" radio="true",Radyo Mastika
+https://radyo.yayin.com.tr:5950/stream
+#EXTINF:-1 tvg-id="radiotr-radyo-akademi" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radyo-akademi.webp" group-title="Türk Radyoları · Türkçe Pop" radio="true",Radyo Akademi
+https://radyostream.hbv.edu.tr:8443/stream
+#EXTINF:-1 tvg-id="radiotr-kral-rizeli-fm" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/kral-rizeli-fm.webp" group-title="Türk Radyoları · Arabesk" radio="true",Kral Rizeli FM
+https://kralrizelifm.ozelip.com:8062/stream
+#EXTINF:-1 tvg-id="radiotr-bursa-karadeniz-fm" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/bursa-karadeniz-fm.webp" group-title="Türk Radyoları · Yöresel" radio="true",Bursa Karadeniz FM
+https://stream.turkiyeradyolari.com:8168/stream?sid=1
+#EXTINF:-1 tvg-id="radiotr-radyo-goynuk" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radyo-goynuk.webp" group-title="Türk Radyoları · Türk Halk Müziği" radio="true",Radyo Göynük
+https://live.radyositesihazir.com:8030/;
+#EXTINF:-1 tvg-id="radiotr-radyo-nida" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radyo-nida.webp" group-title="Türk Radyoları · Dini" radio="true",Radyo Nida
+https://anadolu.liderhost.com.tr/8106/stream
+#EXTINF:-1 tvg-id="radiotr-radyo-vokal" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radyo-vokal.webp" group-title="Türk Radyoları · Türkçe Pop" radio="true",Radyo Vokal
+https://ssl4.radyotvonline.com/radyohome/radyovokal.stream_aac/playlist.m3u8
+#EXTINF:-1 tvg-id="radiotr-uludag-fm" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/uludag-fm.webp" group-title="Türk Radyoları · Türk Sanat Müziği" radio="true",Uludağ FM
+https://uludagradyo.ozelip.com/8040/stream
+#EXTINF:-1 tvg-id="radiotr-bursa-fm-105-5" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/bursa-fm-105-5.webp" group-title="Türk Radyoları · Türk Halk Müziği" radio="true",Bursa FM 105.5
+https://radyo.yayin.com.tr:1055/;type=mp3
+#EXTINF:-1 tvg-id="radiotr-radyo-mavi" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radyo-mavi.webp" group-title="Türk Radyoları · Türkçe Pop" radio="true",Radyo Mavi
+https://radyo.yayindakiler.com:4026/stream
+#EXTINF:-1 tvg-id="radiotr-gozde-fm" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/gozde-fm.webp" group-title="Türk Radyoları · Türkçe Pop" radio="true",Gözde FM
+https://gozdefm.80.yayin.com.tr/stream
+#EXTINF:-1 tvg-id="radiotr-radyo-denge" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radyo-denge.webp" group-title="Türk Radyoları · Türkçe Pop" radio="true",Radyo Denge
+https://yayin2.canliyayin.org:8278/;
+#EXTINF:-1 tvg-id="radiotr-radyo-75" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radyo-75.webp" group-title="Türk Radyoları · Türkçe Pop" radio="true",Radyo 75
+https://anadolu.liderhost.com.tr/8126/stream
+#EXTINF:-1 tvg-id="radiotr-loops-radio" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/loops-radio.webp" group-title="Türk Radyoları · Dans" radio="true",Loops Radio
+https://progressive.ozelip.com/7670/stream
+#EXTINF:-1 tvg-id="radiotr-isra-fm" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/isra-fm.webp" group-title="Türk Radyoları · Dini" radio="true",İsra FM
+https://yayin2.canliyayin.org:8210/;stream
+#EXTINF:-1 tvg-id="radiotr-kervan-fm" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/kervan-fm.webp" group-title="Türk Radyoları · Dini" radio="true",Kervan FM
+https://anadolu.liderhost.com.tr/8164/stream
+#EXTINF:-1 tvg-id="radiotr-seyr-fm" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/seyr-fm.webp" group-title="Türk Radyoları · Dini" radio="true",Seyr FM
+https://seyrdijital.com/api/live/seyr-fm
+#EXTINF:-1 tvg-id="radiotr-makam" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/makam.webp" group-title="Türk Radyoları · Türk Sanat Müziği" radio="true",Makam
+https://playerservices.streamtheworld.com/api/livestream-redirect/MAKAM_SC
+#EXTINF:-1 tvg-id="radiotr-askturk-radyo" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/askturk-radyo.webp" group-title="Türk Radyoları · Türkçe Pop" radio="true",AskTurk Radyo
+https://dijimedya.radyotvonline.net/goldturk
+#EXTINF:-1 tvg-id="radiotr-hemdem-pop-radyo" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/hemdem-pop-radyo.webp" group-title="Türk Radyoları · Türkçe Pop" radio="true",Hemdem Pop Radyo
+https://yayin.hemdemradyo.com/
+#EXTINF:-1 tvg-id="radiotr-hayatmix-slow" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/hayatmix-slow.webp" group-title="Türk Radyoları · Slow" radio="true",HaYaTMiX Slow
+https://radyo.yayin.com.tr:4090/mp3
+#EXTINF:-1 tvg-id="radiotr-joyjazz" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/joyjazz.webp" group-title="Türk Radyoları · Caz" radio="true",JoyJazz
+https://playerservices.streamtheworld.com/api/livestream-redirect/JOY_JAZZ_SC
+#EXTINF:-1 tvg-id="radiotr-radyok-karadenizin-sesi" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radyok-karadenizin-sesi.webp" group-title="Türk Radyoları · Yöresel" radio="true",RadyoK Karadenizin Sesi
+https://canli.radyobir.com.tr:7002/stream
+#EXTINF:-1 tvg-id="radiotr-radyo-duman" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radyo-duman.webp" group-title="Türk Radyoları · Arabesk" radio="true",Radyo Duman
+https://yayin5.radyohizmeti.com/9898/stream
+#EXTINF:-1 tvg-id="radiotr-world-hits" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/world-hits.webp" group-title="Türk Radyoları · Türkçe Pop" radio="true",World Hits
+https://ssl4.radyotvonline.com/radyohome/worldhit.stream_aac/playlist.m3u8
+#EXTINF:-1 tvg-id="radiotr-trt-radyo-haber" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/trt-radyo-haber.webp" group-title="Türk Radyoları · Haber" radio="true",TRT Radyo Haber
+https://trt.radyotvonline.net/trthaber
+#EXTINF:-1 tvg-id="radiotr-radyo-mega" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radyo-mega.webp" group-title="Türk Radyoları · Türkçe Pop" radio="true",Radyo Mega
+https://ip169.ozelip.com/8210/stream
+#EXTINF:-1 tvg-id="radiotr-radyo-38-arabeskin-krali-turkiye" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radyo-38-arabeskin-krali-turkiye.webp" group-title="Türk Radyoları · Arabesk" radio="true",Radyo 38 Arabeskin Krali Türkiye
+https://anadolu.liderhost.com.tr:9358/stream/;
+#EXTINF:-1 tvg-id="radiotr-number1-greek" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/number1-greek.webp" group-title="Türk Radyoları · Yabancı Hit" radio="true",Number1 Greek
+https://ssldyg2.radyotvonline.com/live/greek.stream/playlist.m3u8
+#EXTINF:-1 tvg-id="radiotr-trt-trabzon-radyosu" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/trt-trabzon-radyosu.webp" group-title="Türk Radyoları · Yöresel" radio="true",TRT Trabzon Radyosu
+https://radio-trttrabzon.medya.trt.com.tr/master.m3u8
+#EXTINF:-1 tvg-id="radiotr-radyo-odtu" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radyo-odtu.webp" group-title="Türk Radyoları · Rock" radio="true",Radyo ODTÜ
+https://stream3.radyoodtu.com.tr:8000/canli
+#EXTINF:-1 tvg-id="radiotr-tiryaki-fm" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/tiryaki-fm.webp" group-title="Türk Radyoları · Arabesk" radio="true",Tiryaki FM
+https://yayin.turkhosted.com:6056/mp3
+#EXTINF:-1 tvg-id="radiotr-number1-dance" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/number1-dance.webp" group-title="Türk Radyoları · Dans" radio="true",Number1 Dance
+https://ssldyg2.radyotvonline.com/live/yabancidance.stream/playlist.m3u8
+#EXTINF:-1 tvg-id="radiotr-power-gold" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/power-gold.webp" group-title="Türk Radyoları · Türkçe Pop" radio="true",Power Gold
+https://listen.powerapp.com.tr/powergold/abr/playlist.m3u8
+#EXTINF:-1 tvg-id="radiotr-mesk-fm-95-5" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/mesk-fm-95-5.webp" group-title="Türk Radyoları · Arabesk" radio="true",Meşk FM 95.5
+https://stream.radyolarburada.com:8130/;
+#EXTINF:-1 tvg-id="radiotr-merkez-fm" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/merkez-fm.webp" group-title="Türk Radyoları · Arabesk" radio="true",Merkez FM
+https://sslyayin.radyoyayini.com:7007/stream?type=http
+#EXTINF:-1 tvg-id="radiotr-adana-fm" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/adana-fm.webp" group-title="Türk Radyoları · Türkçe Pop" radio="true",Adana FM
+https://host10.onlineradyotv.net:7004/stream
+#EXTINF:-1 tvg-id="radiotr-ezgi-radyo" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/ezgi-radyo.webp" group-title="Türk Radyoları · Türk Halk Müziği" radio="true",Ezgi Radyo
+https://sslyayin.netyayin.net/elazigezgiradyo/stream/;;
+#EXTINF:-1 tvg-id="radiotr-radyo-caglar-fm" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radyo-caglar-fm.webp" group-title="Türk Radyoları · Arabesk" radio="true",Radyo Çağlar FM
+https://stream.turkiyeradyolari.com:8128/stream
+#EXTINF:-1 tvg-id="radiotr-cihan-radyo" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/cihan-radyo.webp" group-title="Türk Radyoları · Dini" radio="true",Cihan Radyo
+https://listen.radioking.com/radio/301204/stream/347869
+#EXTINF:-1 tvg-id="radiotr-kiss-tr-radyo-kiss-musiki" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/kiss-tr-radyo-kiss-musiki.webp" group-title="Türk Radyoları · Türk Sanat Müziği" radio="true",Kiss.tr - Radyo Kiss Musiki
+https://dijimedya.radyotvonline.net/radyomusiki
+#EXTINF:-1 tvg-id="radiotr-radyo-derya" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radyo-derya.webp" group-title="Türk Radyoları · Türk Halk Müziği" radio="true",Radyo Derya
+https://yayin.turkhosted.com:6032/stream
+#EXTINF:-1 tvg-id="radiotr-arkadas-fm" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/arkadas-fm.webp" group-title="Türk Radyoları · Dini" radio="true",Arkadaş FM
+https://radyo.yayindakiler.com:4134/stream
+#EXTINF:-1 tvg-id="radiotr-saklikent-fm" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/saklikent-fm.webp" group-title="Türk Radyoları · Türkçe Pop" radio="true",Saklıkent FM
+https://saklikentfm.ozelip.com/8082/stream
+#EXTINF:-1 tvg-id="radiotr-yaren-fm" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/yaren-fm.webp" group-title="Türk Radyoları · Türk Halk Müziği" radio="true",Yaren FM
+https://radyo.yayin.com.tr:9830/;
+#EXTINF:-1 tvg-id="radiotr-radyo-16" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radyo-16.webp" group-title="Türk Radyoları · Arabesk" radio="true",Radyo 16
+https://radyo.yayin.com.tr:6038/stream
+#EXTINF:-1 tvg-id="radiotr-power-deep" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/power-deep.webp" group-title="Türk Radyoları · Dans" radio="true",Power Deep
+https://live.powerapp.com.tr/powerdeep/abr/playlist.m3u8
+#EXTINF:-1 tvg-id="radiotr-ozel-fm" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/ozel-fm.webp" group-title="Türk Radyoları · Dini" radio="true",Özel FM
+https://ozelfm.80.yayin.com.tr/;stream/1
+#EXTINF:-1 tvg-id="radiotr-radyo-soma-fm" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radyo-soma-fm.webp" group-title="Türk Radyoları · Türkçe Pop" radio="true",Radyo Soma FM
+https://radyo1.radyo-dinle.tc:8010/stream
+#EXTINF:-1 tvg-id="radiotr-radyo-erkan" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radyo-erkan.webp" group-title="Türk Radyoları · Türkçe Pop" radio="true",Radyo Erkan
+https://stream.radyolarburada.com:8095/stream
+#EXTINF:-1 tvg-id="radiotr-kelebek-fm" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/kelebek-fm.webp" group-title="Türk Radyoları · Türkçe Pop" radio="true",Kelebek FM
+https://radyoserver3.okeylisans.com/9860/stream
+#EXTINF:-1 tvg-id="radiotr-yozgat-oguz-fm" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/yozgat-oguz-fm.webp" group-title="Türk Radyoları · Türkçe Pop" radio="true",Yozgat Oğuz FM
+https://anadolu.liderhost.com.tr/8030/stream
+#EXTINF:-1 tvg-id="radiotr-hatay-asya-radyo" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/hatay-asya-radyo.webp" group-title="Türk Radyoları · Türk Sanat Müziği" radio="true",Hatay Asya Radyo
+https://sslyayin.netyayin.net/9850/stream
+#EXTINF:-1 tvg-id="radiotr-karma-turk" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/karma-turk.webp" group-title="Türk Radyoları · Türkçe Pop" radio="true",Karma Türk
+https://yayin.radyomadyo.com:8006/stream
+#EXTINF:-1 tvg-id="radiotr-misket-radyo" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/misket-radyo.webp" group-title="Türk Radyoları · Türk Halk Müziği" radio="true",Misket Radyo
+https://anadolu.liderhost.com.tr:10976/;
+#EXTINF:-1 tvg-id="radiotr-radyo-tuzgolu" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radyo-tuzgolu.webp" group-title="Türk Radyoları · Türkçe Pop" radio="true",Radyo Tuzgölü
+https://radyo.yayin.com.tr:5870/stream/;
+#EXTINF:-1 tvg-id="radiotr-mesaj-fm" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/mesaj-fm.webp" group-title="Türk Radyoları · Türk Halk Müziği" radio="true",Mesaj FM
+https://sslyayin.netyayin.net/mesajfm/stream
+#EXTINF:-1 tvg-id="radiotr-lider-fm" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/lider-fm.webp" group-title="Türk Radyoları · Arabesk" radio="true",Lider FM
+https://wowza1.radyotvonline.com/shoutcast/liderfm.stream/playlist.m3u8
+#EXTINF:-1 tvg-id="radiotr-eker-radyo" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/eker-radyo.webp" group-title="Türk Radyoları · Türk Halk Müziği" radio="true",Eker Radyo
+https://anadolu.liderhost.com.tr:8066/;
+#EXTINF:-1 tvg-id="radiotr-radyo-tezene" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radyo-tezene.webp" group-title="Türk Radyoları · Türk Halk Müziği" radio="true",Radyo Tezene
+https://radio.ithouse24.de/listen/radyo-tezene/radio.mp3
+#EXTINF:-1 tvg-id="radiotr-radyo-gulistan" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radyo-gulistan.webp" group-title="Türk Radyoları · Dini" radio="true",Radyo Gülistan
+https://anadolu.liderhost.com.tr:9320/;
+#EXTINF:-1 tvg-id="radiotr-radio-kent-elazig" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radio-kent-elazig.webp" group-title="Türk Radyoları · Türkçe Pop" radio="true",Radio Kent Elazığ
+https://radyo.yayindakiler.com:4044/stream/;
+#EXTINF:-1 tvg-id="radiotr-ozlem-fm" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/ozlem-fm.webp" group-title="Türk Radyoları · Türk Halk Müziği" radio="true",Özlem FM
+https://radyo.yayin.com.tr:4100/stream
+#EXTINF:-1 tvg-id="radiotr-radyo-35" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radyo-35.webp" group-title="Türk Radyoları · Türkçe Pop" radio="true",Radyo 35
+https://yayin.turkhosted.com/6012/stream
+#EXTINF:-1 tvg-id="radiotr-radyo-deva" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radyo-deva.webp" group-title="Türk Radyoları · Arabesk" radio="true",Radyo Deva
+https://radyo.yayindakiler.com:3040/stream
+#EXTINF:-1 tvg-id="radiotr-radyo-7-nostalji" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radyo-7-nostalji.webp" group-title="Türk Radyoları · Nostalji" radio="true",Radyo 7 Nostalji
+https://moondigitaledge2.radyotvonline.net/radyo7nostalji/playlist.m3u8
+#EXTINF:-1 tvg-id="radiotr-kozan-fm" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/kozan-fm.webp" group-title="Türk Radyoları · Türkçe Pop" radio="true",Kozan FM
+https://sslyayin.netyayin.net:3401/stream/;
+#EXTINF:-1 tvg-id="radiotr-akustikland" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/akustikland.webp" group-title="Türk Radyoları · Slow" radio="true",Akustikland
+https://moondigitaledge.radyotvonline.net/akustikland/playlist.m3u8
+#EXTINF:-1 tvg-id="radiotr-aksaray-in-sesi-fm-aksaray-kral-fm-95-1" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/aksaray-in-sesi-fm-aksaray-kral-fm-95-1.webp" group-title="Türk Radyoları · Türkçe Pop" radio="true",Aksaray'ın Sesi FM (Aksaray Kral Fm 95.1)
+https://sslyayin.netyayin.net/aksarayinsesi/stream
+#EXTINF:-1 tvg-id="radiotr-pirilti-radyo" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/pirilti-radyo.webp" group-title="Türk Radyoları · Arabesk" radio="true",Pırıltı Radyo
+https://anadolu.liderhost.com.tr/8092/stream:8092/
+#EXTINF:-1 tvg-id="radiotr-radyo-dejavu" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radyo-dejavu.webp" group-title="Türk Radyoları · Türkçe Pop" radio="true",Radyo Dejavu
+https://radyodejavu.80.yayin.com.tr/stream
+#EXTINF:-1 tvg-id="radiotr-radyo-kent" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radyo-kent.webp" group-title="Türk Radyoları · Türk Halk Müziği" radio="true",Radyo Kent
+https://live.sinirsizhost.com.tr/8024/stream
+#EXTINF:-1 tvg-id="radiotr-trt-cukurova-radyosu" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/trt-cukurova-radyosu.webp" group-title="Türk Radyoları · Yöresel" radio="true",TRT Çukurova Radyosu
+https://radio-trtcukurova.medya.trt.com.tr/master.m3u8
+#EXTINF:-1 tvg-id="radiotr-raks-fm" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/raks-fm.webp" group-title="Türk Radyoları · Yöresel" radio="true",Raks FM
+https://sslyayin.radyoyayini.com:7092/;stream.mp3
+#EXTINF:-1 tvg-id="radiotr-radyo-soft" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radyo-soft.webp" group-title="Türk Radyoları · Yabancı Hit" radio="true",Radyo Soft
+https://trkvz-radyolar.ercdn.net/radyosoft/playlist.m3u8
+#EXTINF:-1 tvg-id="radiotr-nebi-fm" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/nebi-fm.webp" group-title="Türk Radyoları · Dini" radio="true",Nebi FM
+https://anadolu.liderhost.com.tr/9006/stream;
+#EXTINF:-1 tvg-id="radiotr-radyo-cetukbey-yabanci-hit" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radyo-cetukbey-yabanci-hit.webp" group-title="Türk Radyoları · Yabancı Hit" radio="true",Radyo Çetükbey - Yabancı Hit
+https://yayin.radyomadyo.com:8002/stream
+#EXTINF:-1 tvg-id="radiotr-loops-radio-electronica-station" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/loops-radio-electronica-station.webp" group-title="Türk Radyoları · Dans" radio="true",Loops Radio - Electronica station
+https://ssl22.radyotelekom.com/8232/stream
+#EXTINF:-1 tvg-id="radiotr-dolu-radyo-95-5" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/dolu-radyo-95-5.webp" group-title="Türk Radyoları · Türkçe Pop" radio="true",Dolu Radyo 95.5
+https://sslyayin.radyoyayini.com:7070/stream
+#EXTINF:-1 tvg-id="radiotr-akgul-fm-gulagac" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/akgul-fm-gulagac.webp" group-title="Türk Radyoları · Türkçe Pop" radio="true",AKGÜL FM Gülağaç
+https://kesintisizyayin.com:1656/;
+#EXTINF:-1 tvg-id="radiotr-kordon-fm" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/kordon-fm.webp" group-title="Türk Radyoları · Türkçe Pop" radio="true",Kordon FM
+https://radyo.medyahost.com.tr/8050/stream
+#EXTINF:-1 tvg-id="radiotr-power-smooth-jazz" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/power-smooth-jazz.webp" group-title="Türk Radyoları · Caz" radio="true",Power Smooth Jazz
+https://live.powerapp.com.tr/powersmoothjazz/abr/playlist.m3u8
+#EXTINF:-1 tvg-id="radiotr-kupe-fm" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/kupe-fm.webp" group-title="Türk Radyoları · Türkçe Pop" radio="true",Küpe FM
+https://icecast.netmedya.net/kupefm
+#EXTINF:-1 tvg-id="radiotr-radyo-fm-23" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radyo-fm-23.webp" group-title="Türk Radyoları · Türkçe Pop" radio="true",Radyo FM 23
+https://radyo.yayin.com.tr:8280/stream/1/?icy=http
+#EXTINF:-1 tvg-id="radiotr-radyo-ilef" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radyo-ilef.webp" group-title="Türk Radyoları · Türkçe Pop" radio="true",Radyo İLEF
+https://radyo.ilef.net/stream
+#EXTINF:-1 tvg-id="radiotr-imaj-pop" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/imaj-pop.webp" group-title="Türk Radyoları · Türkçe Pop" radio="true",İmaj Pop
+https://stream.netradyom.com/listen/imajpop/radio.mp3
+#EXTINF:-1 tvg-id="radiotr-radio-gramophone" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/radio-gramophone.webp" group-title="Türk Radyoları · Nostalji" radio="true",Radio Gramophone
+https://stream.radiogramophone.com/hls/radio_gramophone/live.m3u8
+#EXTINF:-1 tvg-id="radiotr-tezene-fm" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/tezene-fm.webp" group-title="Türk Radyoları · Türk Halk Müziği" radio="true",Tezene FM
+https://moondigitaledge.radyotvonline.net/tezene/playlist.m3u8
+#EXTINF:-1 tvg-id="radiotr-hepsibest-best-hit" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/hepsibest-best-hit.webp" group-title="Türk Radyoları · Türkçe Pop" radio="true",Hepsibest - Best Hit
+https://hepsibest.radyotvonline.net/besthit
+#EXTINF:-1 tvg-id="radiotr-pop-tr" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/pop-tr.webp" group-title="Türk Radyoları · Türkçe Pop" radio="true",Pop TR
+https://playerservices.streamtheworld.com/api/livestream-redirect/POP_TR_SC
+#EXTINF:-1 tvg-id="radiotr-odea-radyo" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/odea-radyo.webp" group-title="Türk Radyoları · Türkçe Pop" radio="true",Odea Radyo
+https://playerservices.streamtheworld.com/api/livestream-redirect/ODEA_SC
+#EXTINF:-1 tvg-id="radiotr-super-yeni" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/super-yeni.webp" group-title="Türk Radyoları · Türkçe Pop" radio="true",Süper Yeni
+https://playerservices.streamtheworld.com/api/livestream-redirect/SUPER_YENI_SC
+#EXTINF:-1 tvg-id="radiotr-trt-antalya-radyosu" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/trt-antalya-radyosu.webp" group-title="Türk Radyoları · Yöresel" radio="true",TRT Antalya Radyosu
+https://radio-trtantalya.medya.trt.com.tr/master.m3u8
+#EXTINF:-1 tvg-id="radiotr-trt-erzurum-radyosu" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/trt-erzurum-radyosu.webp" group-title="Türk Radyoları · Yöresel" radio="true",TRT Erzurum Radyosu
+https://radio-trterzurum.medya.trt.com.tr/master.m3u8
+#EXTINF:-1 tvg-id="radiotr-trt-gap-diyarbakir-radyosu" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/trt-gap-diyarbakir-radyosu.webp" group-title="Türk Radyoları · Yöresel" radio="true",TRT GAP Diyarbakır Radyosu
+https://radio-trtgap.medya.trt.com.tr/master.m3u8
+#EXTINF:-1 tvg-id="radiotr-tum-zamanlarin-en-iyileri" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/tum-zamanlarin-en-iyileri.webp" group-title="Türk Radyoları · Nostalji" radio="true",Tüm Zamanların En İyileri
+https://playerservices.streamtheworld.com/api/livestream-redirect/GHOAT_TR_SC
+#EXTINF:-1 tvg-id="radiotr-sole" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/sole.webp" group-title="Türk Radyoları · Yabancı Hit" radio="true",Sole
+https://playerservices.streamtheworld.com/api/livestream-redirect/SOLE_SC
+#EXTINF:-1 tvg-id="radiotr-popbesk" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/popbesk.webp" group-title="Türk Radyoları · Türkçe Pop" radio="true",Popbesk
+https://playerservices.streamtheworld.com/api/livestream-redirect/POPBESK_SC
+#EXTINF:-1 tvg-id="radiotr-rock-station" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/rock-station.webp" group-title="Türk Radyoları · Rock" radio="true",Rock Station
+https://playerservices.streamtheworld.com/api/livestream-redirect/ROCK_STATION_SC
+#EXTINF:-1 tvg-id="radiotr-borusan-klasik" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/borusan-klasik.webp" group-title="Türk Radyoları · Klasik" radio="true",Borusan Klasik
+https://playerservices.streamtheworld.com/api/livestream-redirect/BORUSAN_KLASIK_SC
+#EXTINF:-1 tvg-id="radiotr-literal-radio" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/literal-radio.webp" group-title="Türk Radyoları · Yabancı Hit" radio="true",Literal Radio
+https://playerservices.streamtheworld.com/api/livestream-redirect/LITERAL_SC
+#EXTINF:-1 tvg-id="radiotr-yeni-slow" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/yeni-slow.webp" group-title="Türk Radyoları · Slow" radio="true",Yeni Slow
+https://playerservices.streamtheworld.com/api/livestream-redirect/SC021_SO1_SC
+#EXTINF:-1 tvg-id="radiotr-baska" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/baska.webp" group-title="Türk Radyoları · Türkçe Pop" radio="true",başka
+https://playerservices.streamtheworld.com/api/livestream-redirect/BASKA_SC
+#EXTINF:-1 tvg-id="radiotr-greatest-hits-of-all-time" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/greatest-hits-of-all-time.webp" group-title="Türk Radyoları · Nostalji" radio="true",Greatest Hits of All Time
+https://playerservices.streamtheworld.com/api/livestream-redirect/GHOAT_EN_SC
+#EXTINF:-1 tvg-id="radiotr-pop-hits" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/pop-hits.webp" group-title="Türk Radyoları · Yabancı Hit" radio="true",Pop Hits
+https://playerservices.streamtheworld.com/api/livestream-redirect/SC002_SO1_SC
+#EXTINF:-1 tvg-id="radiotr-dance-hits" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/dance-hits.webp" group-title="Türk Radyoları · Dans" radio="true",Dance Hits
+https://playerservices.streamtheworld.com/api/livestream-redirect/SC019_SO1_SC
+#EXTINF:-1 tvg-id="radiotr-slow-hits" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/slow-hits.webp" group-title="Türk Radyoları · Slow" radio="true",Slow Hits
+https://playerservices.streamtheworld.com/api/livestream-redirect/SC030_SO1_SC
+#EXTINF:-1 tvg-id="radiotr-yeni-rap" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/yeni-rap.webp" group-title="Türk Radyoları · Rap" radio="true",Yeni Rap
+https://playerservices.streamtheworld.com/api/livestream-redirect/SC018_SO1_SC
+#EXTINF:-1 tvg-id="radiotr-k-pop" tvg-logo="https://raw.githubusercontent.com/abdullahoguk/radio-tr/main/public/logos/k-pop.webp" group-title="Türk Radyoları · Yabancı Hit" radio="true",K-Pop
+https://playerservices.streamtheworld.com/api/livestream-redirect/KPOP_SC

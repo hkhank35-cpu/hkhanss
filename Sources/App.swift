@@ -6,14 +6,22 @@ struct HKHAANNSApp: App {
     @UIApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
     @StateObject private var store = Store.shared
     @AppStorage("theme") private var theme = 0
+    @State private var intro = true
 
     var body: some Scene {
         WindowGroup {
-            RootView()
-                .environmentObject(store)
-                .environment(\.hk, HKPalette.at(theme))
-                .preferredColorScheme(.dark)
-                .tint(HKPalette.at(theme).accent)
+            ZStack {
+                RootView()
+                    .environmentObject(store)
+                    .environment(\.hk, HKPalette.at(theme))
+                    .tint(HKPalette.at(theme).accent)
+                if intro {
+                    IntroView { withAnimation(.easeOut(duration: 0.45)) { intro = false } }
+                        .transition(.opacity)
+                        .zIndex(1)
+                }
+            }
+            .preferredColorScheme(.dark)
         }
     }
 }

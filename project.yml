@@ -14,7 +14,7 @@ targets:
     info:
       path: Support/Info.plist
       properties:
-        CFBundleDisplayName: HKHAANNS
+        CFBundleDisplayName: "GÖKTÜRKSS IPTV PLAYER"
         CFBundleShortVersionString: "$(MARKETING_VERSION)"
         CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
         UILaunchScreen:
@@ -50,8 +50,8 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.hkhaanns.ios
         PRODUCT_NAME: HKHAANNS
-        MARKETING_VERSION: "1.0.0"
-        CURRENT_PROJECT_VERSION: "1"
+        MARKETING_VERSION: "1.1.0"
+        CURRENT_PROJECT_VERSION: "2"
         TARGETED_DEVICE_FAMILY: "1,2"
         SWIFT_VERSION: "5.0"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon

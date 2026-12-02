@@ -5,6 +5,7 @@ struct SettingsView: View {
     @Environment(\.hk) private var hk
     @AppStorage("theme") private var theme = 0
     @AppStorage("rotation") private var rotation = 0
+    @AppStorage("introSound") private var introSound = true
     @State private var adding = false
     @State private var confirmClear = false
 
@@ -53,6 +54,10 @@ struct SettingsView: View {
                 }
             } header: { Text("Oynatıcı") } footer: {
                 Text("Oynatıcıdaki ⟳ düğmesiyle izlerken de yön değiştirebilirsiniz. MKV/AVI dosyaları için VLC uygulaması önerilir.")
+            }
+
+            Section("Açılış") {
+                Toggle("Açılış müziği (gırtlak müziği + kam davulu)", isOn: $introSound)
             }
 
             Section("Veriler") {

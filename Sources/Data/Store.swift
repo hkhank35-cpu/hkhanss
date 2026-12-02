@@ -62,7 +62,18 @@ final class Store: ObservableObject {
     // MARK: - Lists
 
     var live: [Channel] { channels.filter { $0.kind == .live } }
-    var radios: [Channel] { channels.filter { $0.kind == .radio } }
+    /// 341 built-in Turkish radios (Resources/radyo_tr.m3u, from github.com/abdullahoguk/radio-tr), after the user's own.
+    nonisolated static let builtinRadios: [Channel] = {
+        guard let u = Bundle.main.url(forResource: "radyo_tr", withExtension: "m3u"),
+              let t = try? String(contentsOf: u, encoding: .utf8) else { return [] }
+        return M3UParser.parse(t, sourceId: "builtin_radio_tr").map { var c = $0; c.kind = .radio; return c }
+    }()
+
+    var radios: [Channel] {
+        let own = channels.filter { $0.kind == .radio }
+        let urls = Set(own.map { $0.url })
+        return own + Store.builtinRadios.filter { !urls.contains($0.url) }
+    }
     var movies: [Channel] { channels.filter { $0.kind == .movie } }
 
     func groups(_ list: [Channel]) -> [String] {
@@ -138,7 +149,9 @@ final class Store: ObservableObject {
     func search(_ q: String) -> [Channel] {
         let n = Radio.norm(q.trimmed)
         if n.count < 2 { return [] }
-        return channels.filter { !($0.kind == .series && $0.season > 0) && Radio.norm($0.name).contains(n) }.prefix(200).map { $0 }
+        let urls = Set(channels.map { $0.url })
+        let pool = channels + Store.builtinRadios.filter { !urls.contains($0.url) }
+        return pool.filter { !($0.kind == .series && $0.season > 0) && Radio.norm($0.name).contains(n) }.prefix(200).map { $0 }
     }
 
     // MARK: - Favourites / history
@@ -147,7 +160,11 @@ final class Store: ObservableObject {
     func toggleFavorite(_ c: Channel) {
         if favorites.contains(c.url) { favorites.remove(c.url) } else { favorites.insert(c.url) }
     }
-    var favoriteChannels: [Channel] { channels.filter { favorites.contains($0.url) } }
+    var favoriteChannels: [Channel] {
+        let own = channels.filter { favorites.contains($0.url) }
+        let urls = Set(own.map { $0.url })
+        return own + Store.builtinRadios.filter { favorites.contains($0.url) && !urls.contains($0.url) }
+    }
 
     func played(_ c: Channel) {
         recents.removeAll { $0.channel.url == c.url }
