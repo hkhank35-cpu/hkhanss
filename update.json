@@ -1,7 +1,7 @@
 {
-    "versionCode":  13,
-    "versionName":  "6.3.0",
-    "apk":  "HKHAANNS-v6.3.0.apk",
-    "sha256":  "d12271347d432fd4f1dd2c507a0f3e4ac1a1bfc5ad10b0e29e3e628ccbf0427e",
-    "notes":  "v6.3.0: Akilli DNS iyilestirmesi, dizide bolum listesi ve otomatik sonraki bolum, kanal gizle/yeniden adlandir, renkli tuslar, proxy, rehberde arama, cocuk izleme saatleri, otomatik yedek"
+    "versionCode":  14,
+    "versionName":  "6.4.0",
+    "apk":  "HKHAANNS-v6.4.0.apk",
+    "sha256":  "cddbff370ac8fc580ee70e43bf0e6962f626d8af3ddfa7985ab508e634d96b6a",
+    "notes":  "v6.4.0: Kanal izleme gecmisi kaldirildi; sadece film/dizide kaldigin yer tutulur. Izlemeye devam et satirina sil dugmesi eklendi"
 }
