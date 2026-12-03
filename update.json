@@ -1,7 +1,7 @@
 {
-    "versionCode":  11,
-    "versionName":  "6.1.0",
-    "apk":  "HKHAANNS-v6.1.0.apk",
-    "sha256":  "e126cdf23f32a56b3556a50aabcf3c6db40b20ac374ba08220db90a62292f698",
-    "notes":  "GÖKTÜRKSS 6.1.0"
+    "versionCode":  12,
+    "versionName":  "6.2.0",
+    "apk":  "HKHAANNS-v6.2.0.apk",
+    "sha256":  "03b4650d17fa4283ce3f92f08bec3e878a71791451d09cdfc996e11e0910573f",
+    "notes":  "v6.2.0: Akilli DNS, Geri izle/Bastan izle, Xtream hesap bilgisi, kanal adi temizleme"
 }
