@@ -23,13 +23,11 @@ struct HomeView: View {
                     hero
                     discoverCard
                     if !store.continueWatching.isEmpty {
-                        PosterRow(title: "İzlemeye Devam Et", items: store.continueWatching, showProgress: true)
+                        PosterRow(title: "İzlemeye Devam Et", items: store.continueWatching, showProgress: true, deletable: true)
                     }
                     if !store.favoriteChannels.isEmpty {
                         ChannelRow(title: "Favoriler", items: store.favoriteChannels)
                     }
-                    let recentLive = store.recents.map(\.channel).filter { $0.kind == .live }
-                    if !recentLive.isEmpty { ChannelRow(title: "Son İzlenen Kanallar", items: Array(recentLive.prefix(15))) }
                     if !store.recentlyAdded.isEmpty { PosterRow(title: "Yeni Eklenenler", items: store.recentlyAdded) }
                     let top = store.movies.filter { $0.rating >= 7.5 }.sorted { $0.rating > $1.rating }.prefix(20)
                     if !top.isEmpty { PosterRow(title: "En Yüksek Puanlı Filmler", items: Array(top)) }
@@ -128,12 +126,24 @@ struct PosterRow: View {
     let title: String
     let items: [Channel]
     var showProgress = false
+    /// İzlemeye Devam Et: 🗑 on each card and "Tümünü sil" (forgets where it was left).
+    var deletable = false
     @EnvironmentObject private var store: Store
     @Environment(\.hk) private var hk
+    @State private var confirmAll = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            SectionTitle(text: title).padding(.horizontal, 16)
+            HStack {
+                SectionTitle(text: title)
+                if deletable {
+                    Button { confirmAll = true } label: {
+                        Label("Tümünü sil", systemImage: "trash").font(hk.f(13, .semibold)).foregroundColor(hk.dim)
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+            .padding(.horizontal, 16)
             ScrollView(.horizontal, showsIndicators: false) {
                 LazyHStack(spacing: 12) {
                     ForEach(items) { c in
@@ -141,10 +151,29 @@ struct PosterRow: View {
                             PosterCard(channel: c, progress: showProgress ? store.progress[c.url] : nil).frame(width: 120)
                         }
                         .buttonStyle(.plain)
+                        .overlay(alignment: .topTrailing) {
+                            if deletable {
+                                Button { withAnimation { store.forget(c.url) } } label: {
+                                    Image(systemName: "trash.fill").font(.system(size: 13, weight: .bold)).foregroundColor(.white)
+                                        .frame(width: 30, height: 30).background(Circle().fill(Color.black.opacity(0.65)))
+                                }
+                                .buttonStyle(.plain)
+                                .padding(6)
+                            }
+                        }
+                        .contextMenu {
+                            if deletable {
+                                Button(role: .destructive) { store.forget(c.url) } label: { Label("Sil (kaldığın yeri unut)", systemImage: "trash") }
+                            }
+                        }
                     }
                 }
                 .padding(.horizontal, 16)
             }
+        }
+        .confirmationDialog("Tüm film ve dizilerde kaldığın yerler silinsin mi?", isPresented: $confirmAll, titleVisibility: .visible) {
+            Button("Tümünü sil", role: .destructive) { store.forgetAllProgress() }
+            Button("Vazgeç", role: .cancel) {}
         }
     }
 }

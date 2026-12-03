@@ -35,7 +35,7 @@ final class Store: ObservableObject {
            let s = try? JSONDecoder().decode(State.self, from: d) {
             playlists = s.playlists
             favorites = Set(s.favorites)
-            recents = s.recents
+            recents = s.recents.filter { $0.channel.isVod }  // kanal geçmişi tutulmaz
             progress = s.progress
         }
         if let d = try? Data(contentsOf: dir.appendingPathComponent("channels.json")),
@@ -167,6 +167,7 @@ final class Store: ObservableObject {
     }
 
     func played(_ c: Channel) {
+        guard c.isVod else { return }  // yalnızca film/dizide kalınan yer saklanır
         recents.removeAll { $0.channel.url == c.url }
         recents.insert(Recent(channel: c, at: Date()), at: 0)
         if recents.count > 40 { recents.removeLast(recents.count - 40) }
@@ -201,4 +202,8 @@ final class Store: ObservableObject {
     }
 
     func clearHistory() { recents = []; progress = [:]; save() }
+
+    /// "Sil" on İzlemeye Devam Et: forget where this film/episode was left.
+    func forget(_ url: String) { recents.removeAll { $0.channel.url == url }; progress[url] = nil; save() }
+    func forgetAllProgress() { let urls = Set(continueWatching.map { $0.url }); recents.removeAll { urls.contains($0.channel.url) }; progress = [:]; save() }
 }
