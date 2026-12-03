@@ -23,6 +23,9 @@ final class PlayerModel: NSObject, ObservableObject {
     private var itemObservers: [NSKeyValueObservation] = []
     private var current: Channel?
     private var saveTick = 0
+    private var endObserver: NSObjectProtocol?
+    /// Called when a film/episode reaches its end (auto next episode).
+    var onEnded: (() -> Void)?
 
     override init() {
         super.init()
@@ -40,6 +43,9 @@ final class PlayerModel: NSObject, ObservableObject {
         if let timeObserver { player.removeTimeObserver(timeObserver) }
         timeObserver = nil
         itemObservers = []
+        if let endObserver { NotificationCenter.default.removeObserver(endObserver) }
+        endObserver = nil
+        onEnded = nil
     }
 
     static func asset(for c: Channel) -> AVURLAsset? {
@@ -78,6 +84,12 @@ final class PlayerModel: NSObject, ObservableObject {
                 Task { @MainActor in self?.videoSize = size }
             },
         ]
+        if let endObserver { NotificationCenter.default.removeObserver(endObserver) }
+        endObserver = NotificationCenter.default.addObserver(forName: .AVPlayerItemDidPlayToEndTime, object: item, queue: .main) { [weak self] _ in
+            guard let self else { return }
+            if c.isVod { Store.shared.clearProgress(c.url) }
+            self.onEnded?()
+        }
         player.replaceCurrentItem(with: item)
         player.play()
         Store.shared.played(c)
@@ -164,9 +176,16 @@ struct PlayerView: View {
     @State private var hideTask: Task<Void, Never>?
     @State private var fill = false
     @State private var scrubbing: Double?
+    @State private var episodesOpen = false
+    @State private var banner: String?
 
     private var ch: Channel { request.channel }
     private var isLive: Bool { ch.kind == .live }
+
+    /// The queue is one series' episodes (opened from the series screen or expanded below).
+    private var seriesList: Bool {
+        ch.kind == .series && request.list.count > 1 && request.list.allSatisfy { $0.kind == .series && $0.seriesKey == ch.seriesKey }
+    }
 
     var body: some View {
         GeometryReader { geo in
@@ -183,14 +202,24 @@ struct PlayerView: View {
                 }
                 if let err = model.error { errorBox(err) }
                 if controls { overlay(portrait: portrait) }
+                if episodesOpen { episodePanel(width: portrait ? geo.size.width * 0.88 : 400) }
+                if let banner {
+                    VStack { Text(banner).font(hk.f(14, .bold)).foregroundColor(.white)
+                        .padding(.horizontal, 16).padding(.vertical, 10)
+                        .background(Capsule().fill(Color.black.opacity(0.75)))
+                        .padding(.top, 70); Spacer() }
+                    .transition(.opacity)
+                }
             }
         }
         .statusBarHidden(!controls)
         .persistentSystemOverlays(.hidden)
         .onAppear {
             Orientation.apply(rotation)
+            model.onEnded = { episodeEnded() }
             model.play(ch)
             scheduleHide()
+            Task { await expandSeries() }
         }
         .onDisappear {
             model.cleanup()
@@ -212,6 +241,9 @@ struct PlayerView: View {
                     Text(subtitle).font(hk.f(12)).foregroundColor(.white.opacity(0.7)).lineLimit(1)
                 }
                 Spacer(minLength: 4)
+                if seriesList {
+                    circleButton("list.bullet.rectangle") { withAnimation(.easeInOut(duration: 0.2)) { episodesOpen.toggle() } }
+                }
                 circleButton(store.isFavorite(ch) ? "heart.fill" : "heart") { store.toggleFavorite(ch) }
                 if !portrait { AirPlayButton().frame(width: 40, height: 40) }
                 if AVPictureInPictureController.isPictureInPictureSupported() {
@@ -293,7 +325,103 @@ struct PlayerView: View {
     }
 
     private var nextEpisode: Channel? {
-        request.index + 1 < request.list.count ? request.list[request.index + 1] : nil
+        guard request.index + 1 < request.list.count else { return nil }
+        let n = request.list[request.index + 1]
+        return n.kind == .series && n.seriesKey == ch.seriesKey ? n : nil
+    }
+
+    // MARK: series — episode list + auto next
+
+    /// An episode opened from "İzlemeye devam" / favourites: load every episode of its series.
+    private func expandSeries() async {
+        let c = ch
+        guard c.kind == .series, c.season > 0, !c.seriesKey.isEmpty, !seriesList else { return }
+        var card = Channel(name: c.group.isEmpty ? c.seriesKey : c.group, url: "", logo: c.logo, group: c.group, kind: .series)
+        card.seriesKey = c.seriesKey
+        card.sourceId = c.sourceId
+        card.url = c.seriesKey.hasPrefix("xt:") ? Channel.xtSeries + String(c.seriesKey.dropFirst(3)) : Channel.m3uSeries + c.sourceId + ":" + c.seriesKey
+        guard let eps = try? await store.episodes(of: card), eps.count > 1,
+              let i = eps.firstIndex(where: { $0.url == c.url }), ch.url == c.url else { return }
+        request = PlayRequest(list: eps, index: i)
+    }
+
+    private func episodeEnded() {
+        guard ch.isVod, let next = nextEpisode else { return }
+        showBanner(String(format: "Sonraki bölüm: S%d B%d", next.season, next.episode))
+        zap(1)
+    }
+
+    private func showBanner(_ text: String) {
+        withAnimation { banner = text }
+        Task { @MainActor in
+            try? await Task.sleep(nanoseconds: 3_000_000_000)
+            withAnimation { if banner == text { banner = nil } }
+        }
+    }
+
+    private func episodePanel(width: CGFloat) -> some View {
+        let seasons = Array(Set(request.list.map(\.season))).sorted()
+        return HStack(spacing: 0) {
+            Spacer(minLength: 0)
+            VStack(alignment: .leading, spacing: 0) {
+                HStack {
+                    Text("Bölümler").font(hk.f(18, .bold)).foregroundColor(.white)
+                    Spacer()
+                    circleButton("xmark") { withAnimation { episodesOpen = false } }
+                }
+                .padding(16)
+                ScrollViewReader { proxy in
+                    ScrollView {
+                        LazyVStack(alignment: .leading, spacing: 6, pinnedViews: [.sectionHeaders]) {
+                            ForEach(seasons, id: \.self) { s in
+                                Section {
+                                    ForEach(Array(request.list.enumerated()).filter { $0.element.season == s }, id: \.element.url) { i, e in
+                                        episodeRow(i, e)
+                                    }
+                                } header: {
+                                    Text("\(s). Sezon").font(hk.f(13, .bold)).foregroundColor(hk.accent)
+                                        .frame(maxWidth: .infinity, alignment: .leading)
+                                        .padding(.horizontal, 16).padding(.vertical, 6)
+                                        .background(Color.black.opacity(0.85))
+                                }
+                            }
+                        }
+                        .padding(.bottom, 24)
+                    }
+                    .onAppear { proxy.scrollTo(ch.url, anchor: .center) }
+                }
+            }
+            .frame(width: width)
+            .background(Color(white: 0.05).opacity(0.96).ignoresSafeArea())
+        }
+        .transition(.move(edge: .trailing))
+    }
+
+    private func episodeRow(_ i: Int, _ e: Channel) -> some View {
+        let on = i == request.index
+        let pos = store.progress[e.url]
+        return Button {
+            request.index = i
+            model.play(request.channel)
+            withAnimation { episodesOpen = false }
+            scheduleHide()
+        } label: {
+            HStack(spacing: 12) {
+                Text("\(e.episode)").font(hk.f(15, .bold)).foregroundColor(on ? .black : .white)
+                    .frame(width: 40, height: 40)
+                    .background(RoundedRectangle(cornerRadius: 10).fill(on ? hk.accent : Color.white.opacity(0.1)))
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(e.name).font(hk.f(14, .semibold)).foregroundColor(.white).lineLimit(2)
+                    Text(on ? "▶ Şimdi oynatılıyor" : pos != nil ? "Kaldığın yer \(fmt(pos ?? 0))" : "\(e.season). Sezon \(e.episode). Bölüm")
+                        .font(hk.f(11.5)).foregroundColor(.white.opacity(0.6))
+                }
+                Spacer(minLength: 0)
+            }
+            .padding(.horizontal, 14).padding(.vertical, 8)
+            .background(RoundedRectangle(cornerRadius: 12).fill(on ? hk.accent.opacity(0.18) : Color.clear))
+        }
+        .id(e.url)
+        .padding(.horizontal, 6)
     }
 
     private func errorBox(_ err: String) -> some View {
@@ -364,7 +492,7 @@ struct PlayerView: View {
         hideTask?.cancel()
         hideTask = Task { @MainActor in
             try? await Task.sleep(nanoseconds: 4_500_000_000)
-            if !Task.isCancelled && model.playing && model.error == nil {
+            if !Task.isCancelled && model.playing && model.error == nil && !episodesOpen {
                 withAnimation(.easeInOut(duration: 0.3)) { controls = false }
             }
         }
