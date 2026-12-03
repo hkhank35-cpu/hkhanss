@@ -1,7 +1,7 @@
 {
-    "versionCode":  12,
-    "versionName":  "6.2.0",
-    "apk":  "HKHAANNS-v6.2.0.apk",
-    "sha256":  "03b4650d17fa4283ce3f92f08bec3e878a71791451d09cdfc996e11e0910573f",
-    "notes":  "v6.2.0: Akilli DNS, Geri izle/Bastan izle, Xtream hesap bilgisi, kanal adi temizleme"
+    "versionCode":  13,
+    "versionName":  "6.3.0",
+    "apk":  "HKHAANNS-v6.3.0.apk",
+    "sha256":  "d12271347d432fd4f1dd2c507a0f3e4ac1a1bfc5ad10b0e29e3e628ccbf0427e",
+    "notes":  "v6.3.0: Akilli DNS iyilestirmesi, dizide bolum listesi ve otomatik sonraki bolum, kanal gizle/yeniden adlandir, renkli tuslar, proxy, rehberde arama, cocuk izleme saatleri, otomatik yedek"
 }
