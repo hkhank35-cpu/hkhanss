@@ -1,7 +1,7 @@
 {
-    "versionCode":  19,
-    "versionName":  "7.1.1",
-    "apk":  "HKHAANNS-v7.1.1.apk",
-    "sha256":  "b47cd92fbb79984f6bd578e260f9ea200d6669bf5809b68a60fe2331bc0a4812",
-    "notes":  "v7.1.1: Çökme düzeltildi (TV kutusunda kanal açınca uygulama kapanıyordu). Oynatıcı yeniden ExoPlayer. IMDb kataloğu kaldırıldı. Uygulama daha hızlı."
+    "versionCode":  20,
+    "versionName":  "7.2.0",
+    "apk":  "HKHAANNS-v7.2.0.apk",
+    "sha256":  "498aad5ebe14294464a042ca28540840e7c1835fe084ab8e231a56bbfc6ef6ba",
+    "notes":  "Stremio eklentileri geri geldi (Eklentiler sekmesi), YouTube kaldırıldı"
 }
