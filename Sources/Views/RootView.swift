@@ -27,6 +27,9 @@ struct RootView: View {
     @StateObject private var router = Router.shared
     @ObservedObject private var radio = RadioModel.shared
     @Environment(\.hk) private var hk
+    @Environment(\.openURL) private var openURL
+    @State private var announcement: Announcement?
+    @State private var gate: String?
 
     var body: some View {
         Group {
@@ -48,6 +51,52 @@ struct RootView: View {
         .task {
             if store.channels.isEmpty && !store.playlists.isEmpty { await store.refresh() }
         }
+        .task { await checkRemote() }
+        .alert(announcementTitle, isPresented: Binding(get: { announcement != nil }, set: { if !$0 { announcement = nil } }), presenting: announcement) { a in
+            if !a.url.isEmpty, let u = URL(string: a.url) { Button("Aç") { openURL(u) } }
+            Button("Tamam", role: .cancel) {}
+        } message: { a in
+            Text(a.text)
+        }
+        .overlay { if let gate { gateView(gate) } }
+    }
+
+    // MARK: Yönetim paneli: engelli cihaz, zorunlu güncelleme, duyurular
+
+    private var announcementTitle: String {
+        guard let a = announcement else { return "" }
+        let ic = a.level == "warn" ? "⚠️ " : a.level == "promo" ? "🎁 " : "📣 "
+        return ic + a.title
+    }
+
+    @MainActor
+    private func checkRemote() async {
+        let rc = RemoteConfig.shared
+        await rc.refresh()
+        if rc.blocked {
+            gate = "Bu cihaz yönetici tarafından devre dışı bırakıldı.\nCihaz kimliği: \(RemoteConfig.deviceId)"
+            return
+        }
+        if let min = rc.needsUpdate {
+            gate = "Bu sürüm artık desteklenmiyor. Lütfen en az \(min) sürümünü kurun."
+            return
+        }
+        try? await Task.sleep(nanoseconds: 2_500_000_000)
+        announcement = rc.nextAnnouncement()
+    }
+
+    private func gateView(_ text: String) -> some View {
+        ZStack {
+            hk.bg.ignoresSafeArea()
+            VStack(spacing: 20) {
+                Image("Emblem").resizable().scaledToFit().frame(width: 120, height: 120)
+                Text(text).font(hk.f(17, .semibold)).foregroundColor(.white).multilineTextAlignment(.center)
+                if RemoteConfig.shared.needsUpdate != nil, let u = URL(string: "https://github.com/hkhank35-cpu/hkhanss/releases") {
+                    GradientButton(title: "Yeni sürümü indir", icon: "arrow.down.circle.fill") { openURL(u) }
+                }
+            }
+            .padding(30)
+        }
     }
 
     private var tabs: some View {
@@ -60,8 +109,8 @@ struct RootView: View {
                 .tabItem { Label("Film", systemImage: "film.fill") }.tag(2)
             NavigationStack { PosterGridView(kind: .series) }
                 .tabItem { Label("Dizi", systemImage: "play.rectangle.on.rectangle.fill") }.tag(3)
-            NavigationStack { LiveView(kind: .radio) }
-                .tabItem { Label("Radyo", systemImage: "radio.fill") }.tag(4)
+            NavigationStack { CatalogView() }
+                .tabItem { Label("Katalog", systemImage: "square.grid.2x2.fill") }.tag(4)
         }
         .safeAreaInset(edge: .bottom, spacing: 0) {
             if radio.current != nil && !router.radioOpen { miniRadio.padding(.bottom, 54) }

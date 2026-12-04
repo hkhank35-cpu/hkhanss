@@ -483,7 +483,7 @@ struct PlayerView: View {
                 } else {
                     bigButton("gobackward.10", 30) { model.skip(-10); scheduleHide() }
                 }
-                bigButton(model.paused ? "play.fill" : "pause.fill", 44) { model.toggle(); scheduleHide() }
+                GoldPlayButton(paused: model.paused, size: portrait ? 78 : 88) { model.toggle(); scheduleHide() }
                 if !ch.isVod {
                     bigButton("forward.end.fill", 28) { zap(1) }
                 } else {

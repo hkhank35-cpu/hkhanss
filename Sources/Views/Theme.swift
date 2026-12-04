@@ -135,3 +135,84 @@ struct GroupBar: View {
         }
     }
 }
+
+// MARK: - GÖKTÜRKSS oynat düğmesi: Ay Yıldız / Bozkurt / Klasik (Ayarlar › Oynatıcı)
+
+/// Polygons drawn in a 24×24 box, filled even-odd (holes for the wolf's eyes and nose).
+struct GlyphShape: Shape {
+    let polys: [[CGPoint]]
+    func path(in rect: CGRect) -> Path {
+        let s = min(rect.width, rect.height) / 24
+        let ox = rect.midX - 12 * s, oy = rect.midY - 12 * s
+        var p = Path()
+        for poly in polys where poly.count > 2 {
+            p.addLines(poly.map { CGPoint(x: ox + $0.x * s, y: oy + $0.y * s) })
+            p.closeSubpath()
+        }
+        return p
+    }
+
+    private static func arc(_ cx: Double, _ cy: Double, _ r: Double, from a0: Double, to a1: Double, steps: Int = 40) -> [CGPoint] {
+        (0...steps).map { i -> CGPoint in
+            let a = (a0 + (a1 - a0) * Double(i) / Double(steps)) * .pi / 180
+            return CGPoint(x: cx + r * cos(a), y: cy + r * sin(a))
+        }
+    }
+
+    /// Crescent (two circles) + five-pointed star pointing at it.
+    static let ayYildiz = GlyphShape(polys: [
+        arc(8.7, 12, 7, from: -34.05, to: -325.95) + arc(10.5, 12, 5.6, from: 44.4, to: 315.6),
+        (0..<10).map { i -> CGPoint in
+            let a = Double.pi + Double(i) * Double.pi / 5
+            let r = i % 2 == 0 ? 3.3 : 1.33
+            return CGPoint(x: 18.6 + r * cos(a), y: 12 + r * sin(a))
+        },
+    ])
+
+    /// Geometric wolf head (bozkurt) with eye and nose cut-outs.
+    static let kurt = GlyphShape(polys: [
+        [(4.6, 2.6), (8.6, 7.4), (12, 6.4), (15.4, 7.4), (19.4, 2.6), (19.8, 10.6), (21.6, 13.6), (16.2, 16.4), (12, 21.8), (7.8, 16.4), (2.4, 13.6), (4.2, 10.6)].map { CGPoint(x: $0.0, y: $0.1) },
+        [(7.6, 11), (10.8, 12.3), (8.7, 13)].map { CGPoint(x: $0.0, y: $0.1) },
+        [(16.4, 11), (13.2, 12.3), (15.3, 13)].map { CGPoint(x: $0.0, y: $0.1) },
+        [(10.9, 18.3), (13.1, 18.3), (12, 19.7)].map { CGPoint(x: $0.0, y: $0.1) },
+    ])
+
+    static let klasik = GlyphShape(polys: [[CGPoint(x: 9, y: 6), CGPoint(x: 9, y: 18), CGPoint(x: 18.5, y: 12)]])
+}
+
+/// The chosen play symbol (0 ay yıldız, 1 bozkurt, 2 klasik).
+struct PlayGlyph: View {
+    @AppStorage("playIcon") private var playIcon = 0
+    var body: some View {
+        (playIcon == 1 ? GlyphShape.kurt : playIcon == 2 ? GlyphShape.klasik : GlyphShape.ayYildiz)
+            .fill(style: FillStyle(eoFill: true))
+    }
+}
+
+/// Round gold play / pause button of the player.
+struct GoldPlayButton: View {
+    let paused: Bool
+    var size: CGFloat = 84
+    let action: () -> Void
+
+    static let gold = LinearGradient(colors: [Color(hex: 0xFFF3C9), Color(hex: 0xE6BC5C), Color(hex: 0x9C6B19)], startPoint: .topLeading, endPoint: .bottomTrailing)
+
+    var body: some View {
+        Button(action: action) {
+            ZStack {
+                Circle().fill(GoldPlayButton.gold)
+                Circle().stroke(Color(hex: 0xFFE6A0).opacity(0.5), lineWidth: 1.5)
+                if paused {
+                    PlayGlyph().frame(width: size * 0.56, height: size * 0.56)
+                } else {
+                    Image(systemName: "pause.fill").font(.system(size: size * 0.36, weight: .black))
+                }
+            }
+            .foregroundColor(Color(hex: 0x1A1204))
+            .frame(width: size, height: size)
+            .shadow(color: Color(hex: 0xE6BC5C).opacity(0.45), radius: 16)
+            .overlay(Circle().stroke(Color(hex: 0xE6BC5C).opacity(0.22), lineWidth: 5).padding(-5))
+        }
+        .buttonStyle(.plain)
+    }
+}

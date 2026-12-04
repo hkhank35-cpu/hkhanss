@@ -47,6 +47,9 @@ struct HomeView: View {
             ToolbarItem(placement: .navigationBarTrailing) {
                 Button { discover = true } label: { Text("🎲") }
             }
+            ToolbarItem(placement: .navigationBarLeading) {
+                NavigationLink { LiveView(kind: .radio) } label: { Image(systemName: "radio.fill") }
+            }
         }
         .sheet(isPresented: $discover) { DiscoverView() }
     }

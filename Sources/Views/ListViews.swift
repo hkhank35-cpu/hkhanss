@@ -143,6 +143,7 @@ struct DetailView: View {
     @State private var season = 1
     @State private var loading = false
     @State private var error: String?
+    @State private var imdb: CatalogItem?
 
     private var isSeries: Bool { channel.isSeriesCard }
     private var seasons: [Int] { Array(Set(episodes.map(\.season))).sorted() }
@@ -152,6 +153,12 @@ struct DetailView: View {
             VStack(alignment: .leading, spacing: 18) {
                 header
                 if isSeries { episodeList } else { playButtons }
+                if channel.plot.isEmpty, let p = imdb?.plot, !p.isEmpty {
+                    Text(p).font(hk.f(15)).foregroundColor(.white.opacity(0.85))
+                }
+                if let c = imdb?.cast, !c.isEmpty {
+                    Text("Oyuncular: " + c).font(hk.f(13)).foregroundColor(hk.dim)
+                }
                 if !channel.plot.isEmpty {
                     Text(channel.plot).font(hk.f(15)).foregroundColor(.white.opacity(0.85))
                 }
@@ -173,6 +180,7 @@ struct DetailView: View {
             }
         }
         .task { if isSeries && episodes.isEmpty { await loadEpisodes() } }
+        .task { imdb = await Imdb.lookup(channel.name, series: channel.kind == .series || isSeries) }
     }
 
     private var header: some View {
@@ -184,7 +192,10 @@ struct DetailView: View {
                     .font(hk.f(11, .bold)).tracking(1.2).foregroundColor(.black)
                     .padding(.horizontal, 8).padding(.vertical, 3).background(RoundedRectangle(cornerRadius: 6).fill(hk.accent))
                 Text(channel.name).font(hk.f(22, .bold)).foregroundColor(.white).lineLimit(4)
-                if channel.rating > 0 {
+                if let r = imdb?.rating, r > 0 {
+                    Text(String(format: "IMDb ★ %.1f", r)).font(.system(size: 14, weight: .heavy)).foregroundColor(.black)
+                        .padding(.horizontal, 8).padding(.vertical, 3).background(RoundedRectangle(cornerRadius: 6).fill(Color(hex: 0xF5C518)))
+                } else if channel.rating > 0 {
                     Text(String(format: "★ %.1f / 10", channel.rating)).font(hk.f(15, .bold)).foregroundColor(hk.gold)
                 }
                 Text([channel.group, channel.genre].filter { !$0.isEmpty }.joined(separator: " · "))
