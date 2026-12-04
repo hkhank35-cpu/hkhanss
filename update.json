@@ -1,7 +1,7 @@
 {
-    "versionCode":  18,
-    "versionName":  "7.1.0",
-    "apk":  "HKHAANNS-v7.1.0.apk",
-    "sha256":  "5db6417f3954d891c02ac83586d1367d257cefd491550a8e503a6bcafe9d5359",
-    "notes":  "v7.1.0: VLC oynatıcı motoru (TV kutusu ve Android TV\u0027de varsayılan; takılmasız, bozulmasız yayın; MENU tuşu ExoPlayer\u0027a geçer). Uygulama yeniden hızlı: yayın akışı her kanal değişiminde baştan okunmuyor."
+    "versionCode":  19,
+    "versionName":  "7.1.1",
+    "apk":  "HKHAANNS-v7.1.1.apk",
+    "sha256":  "b47cd92fbb79984f6bd578e260f9ea200d6669bf5809b68a60fe2331bc0a4812",
+    "notes":  "v7.1.1: Çökme düzeltildi (TV kutusunda kanal açınca uygulama kapanıyordu). Oynatıcı yeniden ExoPlayer. IMDb kataloğu kaldırıldı. Uygulama daha hızlı."
 }
