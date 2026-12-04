@@ -19,20 +19,50 @@ final class PlayerModel: NSObject, ObservableObject {
     @Published var buffering = true
     @Published var error: String?
     @Published var videoSize: CGSize = .zero
-    private var timeObserver: Any?
+    /// Live: the rewindable window (seekable range of the stream).
+    @Published var liveStart: Double = 0
+    @Published var liveEnd: Double = 0
+    /// The user paused (live or film); the watchdog leaves a paused player alone.
+    @Published var paused = false
+    @Published var audioOptions: [AVMediaSelectionOption] = []
+    @Published var subtitleOptions: [AVMediaSelectionOption] = []
+    @Published var speed: Float = 1
+    @Published var sleepAt: Date?
+    /// One-line message for the banner (reconnecting, …); the view shows it and clears it.
+    @Published var notice: String?
+    private var audioGroup: AVMediaSelectionGroup?
+    private var subGroup: AVMediaSelectionGroup?
+    private var timer: Timer?
     private var itemObservers: [NSKeyValueObservation] = []
+    private var noteObservers: [NSObjectProtocol] = []
     private var current: Channel?
     private var saveTick = 0
-    private var endObserver: NSObjectProtocol?
+    private var retries = 0
+    private var playingTicks = 0
+    private var waitingSince: Date?
+    private var lastPos: Double = -1
+    private var frozenSince: Date?
+    private var lastSeek = Date.distantPast
+    private var resumedURL: String?
     /// Called when a film/episode reaches its end (auto next episode).
     var onEnded: (() -> Void)?
+    /// Called when the sleep timer runs out.
+    var onSleep: (() -> Void)?
+
+    var behind: Double { liveEnd > 0 ? max(0, liveEnd - position) : 0 }
+    var canRewind: Bool { liveEnd - liveStart > 15 }
+    var atLive: Bool { !paused && behind < 8 }
 
     override init() {
         super.init()
         player.automaticallyWaitsToMinimizeStalling = true
-        timeObserver = player.addPeriodicTimeObserver(forInterval: CMTime(seconds: 0.5, preferredTimescale: 600), queue: .main) { [weak self] t in
-            Task { @MainActor in self?.tick(t) }
+        // A timer, not a periodic time observer: that one stops firing while the stream stalls,
+        // and the stall is exactly what the watchdog has to notice.
+        let t = Timer(timeInterval: 0.5, repeats: true) { [weak self] _ in
+            Task { @MainActor in self?.tick() }
         }
+        RunLoop.main.add(t, forMode: .common)
+        timer = t
     }
 
     func cleanup() {
@@ -40,12 +70,13 @@ final class PlayerModel: NSObject, ObservableObject {
         Store.shared.flushProgress()
         player.pause()
         player.replaceCurrentItem(with: nil)
-        if let timeObserver { player.removeTimeObserver(timeObserver) }
-        timeObserver = nil
+        timer?.invalidate()
+        timer = nil
         itemObservers = []
-        if let endObserver { NotificationCenter.default.removeObserver(endObserver) }
-        endObserver = nil
+        noteObservers.forEach { NotificationCenter.default.removeObserver($0) }
+        noteObservers = []
         onEnded = nil
+        onSleep = nil
     }
 
     static func asset(for c: Channel) -> AVURLAsset? {
@@ -55,27 +86,45 @@ final class PlayerModel: NSObject, ObservableObject {
         return AVURLAsset(url: url, options: ["AVURLAssetHTTPHeaderFieldsKey": headers])
     }
 
-    func play(_ c: Channel) {
-        save()
+    func play(_ c: Channel, resumeAt: Double? = nil, isRetry: Bool = false) {
+        if !isRetry { save(); retries = 0 }
         current = c
         error = nil
         buffering = true
         position = 0
         duration = 0
+        liveStart = 0
+        liveEnd = 0
+        paused = false
+        waitingSince = nil
+        frozenSince = nil
+        lastPos = -1
+        playingTicks = 0
+        lastSeek = Date()
+        audioOptions = []
+        subtitleOptions = []
+        audioGroup = nil
+        subGroup = nil
         guard let asset = PlayerModel.asset(for: c) else { error = "Geçersiz yayın adresi"; return }
         let item = AVPlayerItem(asset: asset)
-        item.preferredForwardBufferDuration = c.kind == .live ? 4 : 0
+        // 0 = AVPlayer decides; a fixed 4 s forward buffer made weak connections stutter.
+        item.preferredForwardBufferDuration = 0
+        let resume: Double? = isRetry ? resumeAt : (c.isVod ? Store.shared.progress[c.url] : nil)
+        resumedURL = nil
         itemObservers = [
             item.observe(\.status) { [weak self] it, _ in
                 let status = it.status
                 let err = it.error
                 Task { @MainActor in
-                    guard let self else { return }
+                    guard let self, self.current?.url == c.url else { return }
                     if status == .failed {
-                        self.error = PlayerModel.describe(err, url: c.url)
-                        self.buffering = false
-                    } else if status == .readyToPlay, c.isVod, let saved = Store.shared.progress[c.url], saved > 5 {
-                        self.player.seek(to: CMTime(seconds: saved, preferredTimescale: 600))
+                        self.failed(err, c)
+                    } else if status == .readyToPlay {
+                        if self.resumedURL != c.url, let r = resume, r > 5 {
+                            self.resumedURL = c.url
+                            self.seek(r)
+                        }
+                        await self.loadOptions(asset)
                     }
                 }
             },
@@ -84,33 +133,123 @@ final class PlayerModel: NSObject, ObservableObject {
                 Task { @MainActor in self?.videoSize = size }
             },
         ]
-        if let endObserver { NotificationCenter.default.removeObserver(endObserver) }
-        endObserver = NotificationCenter.default.addObserver(forName: .AVPlayerItemDidPlayToEndTime, object: item, queue: .main) { [weak self] _ in
-            guard let self else { return }
-            if c.isVod { Store.shared.clearProgress(c.url) }
-            self.onEnded?()
-        }
+        noteObservers.forEach { NotificationCenter.default.removeObserver($0) }
+        noteObservers = [
+            NotificationCenter.default.addObserver(forName: .AVPlayerItemDidPlayToEndTime, object: item, queue: .main) { [weak self] _ in
+                Task { @MainActor in
+                    guard let self else { return }
+                    if c.isVod {
+                        Store.shared.clearProgress(c.url)
+                        self.onEnded?()
+                    } else {
+                        // A live stream that "ends" has dropped: reconnect.
+                        self.reconnect("Yayın kesildi, yeniden bağlanılıyor…")
+                    }
+                }
+            },
+            NotificationCenter.default.addObserver(forName: .AVPlayerItemFailedToPlayToEndTime, object: item, queue: .main) { [weak self] note in
+                let err = note.userInfo?[AVPlayerItemFailedToPlayToEndTimeErrorKey] as? Error
+                Task { @MainActor in self?.failed(err, c) }
+            },
+        ]
         player.replaceCurrentItem(with: item)
         player.play()
-        Store.shared.played(c)
+        if c.isVod, speed != 1 { player.rate = speed }
+        if !isRetry { Store.shared.played(c) }
+    }
+
+    private static func unsupported(_ url: String) -> String? {
+        let path = url.lowercased().components(separatedBy: "?")[0]
+        for ext in [".mkv", ".avi", ".wmv", ".flv"] where path.hasSuffix(ext) {
+            return "Bu biçim (\(ext.dropFirst())) iPhone'un oynatıcısında açılmıyor. VLC ile açabilirsiniz."
+        }
+        return nil
     }
 
     private static func describe(_ e: Error?, url: String) -> String {
+        if let u = unsupported(url) { return u }
         let path = url.lowercased().components(separatedBy: "?")[0]
-        if path.hasSuffix(".mkv") || path.hasSuffix(".avi") || path.hasSuffix(".ts") || path.hasSuffix(".wmv") {
-            return "Bu biçim (\(path.components(separatedBy: ".").last ?? "")) iPhone'un oynatıcısında açılmıyor. VLC ile açabilirsiniz."
-        }
+        if path.hasSuffix(".ts") { return "Bu yayın biçimi (MPEG-TS) iPhone'da doğrudan açılmıyor. VLC ile açabilirsiniz." }
         return (e as NSError?)?.localizedDescription ?? "Yayın açılamadı"
     }
 
-    private func tick(_ t: CMTime) {
+    /// Playback error: a few quiet reconnects first (films continue at the same second), then the error box.
+    private func failed(_ e: Error?, _ c: Channel) {
+        guard current?.url == c.url, error == nil else { return }
+        if PlayerModel.unsupported(c.url) == nil, retries < 3 {
+            reconnect("Bağlantı koptu, yeniden bağlanılıyor…")
+            return
+        }
+        error = PlayerModel.describe(e, url: c.url)
+        buffering = false
+    }
+
+    func reconnect(_ message: String) {
+        guard let c = current else { return }
+        if retries >= 5 {
+            error = "Yayından veri gelmiyor. Tekrar deneyin ya da başka bir kanala geçin."
+            buffering = false
+            return
+        }
+        retries += 1
+        notice = message
+        let at: Double? = c.isVod && position > 5 ? position : nil
+        let delay = UInt64(retries) * 700_000_000
+        waitingSince = nil
+        frozenSince = nil
+        Task { @MainActor in
+            try? await Task.sleep(nanoseconds: delay)
+            guard self.current?.url == c.url else { return }
+            self.play(c, resumeAt: at, isRetry: true)
+        }
+    }
+
+    private func tick() {
         let item = player.currentItem
-        playing = player.timeControlStatus == .playing
-        buffering = player.timeControlStatus == .waitingToPlayAtSpecifiedRate
-        position = t.seconds.isFinite ? t.seconds : 0
+        let status = player.timeControlStatus
+        playing = status == .playing
+        buffering = status == .waitingToPlayAtSpecifiedRate && error == nil
+        let t = player.currentTime().seconds
+        position = t.isFinite ? t : 0
         if let d = item?.duration.seconds, d.isFinite { duration = d } else { duration = 0 }
+        if duration == 0, let r = item?.seekableTimeRanges.last?.timeRangeValue {
+            let s = r.start.seconds, e = r.end.seconds
+            if s.isFinite, e.isFinite { liveStart = s; liveEnd = e }
+        }
         saveTick += 1
         if saveTick % 20 == 0 { save() }
+        if playing { playingTicks += 1; if playingTicks > 40 { retries = 0 } } else { playingTicks = 0 }
+        if let s = sleepAt, Date() >= s {
+            sleepAt = nil
+            player.pause()
+            paused = true
+            onSleep?()
+        }
+        watchdog(status)
+    }
+
+    /// Takılma bekçisi: a stream that stops sending data (or freezes) without an error is reopened.
+    private func watchdog(_ status: AVPlayer.TimeControlStatus) {
+        guard let c = current, error == nil, !paused, player.currentItem != nil else { waitingSince = nil; frozenSince = nil; return }
+        let now = Date()
+        if now.timeIntervalSince(lastSeek) < 8 { return }
+        if status == .waitingToPlayAtSpecifiedRate {
+            frozenSince = nil
+            let since = waitingSince ?? now
+            waitingSince = since
+            if now.timeIntervalSince(since) > (c.isVod ? 20 : 12) {
+                waitingSince = nil
+                reconnect("Yayın takıldı, yeniden bağlanılıyor…")
+            }
+            return
+        }
+        waitingSince = nil
+        guard status == .playing, !c.isVod else { frozenSince = nil; return }
+        if position != lastPos { lastPos = position; frozenSince = now; return }
+        if let f = frozenSince, now.timeIntervalSince(f) > 10 {
+            frozenSince = nil
+            reconnect("Görüntü dondu, yeniden bağlanılıyor…")
+        }
     }
 
     private func save() {
@@ -118,10 +257,69 @@ final class PlayerModel: NSObject, ObservableObject {
         Store.shared.setProgress(c.url, position, duration: duration)
     }
 
-    func toggle() { playing ? player.pause() : player.play() }
-    func seek(_ to: Double) { player.seek(to: CMTime(seconds: max(0, to), preferredTimescale: 600)) }
+    // MARK: controls
+
+    func toggle() {
+        if paused {
+            paused = false
+            player.play()
+            if current?.isVod == true, speed != 1 { player.rate = speed }
+        } else {
+            paused = true
+            player.pause()
+        }
+    }
+
+    func seek(_ to: Double) {
+        lastSeek = Date()
+        player.seek(to: CMTime(seconds: max(0, to), preferredTimescale: 600))
+    }
+
     func skip(_ by: Double) { seek(position + by) }
+
+    /// Canlı yayında geri / ileri sar (yayının kayıt penceresi içinde).
+    func liveSeek(_ by: Double) {
+        guard liveEnd - liveStart > 3 else { notice = "Bu yayında geri sarılacak kayıt yok"; return }
+        seek(min(liveEnd, max(liveStart + 1, position + by)))
+        if paused { toggle() }
+    }
+
+    func goLive() {
+        lastSeek = Date()
+        if liveEnd > 0 { player.seek(to: CMTime(seconds: liveEnd, preferredTimescale: 600)) }
+        paused = false
+        player.play()
+        notice = "Canlı yayına dönüldü"
+    }
+
+    func setSpeed(_ s: Float) {
+        speed = s
+        if !paused { player.rate = s }
+    }
+
+    // MARK: audio / subtitles
+
+    private func loadOptions(_ asset: AVURLAsset) async {
+        let a = (try? await asset.loadMediaSelectionGroup(for: .audible)) ?? nil
+        let s = (try? await asset.loadMediaSelectionGroup(for: .legible)) ?? nil
+        audioGroup = a
+        subGroup = s
+        audioOptions = a?.options ?? []
+        subtitleOptions = s?.options.filter { !$0.hasMediaCharacteristic(.containsOnlyForcedSubtitles) } ?? []
+    }
+
+    func select(_ o: AVMediaSelectionOption?, audio: Bool) {
+        guard let item = player.currentItem, let g = audio ? audioGroup : subGroup else { return }
+        item.select(o, in: g)
+        objectWillChange.send()
+    }
+
+    func isSelected(_ o: AVMediaSelectionOption?, audio: Bool) -> Bool {
+        guard let item = player.currentItem, let g = audio ? audioGroup : subGroup else { return false }
+        return item.currentMediaSelection.selectedMediaOption(in: g) == o
+    }
 }
+
 
 /// Plain AVPlayerLayer host (our own controls sit on top).
 struct VideoSurface: UIViewRepresentable {
@@ -178,6 +376,9 @@ struct PlayerView: View {
     @State private var scrubbing: Double?
     @State private var episodesOpen = false
     @State private var banner: String?
+    @State private var prevIndex: Int?
+    @State private var recAsk = false
+    @StateObject private var rec = Recorder.shared
 
     private var ch: Channel { request.channel }
     private var isLive: Bool { ch.kind == .live }
@@ -214,8 +415,23 @@ struct PlayerView: View {
         }
         .statusBarHidden(!controls)
         .persistentSystemOverlays(.hidden)
+        .onChange(of: model.notice) { n in
+            guard let n else { return }
+            showBanner(n)
+            model.notice = nil
+        }
+        .confirmationDialog("Kaydet · \(ch.name)", isPresented: $recAsk, titleVisibility: .visible) {
+            Button("30 dakika") { startRec(30) }
+            Button("60 dakika") { startRec(60) }
+            Button("2 saat") { startRec(120) }
+            Button("Ben durdurana kadar") { startRec(0) }
+            Button("Vazgeç", role: .cancel) {}
+        } message: {
+            Text("Kayıt, Dosyalar › Bu iPhone'da › GÖKTÜRKSS › Kayıtlar klasörüne yazılır. Uygulama açıkken kayıt sürer.")
+        }
         .onAppear {
             Orientation.apply(rotation)
+            model.onSleep = { dismiss() }
             model.onEnded = { episodeEnded() }
             model.play(ch)
             scheduleHide()
@@ -244,6 +460,7 @@ struct PlayerView: View {
                 if seriesList {
                     circleButton("list.bullet.rectangle") { withAnimation(.easeInOut(duration: 0.2)) { episodesOpen.toggle() } }
                 }
+                optionsMenu
                 circleButton(store.isFavorite(ch) ? "heart.fill" : "heart") { store.toggleFavorite(ch) }
                 if !portrait { AirPlayButton().frame(width: 40, height: 40) }
                 if AVPictureInPictureController.isPictureInPictureSupported() {
@@ -266,7 +483,7 @@ struct PlayerView: View {
                 } else {
                     bigButton("gobackward.10", 30) { model.skip(-10); scheduleHide() }
                 }
-                bigButton(model.playing ? "pause.fill" : "play.fill", 44) { model.toggle(); scheduleHide() }
+                bigButton(model.paused ? "play.fill" : "pause.fill", 44) { model.toggle(); scheduleHide() }
                 if !ch.isVod {
                     bigButton("forward.end.fill", 28) { zap(1) }
                 } else {
@@ -291,20 +508,8 @@ struct PlayerView: View {
                         Text(fmt(scrubbing ?? model.position)); Spacer(); Text("-" + fmt(model.duration - (scrubbing ?? model.position)))
                     }
                     .font(hk.f(12).monospacedDigit()).foregroundColor(.white.opacity(0.8))
-                } else {
-                    HStack(spacing: 8) {
-                        Circle().fill(Color.red).frame(width: 8, height: 8)
-                        Text("CANLI").font(hk.f(13, .bold)).foregroundColor(.white)
-                        if model.videoSize.height > 0 {
-                            Text("\(Int(model.videoSize.height))p").font(hk.f(12, .bold)).foregroundColor(hk.accent)
-                                .padding(.horizontal, 6).padding(.vertical, 2)
-                                .background(RoundedRectangle(cornerRadius: 4).stroke(hk.accent))
-                        }
-                        Spacer()
-                        if request.list.count > 1 {
-                            Text("\(request.index + 1) / \(request.list.count)").font(hk.f(12)).foregroundColor(.white.opacity(0.7))
-                        }
-                    }
+                } else if !ch.isVod {
+                    liveBar
                 }
                 if ch.kind == .series, nextEpisode != nil {
                     HStack { Spacer(); Button { zap(1) } label: {
@@ -317,6 +522,126 @@ struct PlayerView: View {
             .background(LinearGradient(colors: [.clear, .black.opacity(0.75)], startPoint: .top, endPoint: .bottom).ignoresSafeArea())
         }
         .transition(.opacity)
+    }
+
+    // MARK: live control panel — ⏪ 30 · ⏯ · 30 ⏩ · ● CANLI · ⏺ Kayıt · ↩ Önceki kanal
+
+    @ViewBuilder
+    private var liveBar: some View {
+        VStack(spacing: 10) {
+            if model.canRewind {
+                Slider(value: Binding(get: { scrubbing ?? model.position }, set: { scrubbing = $0 }),
+                       in: model.liveStart...max(model.liveEnd, model.liveStart + 1),
+                       onEditingChanged: { editing in
+                    if !editing, let s = scrubbing { model.seek(s); scrubbing = nil }
+                    scheduleHide()
+                })
+                .tint(.red)
+            }
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 8) {
+                    if model.canRewind {
+                        pill("gobackward.30", "30 sn") { model.liveSeek(-30) }
+                    }
+                    pill(model.paused ? "play.fill" : "pause.fill", model.paused ? "Devam" : "Duraklat") { model.toggle() }
+                    if model.canRewind && !model.atLive && model.behind > 8 {
+                        pill("goforward.30", "30 sn") { model.liveSeek(30) }
+                    }
+                    if model.atLive {
+                        pill("circle.fill", "CANLI", tint: .red) { model.goLive() }
+                    } else {
+                        pill("forward.end.fill", "Canlıya dön −\(fmt(model.behind))", tint: hk.accent) { model.goLive() }
+                    }
+                    if let job = rec.job(for: ch.url) {
+                        pill("stop.fill", "Kaydı durdur \(fmt(Date().timeIntervalSince(job.startedAt)))", tint: .white, fill: .red) {
+                            rec.stop(ch.url)
+                            showBanner("Kayıt durduruldu · Dosyalar › GÖKTÜRKSS › Kayıtlar")
+                        }
+                    } else {
+                        pill("record.circle", "Kayıt", tint: .red) { recAsk = true }
+                    }
+                    if let p = prevIndex, p != request.index, p < request.list.count {
+                        pill("arrow.uturn.backward", "Önceki kanal") { go(p) }
+                    }
+                    if model.videoSize.height > 0 {
+                        Text("\(Int(model.videoSize.height))p").font(hk.f(12, .bold)).foregroundColor(hk.accent)
+                            .padding(.horizontal, 8).padding(.vertical, 4)
+                            .background(RoundedRectangle(cornerRadius: 6).stroke(hk.accent))
+                    }
+                    if request.list.count > 1 {
+                        Text("\(request.index + 1) / \(request.list.count)").font(hk.f(12)).foregroundColor(.white.opacity(0.7))
+                    }
+                }
+                .padding(.vertical, 2)
+            }
+        }
+    }
+
+    private func pill(_ icon: String, _ label: String, tint: Color = .white, fill: Color = Color.white.opacity(0.12), action: @escaping () -> Void) -> some View {
+        Button {
+            action()
+            scheduleHide()
+        } label: {
+            HStack(spacing: 6) {
+                Image(systemName: icon).font(.system(size: 13, weight: .bold))
+                Text(label).font(hk.f(13, .bold)).lineLimit(1)
+            }
+            .foregroundColor(tint)
+            .padding(.horizontal, 14).frame(height: 36)
+            .background(Capsule().fill(fill))
+            .overlay(Capsule().stroke(Color.white.opacity(0.15)))
+        }
+    }
+
+    private func startRec(_ minutes: Int) {
+        rec.start(ch, minutes: minutes)
+        showBanner("⏺ Kayıt başladı")
+        scheduleHide()
+    }
+
+    /// ⋯ menu: audio track, subtitles, speed, sleep timer.
+    private var optionsMenu: some View {
+        Menu {
+            if model.audioOptions.count > 1 {
+                Section("Ses") {
+                    ForEach(model.audioOptions, id: \.self) { o in
+                        Button { model.select(o, audio: true) } label: { check(o.displayName, model.isSelected(o, audio: true)) }
+                    }
+                }
+            }
+            if !model.subtitleOptions.isEmpty {
+                Section("Altyazı") {
+                    Button { model.select(nil, audio: false) } label: { check("Kapalı", model.isSelected(nil, audio: false)) }
+                    ForEach(model.subtitleOptions, id: \.self) { o in
+                        Button { model.select(o, audio: false) } label: { check(o.displayName, model.isSelected(o, audio: false)) }
+                    }
+                }
+            }
+            if ch.isVod {
+                Section("Oynatma hızı") {
+                    ForEach([Float(0.75), 1, 1.25, 1.5, 2], id: \.self) { s in
+                        Button { model.setSpeed(s) } label: { check(s == 1 ? "Normal" : "\(s.formatted())x", model.speed == s) }
+                    }
+                }
+            }
+            Section(model.sleepAt.map { "Uyku · \(max(1, Int($0.timeIntervalSinceNow / 60))) dk kaldı" } ?? "Uyku zamanlayıcı") {
+                ForEach([0, 15, 30, 60, 90], id: \.self) { m in
+                    Button {
+                        model.sleepAt = m > 0 ? Date().addingTimeInterval(Double(m) * 60) : nil
+                        showBanner(m > 0 ? "Uyku zamanlayıcı: \(m) dakika" : "Uyku zamanlayıcı kapalı")
+                    } label: { check(m > 0 ? "\(m) dakika" : "Kapalı", m == 0 && model.sleepAt == nil) }
+                }
+            }
+        } label: {
+            Image(systemName: "ellipsis").font(.system(size: 17, weight: .semibold)).foregroundColor(.white)
+                .frame(width: 40, height: 40).background(Circle().fill(Color.white.opacity(0.12)))
+        }
+        .simultaneousGesture(TapGesture().onEnded { hideTask?.cancel() })
+    }
+
+    @ViewBuilder
+    private func check(_ title: String, _ on: Bool) -> some View {
+        if on { Label(title, systemImage: "checkmark") } else { Text(title) }
     }
 
     private var subtitle: String {
@@ -468,6 +793,12 @@ struct PlayerView: View {
         var i = request.index + by
         if i < 0 { i = request.list.count - 1 }
         if i >= request.list.count { i = 0 }
+        go(i)
+    }
+
+    private func go(_ i: Int) {
+        guard i >= 0, i < request.list.count, i != request.index else { return }
+        if isLive { prevIndex = request.index }
         request.index = i
         model.play(request.channel)
         scheduleHide()
@@ -492,7 +823,7 @@ struct PlayerView: View {
         hideTask?.cancel()
         hideTask = Task { @MainActor in
             try? await Task.sleep(nanoseconds: 4_500_000_000)
-            if !Task.isCancelled && model.playing && model.error == nil && !episodesOpen {
+            if !Task.isCancelled && !model.paused && model.error == nil && !episodesOpen && !recAsk {
                 withAnimation(.easeInOut(duration: 0.3)) { controls = false }
             }
         }
