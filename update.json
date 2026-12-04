@@ -1,7 +1,7 @@
 {
-    "versionCode":  16,
-    "versionName":  "7.0.0",
-    "apk":  "HKHAANNS-v7.0.0.apk",
-    "sha256":  "5aa020b17cdda95f7b3636417e0406e953e4afb5701dde82dec2b878acb15592",
-    "notes":  "GÖKTÜRKSS v7.0.0: 4K desteği (bellek dostu arabellek, tam çözünürlük, kare hızı eşleştirme, tünel modu), TV kutularında daha hızlı arayüz, Eklentiler (Stremio), Katalog + IMDb, YouTube, EPG servisi, yönetim paneli, Ay Yıldız / Bozkurt oynat düğmesi"
+    "versionCode":  17,
+    "versionName":  "7.0.1",
+    "apk":  "HKHAANNS-v7.0.1.apk",
+    "sha256":  "4e64b597e1d2ea99aefcdbd95a7fca8f304c2a0b3c14b751fe237d5fe512f31c",
+    "notes":  "v7.0.1: Android TV / TV box\u0027ta görüntü bozulması ve takılma düzeltildi"
 }
