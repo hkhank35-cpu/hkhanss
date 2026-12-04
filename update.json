@@ -1,7 +1,7 @@
 {
-    "versionCode":  15,
-    "versionName":  "6.5.0",
-    "apk":  "HKHAANNS-v6.5.0.apk",
-    "sha256":  "af7df20fcc1989885bd1c3ada8dd697cb6d34d25156d3bc037c9c6deb777028c",
-    "notes":  "Oynatıcıya profesyonel canlı kontrol paneli: Duraklat, 30 sn geri/ileri, CANLIYA DÖN, KAYIT (süre göstergeli), Baştan izle, Rehber, Ses, Altyazı, Önceki kanal. Kumandada OK paneli açar. Takılma bekçisi: donan ya da veri gelmeyen yayın kendiliğinden yeniden bağlanır, film kaldığı saniyeden sürer."
+    "versionCode":  16,
+    "versionName":  "7.0.0",
+    "apk":  "HKHAANNS-v7.0.0.apk",
+    "sha256":  "5aa020b17cdda95f7b3636417e0406e953e4afb5701dde82dec2b878acb15592",
+    "notes":  "GÖKTÜRKSS v7.0.0: 4K desteği (bellek dostu arabellek, tam çözünürlük, kare hızı eşleştirme, tünel modu), TV kutularında daha hızlı arayüz, Eklentiler (Stremio), Katalog + IMDb, YouTube, EPG servisi, yönetim paneli, Ay Yıldız / Bozkurt oynat düğmesi"
 }

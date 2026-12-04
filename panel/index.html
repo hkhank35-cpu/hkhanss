@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GÖKTÜRKSS · Yönetim Paneli</title>
+<style>
+  :root { --bg:#0b0a08; --card:#17140f; --line:rgba(230,188,92,.22); --gold:#e6bc5c; --gold2:#fff3c9; --dim:#a49a86; --red:#ff5a5f; --ok:#4fd18b; }
+  * { box-sizing: border-box; }
+  body { margin:0; background: radial-gradient(1200px 500px at 50% -200px, #2a2110, var(--bg)); color:#f3ecdd; font: 15px/1.5 "Segoe UI", Inter, system-ui, sans-serif; min-height:100vh; }
+  header { display:flex; align-items:center; gap:14px; padding:22px 28px; border-bottom:1px solid var(--line); position:sticky; top:0; background:rgba(11,10,8,.85); backdrop-filter: blur(12px); z-index:5; }
+  header h1 { margin:0; font: 700 22px/1 Georgia, serif; letter-spacing:.12em; background: linear-gradient(180deg, var(--gold2), var(--gold) 55%, #9c6b19); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  header small { color:var(--dim); }
+  header .grow { flex:1; }
+  main { max-width: 1100px; margin: 0 auto; padding: 24px 20px 80px; display:grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap:18px; }
+  section { background: var(--card); border:1px solid var(--line); border-radius:18px; padding:18px 20px; }
+  section.wide { grid-column: 1 / -1; }
+  h2 { margin:0 0 4px; font-size:17px; }
+  p.sub { margin:0 0 14px; color:var(--dim); font-size:13px; }
+  label { display:block; font-size:12px; color:var(--dim); margin:10px 0 4px; }
+  input, textarea, select { width:100%; background:#0f0d0a; color:#f3ecdd; border:1px solid rgba(255,255,255,.1); border-radius:10px; padding:9px 11px; font:inherit; }
+  textarea { min-height:80px; resize:vertical; }
+  input:focus, textarea:focus, select:focus { outline:none; border-color: var(--gold); }
+  .row { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  .row > * { flex:1; min-width:120px; }
+  button { cursor:pointer; border:1px solid rgba(255,255,255,.12); background:#211c14; color:#f3ecdd; border-radius:12px; padding:9px 16px; font:600 14px inherit; font-family:inherit; }
+  button:hover { border-color: var(--gold); }
+  button.gold { background: linear-gradient(135deg, var(--gold2), var(--gold) 50%, #9c6b19); color:#1a1204; border:0; }
+  button.danger { color: var(--red); }
+  button.small { padding:4px 10px; font-size:12px; border-radius:8px; }
+  .item { display:flex; gap:10px; align-items:flex-start; padding:10px 12px; border:1px solid rgba(255,255,255,.07); border-radius:12px; margin-top:8px; background:#120f0b; }
+  .item .t { flex:1; min-width:0; }
+  .item b { display:block; }
+  .item small { color:var(--dim); word-break: break-all; }
+  .pill { display:inline-block; font-size:11px; font-weight:700; padding:1px 8px; border-radius:999px; background:#2a2316; color:var(--gold); margin-right:6px; }
+  .pill.warn { background:#3a1717; color:#ff8a8a; } .pill.promo { background:#17301f; color:var(--ok); }
+  .switch { display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid rgba(255,255,255,.05); }
+  .switch input { width:auto; transform: scale(1.3); accent-color: var(--gold); }
+  .status { position:fixed; left:50%; bottom:22px; transform:translateX(-50%); background:#211c14; border:1px solid var(--gold); padding:10px 18px; border-radius:14px; display:none; z-index:9; }
+  .status.err { border-color: var(--red); color:#ffb3b3; }
+  .muted { color:var(--dim); font-size:13px; }
+  code { background:#0f0d0a; padding:1px 6px; border-radius:6px; color:var(--gold2); }
+  .dirty { color: var(--gold); font-weight:700; display:none; }
+  #login { max-width: 520px; margin: 60px auto; }
+</style>
+</head>
+<body>
+<header>
+  <svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11.5" fill="#1a1204" stroke="#e6bc5c"/><path fill="#e6bc5c" fill-rule="evenodd" d="M4.6 2.6 8.6 7.4 12 6.4 15.4 7.4 19.4 2.6 19.8 10.6 21.6 13.6 16.2 16.4 12 21.8 7.8 16.4 2.4 13.6 4.2 10.6ZM7.6 11 10.8 12.3 8.7 13ZM16.4 11 13.2 12.3 15.3 13ZM10.9 18.3H13.1L12 19.7Z" transform="translate(2.4 2.4) scale(.8)"/></svg>
+  <div><h1>GÖKTÜRKSS</h1><small>Yönetim Paneli · remote.json</small></div>
+  <div class="grow"></div>
+  <span class="dirty" id="dirty">● Kaydedilmemiş değişiklik</span>
+  <button id="btnReload">↻ Yenile</button>
+  <button class="gold" id="btnSave">Yayınla</button>
+  <button id="btnLogout" title="Token'ı bu tarayıcıdan sil">Çıkış</button>
+</header>
+
+<div id="login">
+  <section>
+    <h2>GitHub ile bağlan</h2>
+    <p class="sub">Panel ayarları doğrudan GitHub deposundaki <code>remote.json</code> dosyasına yazar; uygulamalar açılışta ve 30 dakikada bir okur. Bir kez <b>fine-grained personal access token</b> oluşturun: yalnızca bu depo, <i>Contents: Read and write</i> ve <i>Actions: Read and write</i> izni. Token yalnızca bu tarayıcıda saklanır.</p>
+    <label>Depo (kullanıcı/depo)</label>
+    <input id="repo" value="hkhank35-cpu/hkhanss">
+    <label>GitHub token</label>
+    <input id="token" type="password" placeholder="github_pat_…" autocomplete="off">
+    <div class="row" style="margin-top:14px"><button class="gold" id="btnLogin">Bağlan</button>
+      <a class="muted" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Token oluştur ↗</a></div>
+  </section>
+</div>
+
+<main id="app" hidden>
+  <section class="wide">
+    <h2>📣 Duyurular</h2>
+    <p class="sub">Uygulama açılınca bir kez gösterilir; "Uyarı" seviyesi her açılışta tekrar eder. Tarihler İstanbul saatiyle.</p>
+    <div id="annList"></div>
+    <div class="row" style="margin-top:14px">
+      <div><label>Başlık</label><input id="aTitle" placeholder="Bakım çalışması"></div>
+      <div style="max-width:170px"><label>Seviye</label><select id="aLevel"><option value="info">Bilgi</option><option value="warn">Uyarı (her açılışta)</option><option value="promo">Müjde</option></select></div>
+    </div>
+    <label>Metin</label><textarea id="aText" placeholder="Bu gece 02:00–04:00 arası yayınlarda kesinti olabilir."></textarea>
+    <div class="row">
+      <div><label>Başlangıç (boş = hemen)</label><input id="aFrom" type="datetime-local"></div>
+      <div><label>Bitiş (boş = süresiz)</label><input id="aUntil" type="datetime-local"></div>
+      <div><label>Bağlantı (isteğe bağlı)</label><input id="aUrl" placeholder="https://…"></div>
+    </div>
+    <div class="row" style="margin-top:6px">
+      <label style="flex:none;margin:0"><input type="checkbox" class="pf" value="android" checked style="width:auto"> Android</label>
+      <label style="flex:none;margin:0"><input type="checkbox" class="pf" value="desktop" checked style="width:auto"> Windows</label>
+      <label style="flex:none;margin:0"><input type="checkbox" class="pf" value="ios" checked style="width:auto"> iOS</label>
+      <span></span>
+      <button class="gold" id="btnAddAnn" style="flex:none">＋ Duyuru ekle</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>⬆️ Zorunlu güncelleme</h2>
+    <p class="sub">Bu sürümün altındaki uygulamalar açılışta güncellemeye yönlendirilir. 0 / boş = kapalı.</p>
+    <label>Android (versionCode, ör. 16)</label><input id="mvAndroid" type="number" min="0">
+    <label>Windows (ör. 1.7.0)</label><input id="mvDesktop">
+    <label>iOS (ör. 1.5.0)</label><input id="mvIos">
+    <p class="muted" id="latest" style="margin-top:12px"></p>
+  </section>
+
+  <section>
+    <h2>🎛️ Özellikler</h2>
+    <p class="sub">Tüm cihazlarda anında aç / kapat.</p>
+    <div class="switch"><span>YouTube</span><input type="checkbox" id="fYoutube"></div>
+    <div class="switch"><span>Katalog (IMDb · sunucular · eklentiler)</span><input type="checkbox" id="fCatalog"></div>
+  </section>
+
+  <section>
+    <h2>🚫 Engelli cihazlar</h2>
+    <p class="sub">Cihaz kimliği uygulamada Ayarlar › Katalog &amp; Servisler › Yönetim'de görünür (GK-XXXXXX).</p>
+    <div id="blkList"></div>
+    <div class="row" style="margin-top:10px"><input id="blkInput" placeholder="GK-ABC123"><button id="btnAddBlk" style="flex:none">Engelle</button></div>
+  </section>
+
+  <section>
+    <h2>✦ Katalog seçkisi</h2>
+    <p class="sub">Katalog'un en üstünde "GÖKTÜRKSS Seçkisi" satırı. IMDb kimliği (tt…) ya da IMDb bağlantısı yapıştırın.</p>
+    <div id="featList"></div>
+    <div class="row" style="margin-top:10px"><input id="featInput" placeholder="tt0111161 veya https://www.imdb.com/title/tt0111161/"><button id="btnAddFeat" style="flex:none">Ekle</button></div>
+  </section>
+
+  <section>
+    <h2>📺 EPG (yayın akışı)</h2>
+    <p class="sub">XMLTV (.xml / .xml.gz) adresleri. Rehberi olmayan listelerde Türk kanallarının yayın akışı buradan gelir.</p>
+    <div id="epgList"></div>
+    <div class="row" style="margin-top:10px"><input id="epgInput" placeholder="https://…/tr.xml.gz"><button id="btnAddEpg" style="flex:none">Ekle</button></div>
+    <div class="row" style="margin-top:12px"><button id="btnEpgRun">▶ EPG'yi şimdi yeniden oluştur</button></div>
+    <p class="muted" id="epgInfo"></p>
+  </section>
+
+  <section>
+    <h2>📋 Önerilen listeler</h2>
+    <p class="sub">Uygulamada "önerilen" olarak görünür (yalnızca yayın hakkı olan listeler ekleyin).</p>
+    <div id="listList"></div>
+    <div class="row" style="margin-top:10px"><input id="lName" placeholder="Ad"><input id="lUrl" placeholder="https://…/liste.m3u"><button id="btnAddList" style="flex:none">Ekle</button></div>
+  </section>
+
+  <section class="wide">
+    <h2>🧾 Ham JSON</h2>
+    <p class="sub">İleri kullanım: doğrudan düzenleyip "Uygula" deyin, sonra Yayınla.</p>
+    <textarea id="raw" style="min-height:220px;font-family:Consolas,monospace;font-size:13px"></textarea>
+    <div class="row" style="margin-top:10px"><button id="btnRaw" style="flex:none">Uygula</button><span class="muted" id="sha"></span></div>
+  </section>
+</main>
+
+<div class="status" id="status"></div>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const LS = 'gk_panel';
+  let st = JSON.parse(localStorage.getItem(LS) || '{}');
+  let cfg = null, sha = null, dirty = false;
+
+  const toast = (m, err) => { const s = $('status'); s.textContent = m; s.className = 'status' + (err ? ' err' : ''); s.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(() => s.style.display = 'none', 3500); };
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const setDirty = v => { dirty = v; $('dirty').style.display = v ? 'inline' : 'none'; };
+  window.addEventListener('beforeunload', e => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
+
+  async function gh(path, opts = {}) {
+    const r = await fetch('https://api.github.com' + path, Object.assign({}, opts, {
+      headers: Object.assign({ Accept: 'application/vnd.github+json', Authorization: 'Bearer ' + st.token, 'X-GitHub-Api-Version': '2022-11-28' }, opts.headers || {}),
+    }));
+    if (r.status === 204) return null;
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error((j && j.message) || ('HTTP ' + r.status));
+    return j;
+  }
+  const b64dec = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g, '')), c => c.charCodeAt(0)));
+  const b64enc = s => { const b = new TextEncoder().encode(s); let x = ''; b.forEach(c => x += String.fromCharCode(c)); return btoa(x); };
+
+  const defaults = () => ({ version: 1, updated: '', announcements: [], minVersion: { android: 0, desktop: '0.0.0', ios: '0.0.0' }, epg: [], lists: [], featured: [], blocked: [], features: { youtube: true, catalog: true } });
+
+  async function load() {
+    try {
+      const f = await gh(`/repos/${st.repo}/contents/remote.json?ref=main`);
+      sha = f.sha;
+      cfg = Object.assign(defaults(), JSON.parse(b64dec(f.content)));
+    } catch (e) {
+      if (/Not Found/i.test(e.message)) { cfg = defaults(); sha = null; toast('remote.json yok; ilk yayında oluşturulacak'); }
+      else throw e;
+    }
+    render(); setDirty(false);
+    loadLatest();
+  }
+
+  async function loadLatest() {
+    try {
+      const f = await gh(`/repos/${st.repo}/contents/update.json?ref=main`);
+      const u = JSON.parse(b64dec(f.content));
+      $('latest').textContent = `Yayındaki Android sürümü: v${u.versionName || '?'} (versionCode ${u.versionCode || '?'})`;
+    } catch { $('latest').textContent = ''; }
+    try {
+      const r = await gh(`/repos/${st.repo}/actions/workflows/epg.yml/runs?per_page=1`);
+      const run = r.workflow_runs && r.workflow_runs[0];
+      $('epgInfo').textContent = run ? `Son EPG derlemesi: ${new Date(run.created_at).toLocaleString('tr-TR')} · ${run.conclusion || run.status}` : 'EPG derlemesi henüz çalışmadı.';
+    } catch { $('epgInfo').textContent = ''; }
+  }
+
+  function list(el, items, fmt, onDel) {
+    $(el).innerHTML = items.length ? '' : '<p class="muted">Boş</p>';
+    items.forEach((x, i) => {
+      const d = document.createElement('div'); d.className = 'item';
+      d.innerHTML = `<div class="t">${fmt(x)}</div><button class="small danger">Sil</button>`;
+      d.querySelector('button').onclick = () => { onDel(i); setDirty(true); render(); };
+      $(el).append(d);
+    });
+  }
+
+  function render() {
+    const pfName = { android: 'Android', desktop: 'Windows', ios: 'iOS' };
+    list('annList', cfg.announcements, a => `<b><span class="pill ${esc(a.level)}">${{ info: 'Bilgi', warn: 'Uyarı', promo: 'Müjde' }[a.level] || 'Bilgi'}</span>${esc(a.title)}</b>
+      <small>${esc(a.text)}</small><br><small>${a.from ? 'Başlangıç ' + esc(a.from) + ' · ' : ''}${a.until ? 'Bitiş ' + esc(a.until) + ' · ' : ''}${(a.platforms && a.platforms.length ? a.platforms.map(p => pfName[p] || p).join(', ') : 'Tüm cihazlar')}${a.url ? ' · ' + esc(a.url) : ''}</small>`,
+      i => cfg.announcements.splice(i, 1));
+    $('mvAndroid').value = cfg.minVersion.android || 0;
+    $('mvDesktop').value = cfg.minVersion.desktop || '';
+    $('mvIos').value = cfg.minVersion.ios || '';
+    $('fYoutube').checked = cfg.features.youtube !== false;
+    $('fCatalog').checked = cfg.features.catalog !== false;
+    list('blkList', cfg.blocked, b => `<b>${esc(b)}</b>`, i => cfg.blocked.splice(i, 1));
+    list('featList', cfg.featured, f => `<b>${esc(f)}</b><small><a href="https://www.imdb.com/title/${esc(f)}/" target="_blank" rel="noopener" style="color:var(--gold)">IMDb'de aç ↗</a></small>`, i => cfg.featured.splice(i, 1));
+    list('epgList', cfg.epg, u => `<small>${esc(u)}</small>`, i => cfg.epg.splice(i, 1));
+    list('listList', cfg.lists, l => `<b>${esc(l.name)}</b><small>${esc(l.url)}</small>`, i => cfg.lists.splice(i, 1));
+    $('raw').value = JSON.stringify(cfg, null, 2);
+    $('sha').textContent = sha ? 'Sürüm: ' + sha.slice(0, 7) : '';
+  }
+
+  const istanbul = v => v ? v.slice(0, 16) : '';
+  $('btnAddAnn').onclick = () => {
+    const title = $('aTitle').value.trim(), text = $('aText').value.trim();
+    if (!title && !text) return toast('Başlık veya metin yazın', true);
+    const platforms = [...document.querySelectorAll('.pf')].filter(c => c.checked).map(c => c.value);
+    const a = { id: 'a' + Date.now().toString(36), title, text, level: $('aLevel').value };
+    if (platforms.length && platforms.length < 3) a.platforms = platforms;
+    if ($('aFrom').value) a.from = istanbul($('aFrom').value);
+    if ($('aUntil').value) a.until = istanbul($('aUntil').value);
+    if ($('aUrl').value.trim()) a.url = $('aUrl').value.trim();
+    cfg.announcements.push(a);
+    ['aTitle', 'aText', 'aFrom', 'aUntil', 'aUrl'].forEach(id => $(id).value = '');
+    setDirty(true); render(); toast('Eklendi · yayınlamayı unutmayın');
+  };
+  $('mvAndroid').oninput = e => { cfg.minVersion.android = parseInt(e.target.value, 10) || 0; setDirty(true); };
+  $('mvDesktop').oninput = e => { cfg.minVersion.desktop = e.target.value.trim() || '0.0.0'; setDirty(true); };
+  $('mvIos').oninput = e => { cfg.minVersion.ios = e.target.value.trim() || '0.0.0'; setDirty(true); };
+  $('fYoutube').onchange = e => { cfg.features.youtube = e.target.checked; setDirty(true); };
+  $('fCatalog').onchange = e => { cfg.features.catalog = e.target.checked; setDirty(true); };
+  $('btnAddBlk').onclick = () => {
+    const v = $('blkInput').value.trim().toUpperCase();
+    if (!/^GK-[A-Z0-9]{6}$/.test(v)) return toast('Kimlik GK-XXXXXX biçiminde olmalı', true);
+    if (!cfg.blocked.includes(v)) cfg.blocked.push(v);
+    $('blkInput').value = ''; setDirty(true); render();
+  };
+  $('btnAddFeat').onclick = () => {
+    const m = /tt\d{5,10}/.exec($('featInput').value);
+    if (!m) return toast('IMDb kimliği bulunamadı (tt…)', true);
+    if (!cfg.featured.includes(m[0])) cfg.featured.push(m[0]);
+    $('featInput').value = ''; setDirty(true); render();
+  };
+  $('btnAddEpg').onclick = () => {
+    const v = $('epgInput').value.trim();
+    if (!/^https?:\/\//.test(v)) return toast('http(s) adresi girin', true);
+    if (!cfg.epg.includes(v)) cfg.epg.push(v);
+    $('epgInput').value = ''; setDirty(true); render();
+  };
+  $('btnAddList').onclick = () => {
+    const name = $('lName').value.trim(), url = $('lUrl').value.trim();
+    if (!name || !/^https?:\/\//.test(url)) return toast('Ad ve http(s) adresi girin', true);
+    cfg.lists.push({ name, url });
+    $('lName').value = $('lUrl').value = ''; setDirty(true); render();
+  };
+  $('btnRaw').onclick = () => {
+    try { cfg = Object.assign(defaults(), JSON.parse($('raw').value)); setDirty(true); render(); toast('Uygulandı · yayınlamayı unutmayın'); }
+    catch (e) { toast('JSON hatalı: ' + e.message, true); }
+  };
+  $('btnSave').onclick = async () => {
+    cfg.updated = new Date().toISOString().replace(/\.\d+Z$/, 'Z');
+    const body = { message: 'Panel: remote.json güncellendi', content: b64enc(JSON.stringify(cfg, null, 2) + '\n'), branch: 'main' };
+    if (sha) body.sha = sha;
+    try {
+      const r = await gh(`/repos/${st.repo}/contents/remote.json`, { method: 'PUT', body: JSON.stringify(body) });
+      sha = r.content.sha; setDirty(false); render();
+      toast('Yayınlandı ✓ Cihazlar en geç 30 dakikada alır');
+    } catch (e) {
+      toast(/sha/i.test(e.message) ? 'Başka yerden değiştirilmiş; önce Yenile' : 'Kaydedilemedi: ' + e.message, true);
+    }
+  };
+  $('btnEpgRun').onclick = async () => {
+    try { await gh(`/repos/${st.repo}/actions/workflows/epg.yml/dispatches`, { method: 'POST', body: JSON.stringify({ ref: 'main' }) }); toast('EPG derlemesi başlatıldı (2–3 dk)'); setTimeout(loadLatest, 8000); }
+    catch (e) { toast('Başlatılamadı: ' + e.message, true); }
+  };
+  $('btnReload').onclick = () => { if (dirty && !confirm('Kaydedilmemiş değişiklikler silinsin mi?')) return; load().catch(e => toast(e.message, true)); };
+  $('btnLogout').onclick = () => { localStorage.removeItem(LS); location.reload(); };
+  $('btnLogin').onclick = async () => {
+    st = { repo: $('repo').value.trim(), token: $('token').value.trim() };
+    if (!st.repo || !st.token) return toast('Depo ve token gerekli', true);
+    try { await gh(`/repos/${st.repo}`); localStorage.setItem(LS, JSON.stringify(st)); start(); }
+    catch (e) { toast('Bağlanılamadı: ' + e.message, true); }
+  };
+
+  function start() {
+    $('login').hidden = true; $('app').hidden = false;
+    load().catch(e => toast(e.message, true));
+  }
+  ['btnReload', 'btnSave', 'btnLogout'].forEach(id => $(id).style.display = st.token ? '' : 'none');
+  if (st.token) start(); else { $('login').hidden = false; $('app').hidden = true; }
+  const show = () => ['btnReload', 'btnSave', 'btnLogout'].forEach(id => $(id).style.display = '');
+  const _start = start; start = () => { show(); _start(); };
+})();
+</script>
+</body>
+</html>

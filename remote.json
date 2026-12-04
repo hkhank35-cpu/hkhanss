@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "updated": "2026-12-04T19:00:00Z",
+  "announcements": [],
+  "minVersion": { "android": 0, "desktop": "0.0.0", "ios": "0.0.0" },
+  "epg": ["https://raw.githubusercontent.com/hkhank35-cpu/hkhanss/epg/tr.xml.gz"],
+  "lists": [],
+  "featured": [],
+  "blocked": [],
+  "features": { "youtube": true, "catalog": true }
+}

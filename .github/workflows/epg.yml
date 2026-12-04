@@ -1,0 +1,31 @@
+# GÖKTÜRKSS EPG servisi: her gün 3 kez Türk kanallarının yayın akışını üretir ve "epg" dalına yazar.
+# Uygulamalar şu adresten okur: https://raw.githubusercontent.com/hkhank35-cpu/hkhanss/epg/tr.xml.gz
+name: EPG
+on:
+  schedule:
+    - cron: '17 2,10,18 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['epg/**', '.github/workflows/epg.yml']
+permissions:
+  contents: write
+concurrency: epg
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node epg/build.mjs epg-out
+      - name: Publish to epg branch
+        run: |
+          cd epg-out
+          git init -q -b epg
+          git config user.name "gokturkss-epg"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -qm "EPG $(date -u +%F' '%H:%M)"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" epg

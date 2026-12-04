@@ -1,0 +1,4 @@
+# GÖKTÜRKSS EPG kaynakları (XMLTV, .xml veya .xml.gz). Her satır bir adres; # ile başlayan satırlar yok sayılır.
+# Önce yazılan kaynak önceliklidir: aynı kanal iki kaynakta varsa daha çok programı olan kalır.
+https://epgshare01.online/epgshare01/epg_ripper_TR1.xml.gz
+https://epgshare01.online/epgshare01/epg_ripper_TR3.xml.gz
