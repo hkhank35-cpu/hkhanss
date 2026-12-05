@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The three v6 home themes (same colours and fonts as the Android app).
+/// The v6 home themes and the GÖKTÜRKSS signature themes (same colours as the Android app).
 struct HKPalette: Equatable {
     let name: String
     let bg: Color
@@ -20,6 +20,15 @@ struct HKPalette: Equatable {
                   accent2: Color(hex: 0xFF5468), gold: Color(hex: 0xFFD27A), dim: Color(hex: 0x8FA9A6), font: "Manrope", focus: Color(hex: 0x3DF5C4)),
         HKPalette(name: "Bento", bg: Color(hex: 0x0F0E0D), card: Color(hex: 0x1A1917), accent: Color(hex: 0xD4FF3A),
                   accent2: Color(hex: 0xFF6B5B), gold: Color(hex: 0xFFD24A), dim: Color(hex: 0xA8A39A), font: "Space Grotesk", focus: Color(hex: 0xD4FF3A)),
+        // 1.7: GÖKTÜRKSS imza temaları (same palettes as Android themes_gk.xml).
+        HKPalette(name: "Göktürk Altını", bg: Color(hex: 0x0A0806), card: Color(hex: 0x1A1409), accent: Color(hex: 0xE6BC5C),
+                  accent2: Color(hex: 0xC9963A), gold: Color(hex: 0xFFD27A), dim: Color(hex: 0xA49A86), font: "Inter", focus: Color(hex: 0xFFE6A8)),
+        HKPalette(name: "Gök Mavi", bg: Color(hex: 0x050B16), card: Color(hex: 0x0F1A2E), accent: Color(hex: 0x4FA3FF),
+                  accent2: Color(hex: 0xE6BC5C), gold: Color(hex: 0xE6BC5C), dim: Color(hex: 0x93A3BC), font: "Inter", focus: Color(hex: 0x9CD0FF)),
+        HKPalette(name: "Kızıl Kurt", bg: Color(hex: 0x0E0505), card: Color(hex: 0x1E0B0B), accent: Color(hex: 0xE0383E),
+                  accent2: Color(hex: 0xE6BC5C), gold: Color(hex: 0xE6BC5C), dim: Color(hex: 0xB09090), font: "Inter", focus: Color(hex: 0xFF8A8A)),
+        HKPalette(name: "Bozkır Yeşili", bg: Color(hex: 0x070B07), card: Color(hex: 0x121A10), accent: Color(hex: 0x8FBF5A),
+                  accent2: Color(hex: 0xE6BC5C), gold: Color(hex: 0xE6BC5C), dim: Color(hex: 0x9AA58E), font: "Inter", focus: Color(hex: 0xCDEB9A)),
     ]
 
     static func at(_ i: Int) -> HKPalette { all[max(0, min(i, all.count - 1))] }
