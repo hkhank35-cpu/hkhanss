@@ -1,7 +1,7 @@
 {
-    "versionCode":  20,
-    "versionName":  "7.2.0",
-    "apk":  "HKHAANNS-v7.2.0.apk",
-    "sha256":  "498aad5ebe14294464a042ca28540840e7c1835fe084ab8e231a56bbfc6ef6ba",
-    "notes":  "Stremio eklentileri geri geldi (Eklentiler sekmesi), YouTube kaldırıldı"
+    "versionCode":  21,
+    "versionName":  "7.3.0",
+    "apk":  "HKHAANNS-v7.3.0.apk",
+    "sha256":  "518351b14880b644b445d991f32e07eb00170ed48e1324bc18bdada5a3b0c633",
+    "notes":  "7.3.0: Altyazı Merkezi, yeni logo, müzik ve ateş külleri"
 }
