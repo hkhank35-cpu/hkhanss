@@ -1,7 +1,7 @@
 {
-    "versionCode":  22,
-    "versionName":  "7.4.0",
-    "apk":  "HKHAANNS-v7.4.0.apk",
-    "sha256":  "442a2b111a081974d6e8c196509263a33979b4bb7e52cdf4b42c28ffb6b25a87",
-    "notes":  "Canlı maçlar, gece modu, TV ana ekranı, sesli arama, GÖKTÜRKSS temaları"
+    "versionCode":  23,
+    "versionName":  "7.5.0",
+    "apk":  "HKHAANNS-v7.5.0.apk",
+    "sha256":  "6fb2ab695571e922b459bbc952816f53be1e839f7b9c42fe1eae8d62791e611d",
+    "notes":  "Canlı maçlar artık tüm liglerden"
 }
