@@ -1,7 +1,7 @@
 {
-    "versionCode":  21,
-    "versionName":  "7.3.0",
-    "apk":  "HKHAANNS-v7.3.0.apk",
-    "sha256":  "518351b14880b644b445d991f32e07eb00170ed48e1324bc18bdada5a3b0c633",
-    "notes":  "7.3.0: Altyazı Merkezi, yeni logo, müzik ve ateş külleri"
+    "versionCode":  22,
+    "versionName":  "7.4.0",
+    "apk":  "HKHAANNS-v7.4.0.apk",
+    "sha256":  "442a2b111a081974d6e8c196509263a33979b4bb7e52cdf4b42c28ffb6b25a87",
+    "notes":  "Canlı maçlar, gece modu, TV ana ekranı, sesli arama, GÖKTÜRKSS temaları"
 }
