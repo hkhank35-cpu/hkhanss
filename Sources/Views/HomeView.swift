@@ -21,6 +21,7 @@ struct HomeView: View {
                     SearchResults(query: query)
                 } else {
                     hero
+                    LiveSportsSection()
                     discoverCard
                     if !store.continueWatching.isEmpty {
                         PosterRow(title: "İzlemeye Devam Et", items: store.continueWatching, showProgress: true, deletable: true)
