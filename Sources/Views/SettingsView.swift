@@ -19,7 +19,6 @@ struct SettingsView: View {
                 quickTiles
                 VStack(spacing: 0) {
                     category("list.bullet.rectangle.fill", 0xFF4D8D, "Listelerim", "\(store.playlists.count) liste · \(store.live.count) kanal") { ListsSettingsView() }
-                    category("square.grid.2x2.fill", 0xF5C518, "Katalog & Servisler", "Jellyfin · Emby · Plex · Trakt · Eklentiler") { ServicesView() }
                     category("play.circle.fill", 0xE6BC5C, "Oynatıcı", "Oynat düğmesi, ekran yönü") { PlayerSettingsView() }
                     category("paintpalette.fill", 0x3DF5C4, "Görünüm", HKPalette.at(theme).name + " teması") { AppearanceSettingsView() }
                     category("info.circle.fill", 0x8FA9A6, "Hakkında", "Sürüm \(version)", last: true) { AboutSettingsView() }

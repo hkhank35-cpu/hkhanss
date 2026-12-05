@@ -48,6 +48,13 @@ enum LiveSports {
         "uefa.euroq": "EURO Elemeleri", "fifa.friendly": "Hazırlık Maçı", "club.friendly": "Hazırlık Maçı",
         "conmebol.libertadores": "Copa Libertadores", "uefa.super_cup": "UEFA Süper Kupa", "fifa.cwc": "Kulüpler Dünya Kupası",
     ]
+    /// v1.9: only the important leagues (same list as Android Sports.POPULAR).
+    private static let popular: Set<String> = [
+        "tur.1", "tur.cup", "tur.super_cup", "uefa.champions", "uefa.europa", "uefa.europa.conf", "uefa.super_cup",
+        "eng.1", "esp.1", "ita.1", "ger.1", "fra.1", "ned.1", "por.1", "ksa.1", "eng.fa", "eng.league_cup", "esp.copa_del_rey",
+        "ita.coppa_italia", "ger.dfb_pokal", "fra.coupe_de_france", "fifa.world", "fifa.worldq.uefa", "uefa.euro", "uefa.euroq",
+        "uefa.nations", "fifa.cwc", "conmebol.libertadores",
+    ]
     private static let priority = ["tur.", "uefa.champions", "uefa.europa", "uefa.europa.conf", "fifa.", "uefa.", "eng.1", "esp.1", "ita.1", "ger.1", "fra.1"]
     private static let broadcasters: [String: [String]] = [
         "tur.1": ["bein sports 1", "bein sports 2", "bein sports 3", "bein sports 4", "bein sports", "bein"],
@@ -145,6 +152,7 @@ enum LiveSports {
                 let uid = e["uid"] as? String ?? ""
                 let lid = uid.components(separatedBy: "l:").dropFirst().first?.components(separatedBy: "~").first ?? ""
                 let lg = names[lid] ?? ("all", "Futbol")
+                if !popular.contains(lg.slug) { continue }
                 func team(_ x: [String: Any]) -> [String: Any] { x["team"] as? [String: Any] ?? [:] }
                 func short(_ x: [String: Any]) -> String { (team(x)["shortDisplayName"] as? String) ?? (team(x)["displayName"] as? String) ?? "" }
                 func full(_ x: [String: Any]) -> String { [team(x)["displayName"], team(x)["name"], team(x)["location"]].compactMap { $0 as? String }.joined(separator: " ") }

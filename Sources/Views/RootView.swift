@@ -103,14 +103,15 @@ struct RootView: View {
         TabView(selection: $router.tab) {
             NavigationStack { HomeView() }
                 .tabItem { Label("Giriş", systemImage: "house.fill") }.tag(0)
-            NavigationStack { LiveView(kind: .live) }
+            NavigationStack { LiveCatalogView() }
                 .tabItem { Label("TV", systemImage: "tv.fill") }.tag(1)
             NavigationStack { PosterGridView(kind: .movie) }
                 .tabItem { Label("Film", systemImage: "film.fill") }.tag(2)
             NavigationStack { PosterGridView(kind: .series) }
                 .tabItem { Label("Dizi", systemImage: "play.rectangle.on.rectangle.fill") }.tag(3)
-            NavigationStack { CatalogView() }
-                .tabItem { Label("Katalog", systemImage: "square.grid.2x2.fill") }.tag(4)
+            // v1.9: Katalog (IMDb + Eklentiler) sekmesi kaldırıldı; yerine Radyo.
+            NavigationStack { LiveView(kind: .radio) }
+                .tabItem { Label("Radyo", systemImage: "radio.fill") }.tag(4)
         }
         .safeAreaInset(edge: .bottom, spacing: 0) {
             if radio.current != nil && !router.radioOpen { miniRadio.padding(.bottom, 54) }

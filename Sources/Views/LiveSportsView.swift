@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Giriş: "Şu an canlı maçlar · tüm ligler" and "Şu an TV'de maç veren kanallar". Refreshes every minute
+/// Giriş: "Şu an canlı maçlar · popüler ligler" and "Şu an TV'de maç veren kanallar". Refreshes every minute
 /// while the home screen is visible.
 struct LiveSportsSection: View {
     @EnvironmentObject private var store: Store

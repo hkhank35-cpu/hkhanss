@@ -20,18 +20,23 @@ struct HomeView: View {
                 if !query.isEmpty {
                     SearchResults(query: query)
                 } else {
-                    hero
-                    LiveSportsSection()
-                    discoverCard
+                    // v1.9 premium Giriş: vitrin, devam et, popüler ligler canlı, popüler filmler/diziler, katalog.
+                    let popMovies = store.popular(store.movies)
+                    let popSeries = store.popular(store.seriesCards)
+                    let featured = featuredPool(popMovies, popSeries)
+                    if featured.isEmpty { hero } else { FeaturedCarousel(items: featured) }
                     if !store.continueWatching.isEmpty {
                         PosterRow(title: "İzlemeye Devam Et", items: store.continueWatching, showProgress: true, deletable: true)
                     }
+                    LiveSportsSection()
+                    if !popMovies.isEmpty { PosterRow(title: "🔥 Popüler Filmler", items: popMovies, ranked: true) }
+                    if !popSeries.isEmpty { PosterRow(title: "🔥 Popüler Diziler", items: popSeries, ranked: true) }
+                    CatalogHomeRow()
+                    if !store.recentlyAdded.isEmpty { PosterRow(title: "Yeni Eklenenler", items: store.recentlyAdded) }
                     if !store.favoriteChannels.isEmpty {
                         ChannelRow(title: "Favoriler", items: store.favoriteChannels)
                     }
-                    if !store.recentlyAdded.isEmpty { PosterRow(title: "Yeni Eklenenler", items: store.recentlyAdded) }
-                    let top = store.movies.filter { $0.rating >= 7.5 }.sorted { $0.rating > $1.rating }.prefix(20)
-                    if !top.isEmpty { PosterRow(title: "En Yüksek Puanlı Filmler", items: Array(top)) }
+                    discoverCard
                     stats
                 }
             }
@@ -53,6 +58,16 @@ struct HomeView: View {
             }
         }
         .sheet(isPresented: $discover) { DiscoverView() }
+    }
+
+    private func featuredPool(_ m: [Channel], _ s: [Channel]) -> [Channel] {
+        let a = m.filter { !$0.logo.isEmpty }.prefix(5), b = s.filter { !$0.logo.isEmpty }.prefix(5)
+        var out: [Channel] = []
+        for i in 0..<max(a.count, b.count) {
+            if i < a.count { out.append(a[a.startIndex + i]) }
+            if i < b.count { out.append(b[b.startIndex + i]) }
+        }
+        return out
     }
 
     /// Big gradient greeting card.
@@ -130,6 +145,8 @@ struct PosterRow: View {
     let title: String
     let items: [Channel]
     var showProgress = false
+    /// v1.9 Popüler rows: big gold 1…10 on the posters.
+    var ranked = false
     /// İzlemeye Devam Et: 🗑 on each card and "Tümünü sil" (forgets where it was left).
     var deletable = false
     @EnvironmentObject private var store: Store
@@ -150,9 +167,17 @@ struct PosterRow: View {
             .padding(.horizontal, 16)
             ScrollView(.horizontal, showsIndicators: false) {
                 LazyHStack(spacing: 12) {
-                    ForEach(items) { c in
+                    ForEach(Array(items.enumerated()), id: \.element.id) { i, c in
                         NavigationLink { DetailView(channel: c) } label: {
                             PosterCard(channel: c, progress: showProgress ? store.progress[c.url] : nil).frame(width: 120)
+                                .overlay(alignment: .bottomLeading) {
+                                    if ranked && i < 10 {
+                                        Text("\(i + 1)").font(.system(size: 52, weight: .black, design: .rounded))
+                                            .foregroundColor(Color(hex: 0xF2C45A))
+                                            .shadow(color: .black, radius: 2).shadow(color: .black.opacity(0.8), radius: 8, y: 3)
+                                            .offset(x: -4, y: -30)
+                                    }
+                                }
                         }
                         .buttonStyle(.plain)
                         .overlay(alignment: .topTrailing) {

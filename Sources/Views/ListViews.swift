@@ -3,6 +3,9 @@ import SwiftUI
 /// Live TV or Radio: category chips + channel list.
 struct LiveView: View {
     let kind: Kind
+    /// v1.9 Canlı TV Kataloğu section: these items instead of every channel.
+    var preset: [Channel]? = nil
+    var title: String? = nil
     @EnvironmentObject private var store: Store
     @EnvironmentObject private var router: Router
     @Environment(\.hk) private var hk
@@ -10,7 +13,7 @@ struct LiveView: View {
     @State private var query = ""
     @State private var favOnly = false
 
-    private var all: [Channel] { kind == .radio ? store.radios : store.live }
+    private var all: [Channel] { preset ?? (kind == .radio ? store.radios : store.live) }
 
     private var shown: [Channel] {
         var l = all
@@ -54,7 +57,7 @@ struct LiveView: View {
             }
         }
         .background(hk.bg.ignoresSafeArea())
-        .navigationTitle(kind == .radio ? "Radyo" : "Canlı TV")
+        .navigationTitle(title ?? (kind == .radio ? "Radyo" : "Canlı TV"))
         .searchable(text: $query, prompt: kind == .radio ? "Radyo ara" : "Kanal ara")
         .refreshable { await store.refresh() }
         .toolbar {
