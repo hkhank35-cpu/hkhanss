@@ -14,6 +14,10 @@ struct LiveMatch: Identifiable, Hashable {
     let homeScore: String
     let awayScore: String
     let clock: String
+    var homeId: String = ""
+    var awayId: String = ""
+    /// Kick-off, Unix seconds (0 = unknown).
+    var time: Double = 0
 }
 
 struct LiveMatchItem: Identifiable, Hashable {
@@ -106,7 +110,7 @@ enum LiveSports {
     private static var leagueNamesAt = Date.distantPast
     private static var cache: (at: Date, result: Result)?
 
-    private static func json(_ url: String) async -> [String: Any]? {
+    static func json(_ url: String) async -> [String: Any]? {
         guard let d = try? await Net.get(url) else { return nil }
         return (try? JSONSerialization.jsonObject(with: d)) as? [String: Any]
     }
@@ -130,7 +134,16 @@ enum LiveSports {
         return f.string(from: d)
     }
 
+    private static var liveCache: (at: Date, list: [LiveMatch])?
+
     static func liveMatches() async -> [LiveMatch] {
+        if let c = liveCache, Date().timeIntervalSince(c.at) < 45 { return c.list }
+        let list = await liveMatchesFetch()
+        liveCache = (Date(), list)
+        return list
+    }
+
+    private static func liveMatchesFetch() async -> [LiveMatch] {
         let names = await leagues()
         var out: [LiveMatch] = []
         var seen = Set<String>()
@@ -161,7 +174,9 @@ enum LiveSports {
                     homeFull: full(home), awayFull: full(away),
                     homeLogo: team(home)["logo"] as? String ?? "", awayLogo: team(away)["logo"] as? String ?? "",
                     homeScore: home["score"] as? String ?? "0", awayScore: away["score"] as? String ?? "0",
-                    clock: (st["displayClock"] as? String) ?? (type["shortDetail"] as? String) ?? ""))
+                    clock: (st["displayClock"] as? String) ?? (type["shortDetail"] as? String) ?? "",
+                    homeId: idString(team(home)["id"]), awayId: idString(team(away)["id"]),
+                    time: isoTime(e["date"] as? String ?? "")))
             }
         }
         func rank(_ m: LiveMatch) -> Int { priority.firstIndex { m.slug.hasPrefix($0) } ?? priority.count }
@@ -170,9 +185,28 @@ enum LiveSports {
 
     // ---- Xtream short EPG ------------------------------------------------------------------------
 
-    private struct Prog { let title: String; let start: Double; let end: Double }
+    struct Prog { let title: String; let start: Double; let end: Double }
 
-    private static func nowShowing(_ c: Channel, playlists: [Playlist]) async -> Prog? {
+    static func idString(_ v: Any?) -> String {
+        if let s = v as? String { return s }
+        if let n = v as? NSNumber { return n.stringValue }
+        return ""
+    }
+
+    /// "2026-12-05T12:46:34Z" / "2026-12-05T12:30Z" -> Unix seconds (0 when missing).
+    static func isoTime(_ s: String) -> Double {
+        if s.isEmpty { return 0 }
+        let f = DateFormatter()
+        f.locale = Locale(identifier: "en_US_POSIX")
+        f.timeZone = TimeZone(identifier: "UTC")
+        for p in ["yyyy-MM-dd'T'HH:mm:ss'Z'", "yyyy-MM-dd'T'HH:mm'Z'", "yyyy-MM-dd'T'HH:mm:ss.SSS'Z'"] {
+            f.dateFormat = p
+            if let d = f.date(from: s) { return d.timeIntervalSince1970 }
+        }
+        return 0
+    }
+
+    static func nowShowing(_ c: Channel, playlists: [Playlist]) async -> Prog? {
         let u = c.url
         guard let m = xtream.firstMatch(in: u, range: NSRange(u.startIndex..., in: u)), m.numberOfRanges >= 5,
               let r1 = Range(m.range(at: 1), in: u), let r2 = Range(m.range(at: 2), in: u),
@@ -234,6 +268,30 @@ enum LiveSports {
         let result = Result(matches: matches.map { LiveMatchItem(match: $0, channel: byMatch[$0.id]) }, channels: channels)
         cache = (Date(), result)
         return result
+    }
+
+    /// Gol anları: the live match on channel [c], from its guide (or the one the user picked).
+    static func matchOn(_ c: Channel, playlists: [Playlist], pinned: String?) async -> (match: LiveMatch?, all: [LiveMatch]) {
+        let all = await liveMatches()
+        if let pinned { return (pinned.isEmpty ? nil : all.first { $0.id == pinned }, all) }
+        guard let p = await nowShowing(c, playlists: playlists) else { return (nil, all) }
+        let t = fold(p.title)
+        if has(notSport, t) { return (nil, all) }
+        func hit(_ name: String, _ full: String) -> Bool { (tokens(name) + tokens(full)).contains { t.contains($0) } }
+        let m = all.first { hit($0.home, $0.homeFull) && hit($0.away, $0.awayFull) }
+            ?? (has(teamsSep, t) ? all.first { hit($0.home, $0.homeFull) || hit($0.away, $0.awayFull) } : nil)
+        return (m, all)
+    }
+
+    /// The channel showing [m]: the guide first, otherwise the league's usual broadcaster.
+    static func channelFor(_ m: LiveMatch, live: [Channel], favorites: [Channel], playlists: [Playlist]) async -> Channel? {
+        let r = await find(live: live, favorites: favorites, playlists: playlists)
+        if let c = r.matches.first(where: { $0.match.id == m.id })?.channel { return c }
+        return guesses(m, live: live).first
+    }
+
+    static func sporty(_ c: Channel) -> Bool {
+        fold(c.name).range(of: "spor|sport|bein|tabii|exxen|tivibu|trt ?1|tv ?8|\\batv\\b|\\ba2\\b", options: .regularExpression) != nil
     }
 
     /// Channels that probably show [m]: the league's usual broadcasters first, then every sports channel.

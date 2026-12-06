@@ -379,6 +379,12 @@ struct PlayerView: View {
     @State private var prevIndex: Int?
     @State private var recAsk = false
     @StateObject private var rec = Recorder.shared
+    // 2.0: Gol anları, Maç merkezi, diğer maçlar, favori takım modu.
+    @StateObject private var watch = MatchWatch()
+    @State private var centerOpen = false
+    @State private var pickOpen = false
+    @State private var espnVideo: MatchVideo?
+    private let second = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
 
     private var ch: Channel { request.channel }
     private var isLive: Bool { ch.kind == .live }
@@ -404,6 +410,22 @@ struct PlayerView: View {
                 if let err = model.error { errorBox(err) }
                 if controls { overlay(portrait: portrait) }
                 if episodesOpen { episodePanel(width: portrait ? geo.size.width * 0.88 : 400) }
+                if isLive, let t = watch.ticker, !centerOpen {
+                    VStack {
+                        HStack {
+                            Spacer()
+                            Button { Task { await switchToMatch(t, quiet: false) } } label: {
+                                Text("\(MatchCenter.involvesFav(t) ? "⭐ " : "")\(t.home) \(t.homeScore)-\(t.awayScore) \(t.away) · \(t.clock)")
+                                    .font(hk.f(12, .bold)).foregroundColor(.white).lineLimit(1)
+                                    .padding(.horizontal, 12).padding(.vertical, 7)
+                                    .background(Capsule().fill(Color.black.opacity(0.7)))
+                                    .overlay(Capsule().stroke(Color.white.opacity(0.18)))
+                            }
+                        }
+                        .padding(.top, controls ? 64 : 14).padding(.trailing, 16)
+                        Spacer()
+                    }
+                }
                 if let banner {
                     VStack { Text(banner).font(hk.f(14, .bold)).foregroundColor(.white)
                         .padding(.horizontal, 16).padding(.vertical, 10)
@@ -413,6 +435,23 @@ struct PlayerView: View {
                 }
             }
         }
+        .confirmationDialog("Bu kanalda hangi maç var?", isPresented: $pickOpen, titleVisibility: .visible) {
+            ForEach(watch.all) { m in
+                Button("\(m.home) - \(m.away) · \(m.clock) · \(m.league)") { watch.pin(m, channel: ch, playlists: store.playlists) }
+            }
+            if watch.linked { Button("Maç bağlantısını kaldır", role: .destructive) { watch.pin(nil, channel: ch, playlists: store.playlists) } }
+            Button("Vazgeç", role: .cancel) {}
+        }
+        .sheet(isPresented: $centerOpen) {
+            MatchCenterView(watch: watch, playbackWall: { playbackWall }, availability: availability, onJump: jump, onVideo: { v in espnVideo = v },
+                            onRelink: { pickOpen = true })
+                .environment(\.hk, hk)
+        }
+        .sheet(item: $espnVideo, onDismiss: { if model.paused { model.toggle() } }) { v in
+            ESPNVideoView(url: v.url).ignoresSafeArea()
+                .onAppear { if !model.paused { model.toggle() } }
+        }
+        .onReceive(second) { _ in if isLive { watch.tick(playbackWall: playbackWall) } }
         .statusBarHidden(!controls)
         .persistentSystemOverlays(.hidden)
         .onChange(of: model.notice) { n in
@@ -436,8 +475,12 @@ struct PlayerView: View {
             model.play(ch)
             scheduleHide()
             Task { await expandSeries() }
+            watch.onBanner = { showBanner($0) }
+            watch.onSwitch = { m, quiet in Task { await switchToMatch(m, quiet: quiet) } }
+            watch.start(ch, playlists: store.playlists)
         }
         .onDisappear {
+            watch.stop()
             model.cleanup()
             Orientation.apply(0)
         }
@@ -559,6 +602,16 @@ struct PlayerView: View {
                         }
                     } else {
                         pill("record.circle", "Kayıt", tint: .red) { recAsk = true }
+                    }
+                    if watch.linked {
+                        pill("sportscourt.fill", "Maç merkezi · \(watch.seenScore(playbackWall: playbackWall))", tint: hk.gold) { centerOpen = true }
+                    } else if !watch.all.isEmpty && LiveSports.sporty(ch) {
+                        pill("sportscourt", "Maçı bağla") { pickOpen = true }
+                    }
+                    if let sw = watch.switchTo {
+                        pill("forward.fill", "\(sw.home) \(sw.homeScore)-\(sw.awayScore) \(sw.away) · geç", tint: .black, fill: hk.gold) {
+                            Task { await switchToMatch(sw, quiet: false) }
+                        }
                     }
                     if let p = prevIndex, p != request.index, p < request.list.count {
                         pill("arrow.uturn.backward", "Önceki kanal") { go(p) }
@@ -801,7 +854,53 @@ struct PlayerView: View {
         if isLive { prevIndex = request.index }
         request.index = i
         model.play(request.channel)
+        watch.start(request.channel, playlists: store.playlists)
         scheduleHide()
+    }
+
+    // MARK: Gol anları / diğer maçlar
+
+    /// Local time of the picture on screen (live = now, rewound = earlier), Unix seconds.
+    private var playbackWall: Double { Date().timeIntervalSince1970 - model.behind }
+
+    private func availability(_ mo: GoalMoment) -> String {
+        let target = MatchCenter.jumpPoint(mo), now = Date().timeIntervalSince1970
+        if target >= now - 3 { return "canlı" }
+        let pos = model.liveEnd - (now - target)
+        return model.canRewind && pos >= model.liveStart ? "yayın penceresinden" : "pencerede yok"
+    }
+
+    private func jump(_ mo: GoalMoment) {
+        let target = MatchCenter.jumpPoint(mo), now = Date().timeIntervalSince1970
+        if target >= now - 3 { model.goLive(); return }
+        let pos = model.liveEnd - (now - target)
+        guard model.canRewind, pos >= model.liveStart else {
+            showBanner("Bu an yayının geri sarma penceresinde yok")
+            return
+        }
+        model.seek(pos)
+        if model.paused { model.toggle() }
+        showBanner("⚽ \(mo.minute) · \(mo.label)")
+    }
+
+    /// Opens the channel showing [m] (the guide first, then the league's usual broadcaster).
+    private func switchToMatch(_ m: LiveMatch, quiet: Bool) async {
+        guard let c = await LiveSports.channelFor(m, live: store.live, favorites: store.favoriteChannels, playlists: store.playlists) else {
+            if quiet { watch.switchTo = m; watch.switchUntil = Date().addingTimeInterval(600) }
+            else { showBanner("Bu maçı veren kanal bulunamadı") }
+            return
+        }
+        watch.pinOnly(m.id, url: c.url)
+        watch.switchTo = nil
+        if quiet { showBanner("⭐ Takımının maçı başladı: \(m.home) - \(m.away)") }
+        if c.url == ch.url { watch.start(ch, playlists: store.playlists); return }
+        if let i = request.list.firstIndex(where: { $0.url == c.url }) { go(i); return }
+        let live = store.live
+        guard let i = live.firstIndex(where: { $0.url == c.url }) else { return }
+        prevIndex = nil
+        request = PlayRequest(list: live, index: i)
+        model.play(request.channel)
+        watch.start(request.channel, playlists: store.playlists)
     }
 
     private func swipe(_ g: DragGesture.Value) {
@@ -823,7 +922,7 @@ struct PlayerView: View {
         hideTask?.cancel()
         hideTask = Task { @MainActor in
             try? await Task.sleep(nanoseconds: 4_500_000_000)
-            if !Task.isCancelled && !model.paused && model.error == nil && !episodesOpen && !recAsk {
+            if !Task.isCancelled && !model.paused && model.error == nil && !episodesOpen && !recAsk && !centerOpen && !pickOpen {
                 withAnimation(.easeInOut(duration: 0.3)) { controls = false }
             }
         }
