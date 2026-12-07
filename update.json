@@ -1,7 +1,7 @@
 {
-    "versionCode":  29,
-    "versionName":  "7.11.0",
-    "apk":  "HKHAANNS-v7.11.0.apk",
-    "sha256":  "9706961bc0d2bca3d8bf8f44316d510d7eee128ad5ec50e773c5a6c1b72e06b2",
-    "notes":  "Canlı yayında 6 dakikada bir yeniden bağlanma sorunu giderildi (zaman kaydırma arabelleği artık dönen parçalarla çalışıyor)."
+    "versionCode":  30,
+    "versionName":  "7.12.0",
+    "apk":  "HKHAANNS-v7.12.0.apk",
+    "sha256":  "b9f998b90e1f4bb9abb569ba039dba5a6f007b26ee7b0a4adb44a26952eb181c",
+    "notes":  "Gol bildirimleri hızlandı, logolu skorbord, canlı maç animasyonları"
 }
