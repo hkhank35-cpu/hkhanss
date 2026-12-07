@@ -168,10 +168,14 @@ enum IntroScene {
             return p
         }
         ctx.opacity = ma
-        let farP = layer(far, 0.66, 0.2, CGFloat(phase(t, 0, 1.6)) * 0.015 * h)
+        // tall phone screens: lower, flatter hills so the peaks do not turn into spikes
+        let tall = h > w * 1.2
+        let nearTop: CGFloat = tall ? 0.86 : 0.8
+        let nearAmp: CGFloat = tall ? 0.07 : 0.13
+        let farP = layer(far, tall ? 0.75 : 0.66, tall ? 0.11 : 0.2, CGFloat(phase(t, 0, 1.6)) * 0.015 * h)
         ctx.fill(farP, with: .color(color(0x0A1A3C)))
         ctx.stroke(farP, with: .color(color(0xA0CDFF, 0.28)), lineWidth: 1.2)
-        let nearP = layer(near, 0.8, 0.13, 0)
+        let nearP = layer(near, nearTop, nearAmp, 0)
         ctx.fill(nearP, with: .color(color(0x040B1A)))
         ctx.stroke(nearP, with: .color(color(0x8CBEFF, 0.12)), lineWidth: 1.2)
         var pines = Path()
@@ -180,8 +184,8 @@ enum IntroScene {
             let ph = CGFloat(0.5 + rnd(i, 22) * 0.8)
             let j = Int(px * Double(near.count - 1))
             let x = CGFloat(px) * w
-            let y = h * 0.8 + CGFloat(near[j]) * h * 0.13 + 2
-            let th = h * 0.045 * ph
+            let y = h * nearTop + CGFloat(near[j]) * h * nearAmp + 2
+            let th = min(h * 0.045, w * 0.07) * ph
             let tw = th * 0.32
             for k in 0..<3 {
                 let yy = y - th * CGFloat(k) * 0.3
