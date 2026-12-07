@@ -92,6 +92,47 @@ enum LiveCatalog {
         return out
     }
 
+    // ---- kanal sırası (2.2; same rules as Android LiveCatalog.kt and desktop src/livecatalog.js) ----------
+    /// Same channel under other names / qualities shares one key, so "TRT 1 HD" and "TRT1 FHD" move together.
+    private static let alias: [String: String] = ["trt1": "trt 1", "show": "show tv", "star": "star tv", "now tv": "now", "fox": "now", "fox tv": "now",
+        "tv 8": "tv8", "tv360": "360", "tv 360": "360", "teve 2": "teve2", "a 2": "a2", "trt2": "trt 2", "trt3": "trt 3", "tv8.5": "tv8 5",
+        "tv 8.5": "tv8 5", "tv8,5": "tv8 5", "beyaz": "beyaz tv", "tv 100": "tv100", "24": "24 tv", "showmax": "show max", "cnbc e": "cnbc-e", "number 1": "number1"]
+    static func title(_ id: String) -> String { cats.first { $0.id == id }?.title ?? id }
+    static func key(_ c: Channel) -> String { let k = cleanName(c.name); return alias[k] ?? k }
+    /// Built-in order: the classic Turkish channel numbers first, then news; the user can change it.
+    static let defaultOrder: [String: [String]] = [
+        "ulusal": ["trt 1", "atv", "kanal d", "show tv", "star tv", "now", "tv8", "kanal 7", "beyaz tv", "360", "teve2", "a2", "trt 2", "tv8 5",
+                   "dmax", "tlc", "trt haber", "a haber", "ntv", "cnn turk", "haberturk", "halk tv", "sozcu tv", "tgrt haber", "tv100", "ulke tv",
+                   "24 tv", "tele1", "trt spor", "trt spor yildiz", "a spor", "trt belgesel", "trt cocuk", "minika cocuk", "trt muzik", "trt avaz", "trt turk", "trt world"],
+        "haber": ["trt haber", "a haber", "ntv", "cnn turk", "haberturk", "halk tv", "sozcu tv", "tgrt haber", "tv100", "ulke tv", "24 tv", "tele1", "bloomberg ht", "cnbc-e"],
+    ]
+    static func userOrder(_ id: String) -> [String] { UserDefaults.standard.stringArray(forKey: "catord_" + id) ?? [] }
+    @MainActor static func setOrder(_ id: String, _ keys: [String]) {
+        if keys.isEmpty { UserDefaults.standard.removeObject(forKey: "catord_" + id) } else { UserDefaults.standard.set(keys, forKey: "catord_" + id) }
+        cache = [:]
+    }
+    /// Items of a section in the user's order; channels not in it keep the list order after the ordered ones.
+    static func applyOrder(_ id: String, _ items: [Channel]) -> [Channel] {
+        let order = userOrder(id).isEmpty ? (defaultOrder[id] ?? []) : userOrder(id)
+        if order.isEmpty { return items }
+        var pos: [String: Int] = [:]
+        for (i, k) in order.enumerated() where pos[k] == nil { pos[k] = i }
+        return items.enumerated().sorted { a, b in
+            let pa = pos[key(a.element)] ?? Int.max, pb = pos[key(b.element)] ?? Int.max
+            return pa != pb ? pa < pb : a.offset < b.offset
+        }.map { $0.element }
+    }
+    struct Entry: Identifiable { let key: String; let name: String; let sample: Channel; var count: Int; var id: String { key } }
+    /// Unique channels of a section, in the current order.
+    @MainActor static func channels(_ id: String, _ store: Store) -> [Entry] {
+        var out: [Entry] = [], at: [String: Int] = [:]
+        for c in build(store)[id] ?? [] {
+            let k = key(c)
+            if let i = at[k] { out[i].count += 1 } else { at[k] = out.count; out.append(Entry(key: k, name: c.name, sample: c, count: 1)) }
+        }
+        return out
+    }
+
     @MainActor private static var cacheKey = ""
     @MainActor private static var cache: [String: [Channel]] = [:]
 
@@ -105,6 +146,7 @@ enum LiveCatalog {
         for c in live { for id in classify(c) { m[id, default: []].append(c) } }
         m["radyo", default: []].append(contentsOf: store.radios)
         for c in store.movies where has(ozet, fold(c.group)) { m["ozet", default: []].append(c) }
+        for c in cats { m[c.id] = applyOrder(c.id, m[c.id] ?? []) }
         cache = m
         cacheKey = key
         return m

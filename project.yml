@@ -48,12 +48,14 @@ targets:
           - vf_inter.ttf
           - vf_manrope.ttf
           - vf_space_grotesk.ttf
+          - cinzel_black.ttf
+          - cinzel_bold.ttf
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.hkhaanns.ios
         PRODUCT_NAME: HKHAANNS
-        MARKETING_VERSION: "2.1.0"
-        CURRENT_PROJECT_VERSION: "11"
+        MARKETING_VERSION: "2.2.0"
+        CURRENT_PROJECT_VERSION: "12"
         TARGETED_DEVICE_FAMILY: "1,2"
         SWIFT_VERSION: "5.0"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon

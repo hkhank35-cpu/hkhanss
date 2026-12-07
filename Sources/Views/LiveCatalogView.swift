@@ -85,6 +85,19 @@ struct LiveCatalogView: View {
                         .buttonStyle(.plain)
                     }
                 }
+                if !cats.isEmpty {
+                    NavigationLink { CatalogOrderPicker() } label: {
+                        HStack(spacing: 10) {
+                            Image(systemName: "arrow.up.arrow.down").foregroundColor(hk.accent)
+                            Text("Kanal sırasını düzenle").font(hk.f(15, .semibold)).foregroundColor(.white)
+                            Spacer()
+                            Image(systemName: "chevron.right").foregroundColor(hk.dim)
+                        }
+                        .padding(14)
+                        .background(RoundedRectangle(cornerRadius: 16).fill(hk.card))
+                    }
+                    .buttonStyle(.plain)
+                }
             }
             .padding(16)
         }
@@ -172,5 +185,103 @@ struct FeaturedCarousel: View {
             }
             .padding(16).padding(.bottom, 14)
         }
+    }
+}
+
+/// 2.2: choose a catalog section whose channel order to edit.
+struct CatalogOrderPicker: View {
+    @EnvironmentObject private var store: Store
+    @Environment(\.hk) private var hk
+
+    var body: some View {
+        let m = LiveCatalog.build(store)
+        List {
+            ForEach(LiveCatalog.cats.filter { !(m[$0.id] ?? []).isEmpty }) { c in
+                NavigationLink { CatalogOrderView(id: c.id) } label: {
+                    HStack {
+                        Image(c.image).resizable().scaledToFit().frame(width: 36, height: 36)
+                        Text(c.title).font(hk.f(16, .semibold))
+                        Spacer()
+                        if !LiveCatalog.userOrder(c.id).isEmpty { Text("özel sıra").font(hk.f(12)).foregroundColor(hk.accent) }
+                    }
+                }
+                .listRowBackground(hk.card)
+            }
+        }
+        .scrollContentBackground(.hidden)
+        .background(hk.bg.ignoresSafeArea())
+        .navigationTitle("Kanal sırası")
+    }
+}
+
+/// 2.2: channel order of one Canlı TV Kataloğu section — drag (≡), A→Z, list order, suggested order, reset.
+struct CatalogOrderView: View {
+    let id: String
+    @EnvironmentObject private var store: Store
+    @Environment(\.hk) private var hk
+    @Environment(\.dismiss) private var dismiss
+    @State private var rows: [LiveCatalog.Entry] = []
+    @State private var changed = false
+
+    var body: some View {
+        List {
+            Section {
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 8) {
+                        Chip(text: "A → Z", selected: false) {
+                            rows.sort { $0.name.compare($1.name, options: [.caseInsensitive, .diacriticInsensitive], locale: Locale(identifier: "tr_TR")) == .orderedAscending }
+                            changed = true
+                        }
+                        Chip(text: "Liste sırası", selected: false) { let p = listPos(); rows.sort { (p[$0.key] ?? Int.max) < (p[$1.key] ?? Int.max) }; changed = true }
+                        if let def = LiveCatalog.defaultOrder[id] {
+                            Chip(text: "Önerilen sıra", selected: false) {
+                                var d: [String: Int] = [:]
+                                for (i, k) in def.enumerated() where d[k] == nil { d[k] = i }
+                                let p = listPos()
+                                rows.sort { a, b in
+                                    let da = d[a.key] ?? Int.max, db = d[b.key] ?? Int.max
+                                    return da != db ? da < db : (p[a.key] ?? Int.max) < (p[b.key] ?? Int.max)
+                                }
+                                changed = true
+                            }
+                        }
+                        Chip(text: "Sıfırla", selected: false) { LiveCatalog.setOrder(id, []); rows = LiveCatalog.channels(id, store); changed = false }
+                    }
+                    .padding(.vertical, 4)
+                }
+                .listRowBackground(Color.clear)
+            }
+            Section(footer: Text("Sağdaki ≡ ile sürükleyerek sırala.").font(hk.f(12))) {
+                ForEach(Array(rows.enumerated()), id: \.element.id) { i, r in
+                    HStack(spacing: 10) {
+                        Text("\(i + 1)").font(hk.f(13, .bold)).foregroundColor(hk.dim).frame(width: 28, alignment: .trailing)
+                        RemoteImage(url: r.sample.logo, fit: .fit, placeholder: "tv").frame(width: 46, height: 30)
+                            .background(RoundedRectangle(cornerRadius: 6).fill(Color.white.opacity(0.06)))
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(r.name).font(hk.f(15, .semibold)).foregroundColor(.white).lineLimit(1)
+                            if r.count > 1 { Text("\(r.count) kaynak").font(hk.f(11)).foregroundColor(hk.dim) }
+                        }
+                    }
+                    .listRowBackground(hk.card)
+                }
+                .onMove { from, to in rows.move(fromOffsets: from, toOffset: to); changed = true }
+            }
+        }
+        .environment(\.editMode, .constant(.active))
+        .scrollContentBackground(.hidden)
+        .background(hk.bg.ignoresSafeArea())
+        .navigationTitle(LiveCatalog.title(id))
+        .toolbar {
+            ToolbarItem(placement: .confirmationAction) {
+                Button("Kaydet") { if changed { LiveCatalog.setOrder(id, rows.map { $0.key }) }; store.objectWillChange.send(); dismiss() }
+            }
+        }
+        .onAppear { if rows.isEmpty { rows = LiveCatalog.channels(id, store) } }
+    }
+
+    private func listPos() -> [String: Int] {
+        var m: [String: Int] = [:]
+        for (i, c) in (store.live + store.radios).enumerated() { let k = LiveCatalog.key(c); if m[k] == nil { m[k] = i } }
+        return m
     }
 }
