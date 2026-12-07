@@ -410,19 +410,24 @@ struct PlayerView: View {
                 if let err = model.error { errorBox(err) }
                 if controls { overlay(portrait: portrait) }
                 if episodesOpen { episodePanel(width: portrait ? geo.size.width * 0.88 : 400) }
-                if isLive, let t = watch.ticker, !centerOpen {
+                if isLive { MatchGfxView(gfx: watch.gfx, compact: portrait) }
+                // 2.3: other matches in a small, see-through band top left; a goal there turns it gold.
+                if isLive, let t = watch.ticker, !centerOpen, !controls {
                     VStack {
                         HStack {
-                            Spacer()
                             Button { Task { await switchToMatch(t, quiet: false) } } label: {
-                                Text("\(MatchCenter.involvesFav(t) ? "⭐ " : "")\(t.home) \(t.homeScore)-\(t.awayScore) \(t.away) · \(t.clock)")
-                                    .font(hk.f(12, .bold)).foregroundColor(.white).lineLimit(1)
-                                    .padding(.horizontal, 12).padding(.vertical, 7)
-                                    .background(Capsule().fill(Color.black.opacity(0.7)))
-                                    .overlay(Capsule().stroke(Color.white.opacity(0.18)))
+                                Text(watch.tickerGoal ? "⚽ GOL  \(t.home) \(t.homeScore)-\(t.awayScore) \(t.away) · \(t.clock)"
+                                     : "\(MatchCenter.involvesFav(t) ? "⭐ " : "")\(t.home) \(t.homeScore)-\(t.awayScore) \(t.away) · \(t.clock)")
+                                    .font(hk.f(11, watch.tickerGoal ? .heavy : .semibold))
+                                    .foregroundColor(watch.tickerGoal ? Color(hex: "FFE08A") : .white.opacity(0.9)).lineLimit(1)
+                                    .padding(.horizontal, 9).padding(.vertical, 4)
+                                    .background(RoundedRectangle(cornerRadius: 9).fill(watch.tickerGoal ? Color(hex: "3C2800").opacity(0.55) : Color.black.opacity(0.33)))
+                                    .overlay(RoundedRectangle(cornerRadius: 9).stroke(watch.tickerGoal ? MatchGfx.gold.opacity(0.8) : .clear))
+                                    .opacity(0.9)
                             }
+                            Spacer()
                         }
-                        .padding(.top, controls ? 64 : 14).padding(.trailing, 16)
+                        .padding(.top, 10).padding(.leading, 12)
                         Spacer()
                     }
                 }
@@ -443,7 +448,7 @@ struct PlayerView: View {
             Button("Vazgeç", role: .cancel) {}
         }
         .sheet(isPresented: $centerOpen) {
-            MatchCenterView(watch: watch, playbackWall: { playbackWall }, availability: availability, onJump: jump, onVideo: { v in espnVideo = v },
+            MatchCenterView(watch: watch, onVideo: { v in espnVideo = v },
                             onRelink: { pickOpen = true })
                 .environment(\.hk, hk)
         }
@@ -451,7 +456,7 @@ struct PlayerView: View {
             ESPNVideoView(url: v.url).ignoresSafeArea()
                 .onAppear { if !model.paused { model.toggle() } }
         }
-        .onReceive(second) { _ in if isLive { watch.tick(playbackWall: playbackWall) } }
+        .onReceive(second) { _ in if isLive { watch.tick(playbackWall: playbackWall, controlsOpen: controls) } }
         .statusBarHidden(!controls)
         .persistentSystemOverlays(.hidden)
         .onChange(of: model.notice) { n in
@@ -604,7 +609,10 @@ struct PlayerView: View {
                         pill("record.circle", "Kayıt", tint: .red) { recAsk = true }
                     }
                     if watch.linked {
-                        pill("sportscourt.fill", "Maç merkezi · \(watch.seenScore(playbackWall: playbackWall))", tint: hk.gold) { centerOpen = true }
+                        pill("sportscourt.fill", "Maç merkezi · \(watch.score)", tint: hk.gold) { centerOpen = true }
+                        pill("chart.bar.fill", "İstatistik", tint: hk.gold) {
+                            if watch.gfx.showStats() { controls = false } else { showBanner("Bu maç için henüz istatistik yok") }
+                        }
                     } else if !watch.all.isEmpty && LiveSports.sporty(ch) {
                         pill("sportscourt", "Maçı bağla") { pickOpen = true }
                     }
@@ -858,30 +866,10 @@ struct PlayerView: View {
         scheduleHide()
     }
 
-    // MARK: Gol anları / diğer maçlar
+    // MARK: Canlı maç / diğer maçlar
 
     /// Local time of the picture on screen (live = now, rewound = earlier), Unix seconds.
     private var playbackWall: Double { Date().timeIntervalSince1970 - model.behind }
-
-    private func availability(_ mo: GoalMoment) -> String {
-        let target = MatchCenter.jumpPoint(mo), now = Date().timeIntervalSince1970
-        if target >= now - 3 { return "canlı" }
-        let pos = model.liveEnd - (now - target)
-        return model.canRewind && pos >= model.liveStart ? "yayın penceresinden" : "pencerede yok"
-    }
-
-    private func jump(_ mo: GoalMoment) {
-        let target = MatchCenter.jumpPoint(mo), now = Date().timeIntervalSince1970
-        if target >= now - 3 { model.goLive(); return }
-        let pos = model.liveEnd - (now - target)
-        guard model.canRewind, pos >= model.liveStart else {
-            showBanner("Bu an yayının geri sarma penceresinde yok")
-            return
-        }
-        model.seek(pos)
-        if model.paused { model.toggle() }
-        showBanner("⚽ \(mo.minute) · \(mo.label)")
-    }
 
     /// Opens the channel showing [m] (the guide first, then the league's usual broadcaster).
     private func switchToMatch(_ m: LiveMatch, quiet: Bool) async {

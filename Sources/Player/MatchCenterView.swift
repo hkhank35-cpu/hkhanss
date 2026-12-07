@@ -1,14 +1,10 @@
 import SwiftUI
 import AVKit
 
-/// 📊 Maç merkezi: key moments (tap = jump there), statistics, Turkish play-by-play, league table,
+/// 📊 Maç merkezi: statistics, Turkish play-by-play, league table,
 /// line-ups and ESPN's free videos. Same content as Android MatchDialog / desktop #pcenter.
 struct MatchCenterView: View {
     @ObservedObject var watch: MatchWatch
-    let playbackWall: () -> Double
-    /// "tampon" / "canlı" / "yok" for a moment.
-    let availability: (GoalMoment) -> String
-    let onJump: (GoalMoment) -> Void
     let onVideo: (MatchVideo) -> Void
     let onRelink: () -> Void
     @Environment(\.hk) private var hk
@@ -36,7 +32,6 @@ struct MatchCenterView: View {
                 ToolbarItem(placement: .primaryAction) {
                     Menu {
                         Button("Maçı değiştir") { dismiss(); onRelink() }
-                        if !watch.reveal { Button("Henüz izlemediğin anları göster (spoiler)") { watch.reveal = true } }
                     } label: { Image(systemName: "ellipsis.circle") }
                 }
             }
@@ -49,7 +44,7 @@ struct MatchCenterView: View {
             Text(m.league).font(hk.f(12)).foregroundColor(hk.dim)
             HStack(alignment: .top) {
                 team(m.home, m.homeLogo, m.homeId)
-                Text(watch.seenScore(playbackWall: playbackWall())).font(hk.f(30, .bold)).foregroundColor(.white).padding(.top, 10)
+                Text(watch.score).font(hk.f(30, .bold)).foregroundColor(.white).padding(.top, 10)
                 team(m.away, m.awayLogo, m.awayId)
             }
             Text([watch.info?.detail ?? m.clock, watch.info?.venue ?? ""].filter { !$0.isEmpty }.joined(separator: " · "))
@@ -84,22 +79,6 @@ struct MatchCenterView: View {
 
     @ViewBuilder
     private func content(_ m: LiveMatch) -> some View {
-        let pw = playbackWall()
-        let moments = (watch.info?.moments ?? []).filter { watch.reveal || MatchCenter.seen($0, playbackWall: pw) }.reversed()
-        if !moments.isEmpty {
-            section("Önemli anlar")
-            ForEach(Array(moments)) { mo in
-                Button { dismiss(); onJump(mo) } label: {
-                    HStack {
-                        Text(mo.minute).font(hk.f(13, .bold).monospacedDigit()).foregroundColor(hk.dim).frame(width: 52, alignment: .leading)
-                        Text(mo.label).font(hk.f(14)).foregroundColor(.white).lineLimit(1)
-                        Spacer()
-                        Text(availability(mo)).font(hk.f(11)).foregroundColor(hk.dim)
-                    }
-                    .padding(.vertical, 6)
-                }
-            }
-        }
         if let v = watch.info?.videos, !v.isEmpty {
             section("ESPN videoları")
             ForEach(v) { x in

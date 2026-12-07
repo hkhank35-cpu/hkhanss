@@ -136,8 +136,9 @@ enum LiveSports {
 
     private static var liveCache: (at: Date, list: [LiveMatch])?
 
-    static func liveMatches() async -> [LiveMatch] {
-        if let c = liveCache, Date().timeIntervalSince(c.at) < 45 { return c.list }
+    /// 2.3: 8 s cache (was 45 s) so goals show up fast; force = skip it.
+    static func liveMatches(force: Bool = false) async -> [LiveMatch] {
+        if !force, let c = liveCache, Date().timeIntervalSince(c.at) < 8 { return c.list }
         let list = await liveMatchesFetch()
         liveCache = (Date(), list)
         return list
@@ -149,7 +150,7 @@ enum LiveSports {
         var seen = Set<String>()
         // Yesterday too: late kick-offs in the Americas are still "yesterday" in ESPN's calendar.
         for day in [ymd(Date().addingTimeInterval(-86_400)), ymd(Date())] {
-            guard let o = await json("https://site.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard?dates=\(day)&limit=1000"),
+            guard let o = await json("https://site.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard?dates=\(day)&limit=1000&_=\(Int(Date().timeIntervalSince1970 / 5))"),
                   let events = o["events"] as? [[String: Any]] else { continue }
             for e in events {
                 guard let comp = (e["competitions"] as? [[String: Any]])?.first else { continue }

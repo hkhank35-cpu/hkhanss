@@ -1,16 +1,5 @@
 import Foundation
 
-/// One key moment of the match with its real-world time (ESPN "wallclock", Unix seconds).
-struct GoalMoment: Identifiable, Hashable {
-    let wall: Double
-    let minute: String
-    let label: String
-    let goal: Bool
-    let score: String
-    let who: String
-    var id: String { "\(wall)_\(minute)_\(label)" }
-}
-
 struct MatchVideo: Identifiable, Hashable { let title: String; let url: String; var id: String { url } }
 struct MatchCommentLine: Identifiable, Hashable { let n: Int; let minute: String; let text: String; var id: Int { n } }
 struct MatchStatLine: Identifiable, Hashable { let label: String; let home: String; let away: String; var id: String { label } }
@@ -18,7 +7,12 @@ struct StandingLine: Identifiable, Hashable { let rank: Int; let team: String; l
 struct LineupSide: Hashable { let home: Bool; let formation: String; let players: [String] }
 
 struct MatchCenterInfo {
-    var moments: [GoalMoment] = []
+    /// 2.3: typed play-by-play for the on-screen graphics.
+    var plays: [Play] = []
+    var homeColor = ""
+    var awayColor = ""
+    var homeAbbr = ""
+    var awayAbbr = ""
     var videos: [MatchVideo] = []
     var commentary: [MatchCommentLine] = []
     var stats: [MatchStatLine] = []
@@ -31,29 +25,12 @@ struct MatchCenterInfo {
     var venue = ""
 }
 
-/// Gol anları + Maç merkezi: same rules as Android (GoalMoments.kt, Commentary.kt, MatchDetail.kt)
+/// Maç merkezi + canlı maç grafikleri: same rules as Android (LivePlays.kt, Commentary.kt, MatchDetail.kt)
 /// and the desktop livesports.js — keep them in sync.
 @MainActor
 enum MatchCenter {
-    /// Seconds the jump point is moved (Ayarlar; negative = earlier).
-    static var shift: Double { Double(UserDefaults.standard.integer(forKey: "goalShiftSec")) }
-    /// A moment counts as seen once the playback is this far past its jump point (no spoilers).
-    static let seenAfter: Double = 25
-
-    static func jumpPoint(_ m: GoalMoment) -> Double { m.wall + shift }
-    static func seen(_ m: GoalMoment, playbackWall: Double) -> Bool { playbackWall >= jumpPoint(m) + seenAfter }
-    static func seenScore(_ list: [GoalMoment], playbackWall: Double) -> String {
-        list.last { $0.goal && seen($0, playbackWall: playbackWall) }?.score ?? "0-0"
-    }
-
-    private static func minuteOf(_ s: String) -> Int {
-        var total = 0, cur = ""
-        for ch in s { if ch.isNumber { cur.append(ch) } else if !cur.isEmpty { total += Int(cur) ?? 0; cur = "" } }
-        return total + (Int(cur) ?? 0)
-    }
-
     static func load(_ m: LiveMatch) async -> MatchCenterInfo? {
-        guard let o = await LiveSports.json("https://site.api.espn.com/apis/site/v2/sports/soccer/all/summary?event=\(m.id)") else { return nil }
+        guard let o = await LiveSports.json("https://site.api.espn.com/apis/site/v2/sports/soccer/all/summary?event=\(m.id)&_=\(Int(Date().timeIntervalSince1970 / 5))") else { return nil }
         var r = MatchCenterInfo()
         let comp = ((o["header"] as? [String: Any])?["competitions"] as? [[String: Any]])?.first ?? [:]
         let competitors = comp["competitors"] as? [[String: Any]] ?? []
@@ -69,59 +46,13 @@ enum MatchCenter {
         r.detail = r.state == "in" ? (status["displayClock"] as? String ?? "") : (st["shortDetail"] as? String ?? "")
         r.venue = ((o["gameInfo"] as? [String: Any])?["venue"] as? [String: Any])?["fullName"] as? String ?? ""
 
-        // ---- key moments
-        let raw = o["keyEvents"] as? [[String: Any]] ?? []
-        func typeOf(_ e: [String: Any]) -> (String, String) {
-            let t = e["type"] as? [String: Any] ?? [:]
-            return ((t["type"] as? String ?? "").lowercased(), (t["text"] as? String ?? "").lowercased())
+        // ---- plays + team colours / short names (canlı maç grafikleri)
+        r.plays = LivePlays.parse(o)
+        func teamField(_ side: String, _ k: String) -> String {
+            ((competitors.first { ($0["homeAway"] as? String) == side })?["team"] as? [String: Any])?[k] as? String ?? ""
         }
-        var kick = 0.0, second = 0.0
-        for e in raw {
-            let (ty, _) = typeOf(e)
-            if ty == "kickoff" && kick == 0 { kick = LiveSports.isoTime(e["wallclock"] as? String ?? "") }
-            if ty == "start-2nd-half" && second == 0 { second = LiveSports.isoTime(e["wallclock"] as? String ?? "") }
-        }
-        if kick == 0 { kick = LiveSports.isoTime(comp["date"] as? String ?? "") }
-        var out: [GoalMoment] = []
-        if kick > 0 { out.append(GoalMoment(wall: kick, minute: "0'", label: "Başlama vuruşu", goal: false, score: "", who: "")) }
-        if second > 0 { out.append(GoalMoment(wall: second, minute: "46'", label: "İkinci yarı başlıyor", goal: false, score: "", who: "")) }
-        var h = 0, a = 0
-        for e in raw {
-            if e["shootout"] as? Bool == true { continue }
-            let (ty, tx) = typeOf(e)
-            let minute = (e["clock"] as? [String: Any])?["displayValue"] as? String ?? ""
-            let tid = LiveSports.idString((e["team"] as? [String: Any])?["id"])
-            let isHome = tid.isEmpty || tid == homeId
-            let who = (((e["participants"] as? [[String: Any]])?.first)?["athlete"] as? [String: Any])?["displayName"] as? String ?? (isHome ? m.home : m.away)
-            let both = ty + tx
-            var kind = ""
-            if ty.contains("own") || tx.contains("own goal") { kind = "own" }
-            else if both.contains("penalty") && (both.contains("miss") || both.contains("saved")) { kind = "pmiss" }
-            else if (ty.hasPrefix("goal") || ty.hasPrefix("penalty")) && both.contains("penalty") && (ty.contains("scored") || ty.hasPrefix("goal") || e["scoringPlay"] as? Bool == true) { kind = "pen" }
-            else if ty.hasPrefix("goal") || e["scoringPlay"] as? Bool == true { kind = "goal" }
-            else if ty.contains("red") { kind = "red" }
-            else if ty.contains("var") { kind = "var" }
-            if kind.isEmpty { continue }
-            var wall = LiveSports.isoTime(e["wallclock"] as? String ?? "")
-            if wall == 0 && kick > 0 {
-                let n = minuteOf(minute)
-                let stoppage1 = minute.trimmingCharacters(in: .whitespaces).hasPrefix("45'+") || minute.trimmingCharacters(in: .whitespaces).hasPrefix("45' +")
-                wall = n > 45 && !stoppage1 ? (second > 0 ? second : kick + 62 * 60) + Double(n - 46) * 60 + 30 : kick + Double(max(0, n - 1)) * 60 + 30
-            }
-            var score = "", label = ""
-            switch kind {
-            case "goal", "pen", "own":
-                let forHome = kind == "own" ? !isHome : isHome
-                if forHome { h += 1 } else { a += 1 }
-                score = "\(h)-\(a)"
-                label = (kind == "pen" ? "⚽ PENALTI GOLÜ  " : kind == "own" ? "⚽ KENDİ KALESİNE  " : "⚽ GOL  ") + score + "  " + who
-            case "red": label = "🟥 Kırmızı kart  " + who
-            case "pmiss": label = "✖ Kaçan penaltı  " + who
-            default: label = "📺 VAR  " + String((e["text"] as? String ?? "").prefix(60))
-            }
-            out.append(GoalMoment(wall: wall, minute: minute, label: label, goal: !score.isEmpty, score: score, who: who))
-        }
-        r.moments = out.filter { $0.wall > 0 }.sorted { $0.wall < $1.wall }
+        r.homeColor = teamField("home", "color"); r.awayColor = teamField("away", "color")
+        r.homeAbbr = teamField("home", "abbreviation"); r.awayAbbr = teamField("away", "abbreviation")
 
         // ---- videos
         for v in (o["videos"] as? [[String: Any]] ?? []) {

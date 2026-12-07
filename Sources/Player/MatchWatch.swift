@@ -1,7 +1,9 @@
 import SwiftUI
 
-/// Follows the match on the channel being watched: key moments (Gol anları), the match centre data,
-/// the other live matches (köşe skor bandı, "⏭ Geç") and favourite-team kick-offs.
+/// Follows the match on the channel being watched: the match centre data, the on-screen graphics
+/// (MatchGfx), the other live matches (top-left score ticker, "⏭ Geç") and favourite-team kick-offs.
+/// 2.3: "Gol anları" removed; the linked match's summary is polled every 10 s, the scoreboard of
+/// every live match every 20 s (was 30 s / 45 s cache), so goals show up much sooner.
 @MainActor
 final class MatchWatch: ObservableObject {
     @Published var match: LiveMatch?
@@ -11,8 +13,11 @@ final class MatchWatch: ObservableObject {
     /// Another match had a goal: offered as "⏭ Geç" until [switchUntil].
     @Published var switchTo: LiveMatch?
     @Published var switchUntil = Date.distantPast
-    @Published var reveal = false
     @Published var ticker: LiveMatch?
+    /// True while [ticker] shows a goal in another match (gold, 12 s).
+    @Published var tickerGoal = false
+
+    let gfx = MatchGfx()
 
     /// A message for the player's banner.
     var onBanner: ((String) -> Void)?
@@ -22,50 +27,70 @@ final class MatchWatch: ObservableObject {
     private var task: Task<Void, Never>?
     private var url = ""
     private var pinned: [String: String] = [:]
-    private var bannered = Set<String>()
     private var scores: [String: String] = [:]
     private var tickerIdx = 0
     private var tickerAt = Date.distantPast
+    private var goalMatch: LiveMatch?
+    private var goalUntil = Date.distantPast
     private static var favDone = Set<String>()
+
+    /// Score of the linked match ("1-0").
+    var score: String { match.map { "\($0.homeScore)-\($0.awayScore)" } ?? "0-0" }
 
     func start(_ c: Channel, playlists: [Playlist]) {
         task?.cancel()
-        match = nil; info = nil; reveal = false; bannered = []
+        match = nil; info = nil
+        gfx.bind(nil)
         url = c.url
         guard c.kind == .live else { return }
         let pin = pinned[c.url]
         task = Task { [weak self] in
-            try? await Task.sleep(nanoseconds: 2_500_000_000)
-            var primed = false
+            try? await Task.sleep(nanoseconds: 1_500_000_000)
+            var round = 0
             while !Task.isCancelled {
                 guard let self, self.url == c.url else { return }
-                let r: (match: LiveMatch?, all: [LiveMatch])
-                if let cur = self.match {
-                    let list = await LiveSports.liveMatches()
-                    r = (list.first { $0.id == cur.id } ?? cur, list)
-                } else {
-                    r = await LiveSports.matchOn(c, playlists: playlists, pinned: self.pinned[c.url] ?? pin)
-                }
-                if Task.isCancelled || self.url != c.url { return }
-                self.all = r.all
-                self.otherGoals(r.all)
-                self.favouriteKickOff(r.all)
-                if let m = r.match {
-                    if let i = await MatchCenter.load(m), !Task.isCancelled, self.url == c.url {
-                        if !primed { i.moments.forEach { self.bannered.insert($0.id) }; primed = true }
-                        if self.match == nil { self.onBanner?("⚽ Maç bağlandı: \(m.home) - \(m.away)") }
-                        self.match = m
-                        self.info = i
+                var m = self.match
+                if m == nil || round % 2 == 0 {
+                    let r: (match: LiveMatch?, all: [LiveMatch])
+                    if let cur = self.match {
+                        let list = await LiveSports.liveMatches(force: true)
+                        r = (list.first { $0.id == cur.id } ?? cur, list)
+                    } else {
+                        r = await LiveSports.matchOn(c, playlists: playlists, pinned: self.pinned[c.url] ?? pin)
                     }
+                    if Task.isCancelled || self.url != c.url { return }
+                    self.all = r.all
+                    self.otherGoals(r.all)
+                    self.favouriteKickOff(r.all)
+                    m = r.match
                 }
-                self.others = r.all.filter { $0.id != self.match?.id }
-                let live = r.match == nil || self.info?.state != "post"
-                try? await Task.sleep(nanoseconds: live ? 30_000_000_000 : 90_000_000_000)
+                var live = true
+                if let m0 = m, let i = await MatchCenter.load(m0), !Task.isCancelled, self.url == c.url {
+                    if self.match == nil { self.onBanner?("⚽ Maç bağlandı: \(m0.home) - \(m0.away)") }
+                    var mm = m0
+                    // The summary often has a goal before the scoreboard does.
+                    if let s = LivePlays.lastScore(i.plays), (Int(s.0) ?? 0) + (Int(s.1) ?? 0) > (Int(m0.homeScore) ?? 0) + (Int(m0.awayScore) ?? 0) {
+                        mm = LiveMatch(id: m0.id, league: m0.league, slug: m0.slug, home: m0.home, away: m0.away, homeFull: m0.homeFull, awayFull: m0.awayFull,
+                                       homeLogo: m0.homeLogo, awayLogo: m0.awayLogo, homeScore: s.0, awayScore: s.1,
+                                       clock: i.state == "in" && !i.detail.isEmpty ? i.detail : m0.clock, homeId: m0.homeId, awayId: m0.awayId, time: m0.time)
+                    } else if i.state == "in" && !i.detail.isEmpty {
+                        mm = LiveMatch(id: m0.id, league: m0.league, slug: m0.slug, home: m0.home, away: m0.away, homeFull: m0.homeFull, awayFull: m0.awayFull,
+                                       homeLogo: m0.homeLogo, awayLogo: m0.awayLogo, homeScore: m0.homeScore, awayScore: m0.awayScore,
+                                       clock: i.detail, homeId: m0.homeId, awayId: m0.awayId, time: m0.time)
+                    }
+                    self.match = mm
+                    self.info = i
+                    self.gfx.update(mm, i)
+                    live = i.state != "post"
+                }
+                self.others = self.all.filter { $0.id != self.match?.id }
+                round += 1
+                try? await Task.sleep(nanoseconds: live ? 10_000_000_000 : 90_000_000_000)
             }
         }
     }
 
-    func stop() { task?.cancel(); task = nil }
+    func stop() { task?.cancel(); task = nil; gfx.bind(nil) }
 
     func pin(_ m: LiveMatch?, channel c: Channel, playlists: [Playlist]) {
         pinned[c.url] = m?.id ?? ""
@@ -87,7 +112,10 @@ final class MatchWatch: ObservableObject {
             if UserDefaults.standard.object(forKey: "otherGoals") as? Bool == false { continue }
             switchTo = m
             switchUntil = Date().addingTimeInterval(75)
-            onBanner?("\(MatchCenter.involvesFav(m) ? "⭐" : "")⚽ Diğer maçta gol! \(m.home) \(s) \(m.away) · \(m.clock) — ⏭ Geç")
+            // Shown in the small top-left ticker (gold) instead of a banner over the picture.
+            goalMatch = m
+            goalUntil = Date().addingTimeInterval(12)
+            tickerAt = .distantPast
         }
     }
 
@@ -102,24 +130,21 @@ final class MatchWatch: ObservableObject {
         return true
     }
 
-    /// Called every second by the player: spoiler-free goal banner and the rotating corner ticker.
-    func tick(playbackWall: Double) {
-        if let i = info, let m = match, UserDefaults.standard.object(forKey: "goalBanner") as? Bool != false,
-           let g = i.moments.first(where: { $0.goal && !bannered.contains($0.id) && MatchCenter.seen($0, playbackWall: playbackWall) }) {
-            bannered.insert(g.id)
-            onBanner?("⚽ GOL! \(g.who) \(g.minute) · \(m.home) \(g.score) \(m.away)")
-        }
+    /// Called every second by the player: on-screen graphics and the rotating top-left ticker.
+    func tick(playbackWall: Double, controlsOpen: Bool) {
+        let on = UserDefaults.standard.object(forKey: "matchGfx") as? Bool != false
+        gfx.tick(enabled: on, playbackWall: playbackWall, controlsOpen: controlsOpen)
         if switchTo != nil && Date() > switchUntil { switchTo = nil }
         if others.isEmpty || UserDefaults.standard.object(forKey: "scoreTicker") as? Bool == false { if ticker != nil { ticker = nil }; return }
+        if let g = goalMatch, Date() < goalUntil {
+            if ticker != g || !tickerGoal { ticker = g; tickerGoal = true }
+            return
+        }
+        if tickerGoal { tickerGoal = false; goalMatch = nil; tickerAt = .distantPast }
         if ticker == nil || Date().timeIntervalSince(tickerAt) >= 6 {
             tickerAt = Date()
             ticker = others[tickerIdx % others.count]
             tickerIdx += 1
         }
-    }
-
-    func seenScore(playbackWall: Double) -> String {
-        guard let i = info else { return "0-0" }
-        return reveal ? i.score : MatchCenter.seenScore(i.moments, playbackWall: playbackWall)
     }
 }
