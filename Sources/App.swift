@@ -8,6 +8,15 @@ struct HKHAANNSApp: App {
     @AppStorage("theme") private var theme = 0
     @State private var intro = true
 
+    init() {
+        // 2.1: logo v2's "Ay Işığı" becomes everyone's main theme once; later choices stick.
+        let d = UserDefaults.standard
+        if !d.bool(forKey: "themeV21") {
+            d.set(HKPalette.ay, forKey: "theme")
+            d.set(true, forKey: "themeV21")
+        }
+    }
+
     var body: some Scene {
         WindowGroup {
             ZStack {
