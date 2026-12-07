@@ -1,7 +1,7 @@
 {
-    "versionCode":  24,
-    "versionName":  "7.6.0",
-    "apk":  "HKHAANNS-v7.6.0.apk",
-    "sha256":  "3fb8b5220878a00b68244067a5b438b25c9cf9e432249a6a7900170df6270dbc",
-    "notes":  "Premium ana sayfa, Canlı TV Kataloğu, popüler ligler"
+    "versionCode":  27,
+    "versionName":  "7.9.0",
+    "apk":  "HKHAANNS-v7.9.0.apk",
+    "sha256":  "dfd09a4f4dfc5ddbeaa2810b5269fb4eee129e21c720066793cb8d2656c7746a",
+    "notes":  "Yeni logo (ay ışığında uluyan kurt madalyonu) ve yeni ana tema: Ay Işığı (gece laciverti, altın, ay mavisi)."
 }
