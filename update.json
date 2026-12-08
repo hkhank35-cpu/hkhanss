@@ -1,7 +1,7 @@
 {
-    "versionCode":  30,
-    "versionName":  "7.12.0",
-    "apk":  "HKHAANNS-v7.12.0.apk",
-    "sha256":  "b9f998b90e1f4bb9abb569ba039dba5a6f007b26ee7b0a4adb44a26952eb181c",
-    "notes":  "Gol bildirimleri hızlandı, logolu skorbord, canlı maç animasyonları"
+    "versionCode":  31,
+    "versionName":  "7.13.0",
+    "apk":  "HKHAANNS-v7.13.0.apk",
+    "sha256":  "9d5c96057aeac3a039b85bdd8ec9f8dd47ae184d328bff5b574a5d9af405664b",
+    "notes":  "Netflix tarzı vitrin ve önizleme, açılışta liste güncelleme, sadece Türk ligleri ve Avrupa kupaları, bölüm sonunda otomatik sonraki bölüm"
 }
