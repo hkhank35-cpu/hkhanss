@@ -453,6 +453,8 @@ struct PlayerView: View {
             Text("Kayıt, Dosyalar › Bu iPhone'da › GÖKTÜRKSS › Kayıtlar klasörüne yazılır. Uygulama açıkken kayıt sürer.")
         }
         .onAppear {
+            // 2.6: oynatırken ekran kararmasın.
+            UIApplication.shared.isIdleTimerDisabled = true
             Orientation.apply(rotation)
             model.onSleep = { dismiss() }
             model.onEnded = { episodeEnded() }
@@ -464,6 +466,7 @@ struct PlayerView: View {
             watch.start(ch, playlists: store.playlists)
         }
         .onDisappear {
+            UIApplication.shared.isIdleTimerDisabled = false
             watch.stop()
             model.cleanup()
             Orientation.apply(0)

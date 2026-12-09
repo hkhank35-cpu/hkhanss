@@ -191,6 +191,7 @@ struct AppearanceSettingsView: View {
     @AppStorage("theme") private var theme = 0
     @AppStorage("introSound") private var introSound = true
     @AppStorage("imdbRatings") private var imdbRatings = true
+    @AppStorage("titleSize") private var titleSize = 0
 
     var body: some View {
         List {
@@ -213,6 +214,12 @@ struct AppearanceSettingsView: View {
             }
             Section("Açılış") {
                 Toggle("Açılış müziği", isOn: $introSound)
+            }
+            Section(footer: Text("Otomatik: sığmayan başlıklar kendiliğinden küçülür.")) {
+                Picker("Başlık yazı boyutu", selection: $titleSize) {
+                    Text("Otomatik").tag(0); Text("En küçük (%70)").tag(1); Text("Küçük (%85)").tag(2)
+                    Text("Normal (%100)").tag(3); Text("Büyük (%115)").tag(4); Text("En büyük (%130)").tag(5)
+                }
             }
             Section(footer: Text("Film ve dizi afişlerinde IMDb puanını gösterir (internetten bulunur, cihazda saklanır).")) {
                 Toggle("IMDb puanları", isOn: $imdbRatings)

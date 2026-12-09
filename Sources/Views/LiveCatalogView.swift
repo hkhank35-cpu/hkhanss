@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// v1.9 premium tile of the Canlı TV Kataloğu: GÖKTÜRKSS medallion, title, count, sample channel logos.
+/// Canlı TV Kataloğu kartı (2.6 "Gök Ağ" premium): camgöbeği halkalı rozet, lacivert cam, altın sayı etiketi.
 struct CatalogTile: View {
     let cat: LiveCatalog.Cat
     let items: [Channel]
@@ -19,35 +19,43 @@ struct CatalogTile: View {
     var body: some View {
         HStack(spacing: compact ? 8 : 12) {
             Image(cat.image).resizable().scaledToFit()
-                .frame(width: compact ? 62 : 84, height: compact ? 62 : 84)
-                .shadow(color: .black.opacity(0.6), radius: 6, y: 4)
-            VStack(alignment: .leading, spacing: 3) {
-                Text(cat.title).font(hk.f(compact ? 15 : 18, .bold)).foregroundColor(Color(hex: 0xF2C45A))
-                    .lineLimit(2).minimumScaleFactor(0.8).shadow(color: .black.opacity(0.8), radius: 3, y: 1)
+                .frame(width: compact ? 66 : 88, height: compact ? 66 : 88)
+                .shadow(color: Color(hex: 0x5FD3FF).opacity(0.35), radius: 8)
+            VStack(alignment: .leading, spacing: 5) {
+                Text(cat.title).hkTitle(compact ? 15 : 18, lines: 2).foregroundColor(.white)
+                    .shadow(color: Color(hex: 0x5FD3FF).opacity(0.55), radius: 6)
                 Text("\(items.count) \(cat.id == "ozet" || cat.id == "radyo" ? "yayın" : "kanal")")
-                    .font(hk.f(12)).foregroundColor(.white.opacity(0.8))
+                    .font(hk.f(11, .bold)).tracking(0.5).foregroundColor(Color(hex: 0xE9C063))
+                    .padding(.horizontal, 8).padding(.vertical, 2)
+                    .background(Capsule().fill(Color(hex: 0xE9C063).opacity(0.10)))
+                    .overlay(Capsule().stroke(Color(hex: 0xE9C063).opacity(0.6), lineWidth: 1))
                 if !samples.isEmpty {
                     HStack(spacing: 5) {
                         ForEach(samples.prefix(compact ? 2 : 3)) { c in
                             RemoteImage(url: c.logo, fit: .fit, placeholder: "tv").padding(2)
                                 .frame(width: 34, height: 24)
-                                .background(RoundedRectangle(cornerRadius: 6).fill(Color.white.opacity(0.08)))
+                                .background(RoundedRectangle(cornerRadius: 6).fill(Color.white.opacity(0.12)))
+                                .overlay(RoundedRectangle(cornerRadius: 6).stroke(Color(hex: 0x5FD3FF).opacity(0.35), lineWidth: 1))
                         }
                     }
                     .padding(.top, 4)
                 }
             }
             Spacer(minLength: 0)
+            Image(systemName: "chevron.right").font(.system(size: 14, weight: .bold)).foregroundColor(Color(hex: 0x5FD3FF).opacity(0.6))
         }
         .padding(.horizontal, 10)
-        .frame(height: compact ? 104 : 120)
+        .frame(height: compact ? 108 : 124)
+        // 2.6 "Gök Ağ": lacivert cam, rozetin arkasında kategori renginde ışıma, camgöbeği→altın çerçeve.
         .background(
-            RoundedRectangle(cornerRadius: 18).fill(LinearGradient(
-                stops: [.init(color: cat.color.opacity(0.6), location: 0), .init(color: Color(hex: 0x16110A), location: 0.55), .init(color: Color(hex: 0x080705), location: 1)],
-                startPoint: .topLeading, endPoint: .bottomTrailing))
+            ZStack {
+                RoundedRectangle(cornerRadius: 18).fill(LinearGradient(colors: [Color(hex: 0x13305A), Color(hex: 0x0C1F3B), Color(hex: 0x061224)], startPoint: .topLeading, endPoint: .bottomTrailing))
+                RoundedRectangle(cornerRadius: 18).fill(RadialGradient(colors: [cat.color.opacity(0.45), .clear], center: UnitPoint(x: 0.18, y: 0.5), startRadius: 2, endRadius: compact ? 110 : 150))
+                RoundedRectangle(cornerRadius: 18).fill(LinearGradient(colors: [Color.white.opacity(0.10), .clear], startPoint: .top, endPoint: .center))
+            }
         )
-        .overlay(RoundedRectangle(cornerRadius: 18).stroke(Color(hex: 0xF2C45A).opacity(0.35), lineWidth: 1))
-        .shadow(color: .black.opacity(0.4), radius: 10, y: 6)
+        .overlay(RoundedRectangle(cornerRadius: 18).stroke(LinearGradient(colors: [Color(hex: 0x5FD3FF).opacity(0.85), Color(hex: 0x5FD3FF).opacity(0.2), Color(hex: 0xE9C063).opacity(0.2), Color(hex: 0xE9C063).opacity(0.85)], startPoint: .topLeading, endPoint: .bottomTrailing), lineWidth: 1.2))
+        .shadow(color: .black.opacity(0.45), radius: 10, y: 6)
     }
 }
 
@@ -58,7 +66,8 @@ struct LiveCatalogView: View {
 
     var body: some View {
         let m = LiveCatalog.build(store)
-        let cats = LiveCatalog.cats.filter { !(m[$0.id] ?? []).isEmpty }
+        // 2.6: Radyo kendi sekmesinde; TV kataloğunda radyo yok.
+        let cats = LiveCatalog.cats.filter { $0.id != "radyo" && !(m[$0.id] ?? []).isEmpty }
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
                 NavigationLink { LiveView(kind: .live) } label: {

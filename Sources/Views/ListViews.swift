@@ -194,10 +194,9 @@ struct DetailView: View {
                 Text(isSeries ? "DİZİ" : (channel.kind == .series ? "BÖLÜM" : "FİLM"))
                     .font(hk.f(11, .bold)).tracking(1.2).foregroundColor(.black)
                     .padding(.horizontal, 8).padding(.vertical, 3).background(RoundedRectangle(cornerRadius: 6).fill(hk.accent))
-                Text(channel.name).font(hk.f(22, .bold)).foregroundColor(.white).lineLimit(4)
+                Text(channel.name).hkTitle(22, lines: 3).foregroundColor(.white)
                 if let r = imdb?.rating, r > 0 {
-                    Text(String(format: "IMDb ★ %.1f", r)).font(.system(size: 14, weight: .heavy)).foregroundColor(.black)
-                        .padding(.horizontal, 8).padding(.vertical, 3).background(RoundedRectangle(cornerRadius: 6).fill(Color(hex: 0xF5C518)))
+                    ImdbBadge(rating: r, size: 14)
                 } else if channel.rating > 0 {
                     Text(String(format: "★ %.1f / 10", channel.rating)).font(hk.f(15, .bold)).foregroundColor(hk.gold)
                 }

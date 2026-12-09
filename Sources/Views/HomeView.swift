@@ -262,9 +262,7 @@ struct PosterCard: View {
                     .aspectRatio(2 / 3, contentMode: .fit)
                     .clipShape(RoundedRectangle(cornerRadius: 14))
                 if imdb > 0 {
-                    Text(String(format: "IMDb %.1f", imdb)).font(.system(size: 11, weight: .heavy)).foregroundColor(.black)
-                        .padding(.horizontal, 6).padding(.vertical, 3)
-                        .background(Capsule().fill(Color(hex: 0xF5C518))).padding(6)
+                    ImdbBadge(rating: imdb).padding(6)
                 } else if channel.rating > 0 {
                     Text(String(format: "★ %.1f", channel.rating)).font(hk.f(11, .bold)).foregroundColor(.black)
                         .padding(.horizontal, 6).padding(.vertical, 3)
@@ -282,7 +280,7 @@ struct PosterCard: View {
                         .opacity(0.9)
                 }
             }
-            Text(channel.name).font(hk.f(13, .bold)).foregroundColor(.white).lineLimit(2)
+            Text(channel.name).hkTitle(13, lines: 2).foregroundColor(.white)
         }
     }
 }

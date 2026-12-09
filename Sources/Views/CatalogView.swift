@@ -309,8 +309,7 @@ struct CatalogDetailView: View {
                 Text(item.title).font(hk.f(22, .bold)).foregroundColor(.white).lineLimit(4)
                 let r = item.isServer && serverRating > 0 ? serverRating : item.rating
                 if r > 0 {
-                    Text(String(format: "IMDb ★ %.1f", r)).font(.system(size: 14, weight: .heavy)).foregroundColor(.black)
-                        .padding(.horizontal, 8).padding(.vertical, 3).background(RoundedRectangle(cornerRadius: 6).fill(imdbYellow))
+                    ImdbBadge(rating: r, size: 14)
                 }
                 Text([item.year, item.runtime, item.genres, account.map { "\($0.icon) \($0.name)" } ?? ""].filter { !$0.isEmpty }.joined(separator: " · "))
                     .font(hk.f(13)).foregroundColor(hk.dim).lineLimit(3)

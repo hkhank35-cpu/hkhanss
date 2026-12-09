@@ -112,6 +112,9 @@ struct RootView: View {
             // v1.9: Katalog (IMDb + Eklentiler) sekmesi kaldırıldı; yerine Radyo.
             NavigationStack { LiveView(kind: .radio) }
                 .tabItem { Label("Radyo", systemImage: "radio.fill") }.tag(4)
+            // 2.6: Müzik (YouTube Music, uygulama içinde).
+            NavigationStack { MusicView() }
+                .tabItem { Label("Müzik", systemImage: "music.note") }.tag(5)
         }
         .safeAreaInset(edge: .bottom, spacing: 0) {
             if radio.current != nil && !router.radioOpen { miniRadio.padding(.bottom, 54) }

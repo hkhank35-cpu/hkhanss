@@ -95,7 +95,7 @@ struct SectionTitle: View {
     @Environment(\.hk) private var hk
     var body: some View {
         Text(text.uppercased(with: Locale(identifier: "tr_TR")))
-            .font(hk.f(13, .bold)).tracking(1.2).foregroundColor(hk.dim)
+            .hkTitle(13).tracking(1.2).foregroundColor(hk.dim)
             .frame(maxWidth: .infinity, alignment: .leading)
     }
 }
@@ -235,4 +235,42 @@ struct GoldPlayButton: View {
         }
         .buttonStyle(.plain)
     }
+}
+
+// MARK: - 2.6 IMDb işareti, başlık boyutu
+
+/// IMDb'nin sarı işareti + puan.
+struct ImdbBadge: View {
+    let rating: Double
+    var size: CGFloat = 11
+    var body: some View {
+        HStack(spacing: size * 0.35) {
+            Text("IMDb").font(.system(size: size, weight: .black)).foregroundColor(.black)
+                .padding(.horizontal, size * 0.32).padding(.vertical, size * 0.08)
+                .background(RoundedRectangle(cornerRadius: size * 0.22).fill(Color(hex: 0xF5C518)))
+            Text(String(format: "%.1f", rating)).font(.system(size: size, weight: .heavy)).foregroundColor(.white)
+        }
+        .padding(.leading, size * 0.3).padding(.trailing, size * 0.55).padding(.vertical, size * 0.3)
+        .background(Capsule().fill(Color(hex: 0x061224).opacity(0.85)))
+    }
+}
+
+enum TitleSize {
+    /// Ayarlar › Başlık yazı boyutu: 0 otomatik, 1 %70 … 5 %130.
+    static func factor(_ v: Int) -> CGFloat { [1, 0.7, 0.85, 1, 1.15, 1.3][max(0, min(v, 5))] }
+}
+
+/// Başlık yazısı: seçilen boyut; sığmazsa kendiliğinden küçülür (en fazla %60).
+struct HKTitle: ViewModifier {
+    let size: CGFloat
+    var weight: Font.Weight = .bold
+    var lines = 1
+    @AppStorage("titleSize") private var titleSize = 0
+    @Environment(\.hk) private var hk
+    func body(content: Content) -> some View {
+        content.font(hk.f(size * TitleSize.factor(titleSize), weight)).lineLimit(lines).minimumScaleFactor(0.6)
+    }
+}
+extension View {
+    func hkTitle(_ size: CGFloat, _ weight: Font.Weight = .bold, lines: Int = 1) -> some View { modifier(HKTitle(size: size, weight: weight, lines: lines)) }
 }
