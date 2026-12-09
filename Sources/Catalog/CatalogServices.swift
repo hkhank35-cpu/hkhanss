@@ -80,6 +80,12 @@ extension String {
         return String(self[g])
     }
 
+    /// Every whole match of a pattern ("2005–2014" → ["2005", "2014"]).
+    func allMatches(_ pattern: String) -> [String] {
+        guard let r = try? NSRegularExpression(pattern: pattern) else { return [] }
+        return r.matches(in: self, range: NSRange(startIndex..., in: self)).compactMap { Range($0.range, in: self).map { String(self[$0]) } }
+    }
+
     /// Lower-case, Turkish-aware, accents and punctuation removed: "Kurtlar Vadisi: Pusu" → "kurtlarvadisipusu".
     var folded: String {
         lowercased(with: Locale(identifier: "tr_TR")).replacingOccurrences(of: "ı", with: "i")
@@ -149,26 +155,75 @@ actor ImdbCache {
     static let shared = ImdbCache()
     private var metas: [String: CatalogItem] = [:]
     private var titles: [String: String] = [:]
+    /// 2.5: imdb id → rating for every title, and when a title had no match (asked again after a week).
+    private var ratings: [String: Double] = [:]
+    private var missAt: [String: Double] = [:]
     private let file: URL
+    private let ratingsFile: URL
+    private var saveTask: Task<Void, Never>?
 
     init() {
         let d = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0].appendingPathComponent("HKHAANNS", isDirectory: true)
         try? FileManager.default.createDirectory(at: d, withIntermediateDirectories: true)
         file = d.appendingPathComponent("imdb_titles.json")
+        ratingsFile = d.appendingPathComponent("imdb_ratings.json")
         if let data = try? Data(contentsOf: file), let t = try? JSONDecoder().decode([String: String].self, from: data) { titles = t }
+        if let data = try? Data(contentsOf: ratingsFile), let r = try? JSONDecoder().decode(Saved.self, from: data) { ratings = r.ratings; missAt = r.miss }
     }
+
+    private struct Saved: Codable { var ratings: [String: Double]; var miss: [String: Double] }
 
     func meta(_ id: String) -> CatalogItem? { metas[id] }
 
     func put(_ m: CatalogItem, force: Bool = false) {
         if force || m.rating > 0 || metas[m.imdbId] == nil { metas[m.imdbId] = m }
+        if m.rating > 0 && !m.imdbId.isEmpty { ratings[m.imdbId] = m.rating; saveSoon() }
     }
 
     func title(_ k: String) -> String? { titles[k] }
 
     func setTitle(_ k: String, _ v: String) {
         titles[k] = v
+        if v.isEmpty { missAt[k] = Date().timeIntervalSince1970 } else { missAt[k] = nil }
+        saveSoon()
+    }
+
+    /// > 0 rating, 0 no IMDb match, nil not looked up yet (or a week-old miss).
+    func cachedRating(_ k: String) -> Double? {
+        guard let id = titles[k] else { return nil }
+        if id.isEmpty { return Date().timeIntervalSince1970 - (missAt[k] ?? 0) > 7 * 86_400 ? nil : 0 }
+        if let r = ratings[id] { return r }
+        if let m = metas[id], m.rating > 0 { return m.rating }
+        return nil
+    }
+
+    /// Cards ask for hundreds of titles: write at most every 4 s.
+    private func saveSoon() {
+        if saveTask != nil { return }
+        saveTask = Task {
+            try? await Task.sleep(nanoseconds: 4_000_000_000)
+            self.writeNow()
+        }
+    }
+
+    private func writeNow() {
+        saveTask = nil
         if let d = try? JSONEncoder().encode(titles) { try? d.write(to: file, options: .atomic) }
+        if let d = try? JSONEncoder().encode(Saved(ratings: ratings, miss: missAt)) { try? d.write(to: ratingsFile, options: .atomic) }
+    }
+}
+
+/// At most 4 Cinemeta lookups at a time (a grid of posters asks for many at once).
+actor ImdbGate {
+    static let shared = ImdbGate()
+    private var free = 4
+    private var waiting: [CheckedContinuation<Void, Never>] = []
+    func acquire() async {
+        if free > 0 { free -= 1; return }
+        await withCheckedContinuation { waiting.append($0) }
+    }
+    func release() {
+        if waiting.isEmpty { free += 1 } else { waiting.removeFirst().resume() }
     }
 }
 
@@ -234,26 +289,69 @@ enum Imdb {
         return (t, year)
     }
 
-    /// IPTV title → IMDb entry (remembered on disk).
-    static func lookup(_ raw: String, series: Bool) async -> CatalogItem? {
+    static func key(_ raw: String, series: Bool, year: String = "") -> String? {
         let (title, y) = cleanTitle(raw)
         guard title.count >= 2 else { return nil }
+        return title.folded + "|" + (year.isEmpty ? y : year) + "|" + (series ? "s" : "m")
+    }
+
+    /// Without network: > 0 rating, 0 no match, nil unknown.
+    static func cachedRating(_ raw: String, series: Bool) async -> Double? {
+        guard let k = key(raw, series: series) else { return 0 }
+        return await ImdbCache.shared.cachedRating(k)
+    }
+
+    /// Poster cards: the cached rating, else a gated lookup. 0 = none.
+    static func rating(_ raw: String, series: Bool) async -> Double {
+        if let r = await cachedRating(raw, series: series) { return r }
+        await ImdbGate.shared.acquire()
+        if Task.isCancelled { await ImdbGate.shared.release(); return 0 }
+        let m = await lookup(raw, series: series)
+        await ImdbGate.shared.release()
+        return m?.rating ?? 0
+    }
+
+    /// Same rule as Android Imdb.pick: Cinemeta answers in English ("Başlangıç" → "Inception"), so a
+    /// different name is accepted only when the year agrees; a wrong rating is worse than none.
+    static func pick(_ found: [CatalogItem], title: String, year y: String) -> CatalogItem? {
+        let want = title.folded
+        let yi = Int(y) ?? 0
+        func yearOk(_ m: CatalogItem) -> Bool { yi > 0 && Int(String(m.year.prefix(4))) == yi }
+        func inRun(_ m: CatalogItem) -> Bool {
+            guard yi > 0 else { return false }
+            let ys = m.year.allMatches("\\d{4}").compactMap { Int($0) }
+            guard let from = ys.first else { return false }
+            let open = m.year.trimmed.hasSuffix("–") || m.year.trimmed.hasSuffix("-")
+            let to = ys.count > 1 ? ys[1] : (open ? 9999 : from)
+            return yi >= from && yi <= to
+        }
+        return found.first(where: { $0.title.folded == want && (yi == 0 || yearOk($0)) })
+            ?? found.first(where: { $0.title.folded == want && inRun($0) })
+            ?? found.prefix(3).first(where: { yearOk($0) && ($0.title.folded.contains(want) || want.contains($0.title.folded)) })
+            ?? found.prefix(2).first(where: { yearOk($0) })
+    }
+
+    /// IPTV title → IMDb entry (remembered on disk).
+    static func lookup(_ raw: String, series: Bool, year: String = "") async -> CatalogItem? {
+        let (title, y0) = cleanTitle(raw)
+        let y = year.isEmpty ? y0 : year
+        guard title.count >= 2 else { return nil }
         let k = title.folded + "|" + y + "|" + (series ? "s" : "m")
-        if let id = await ImdbCache.shared.title(k) {
+        let known = await ImdbCache.shared.title(k)
+        let knownMiss = await ImdbCache.shared.cachedRating(k) == 0
+        if let id = known, !id.isEmpty || knownMiss {
             if id.isEmpty { return nil }
-            if let m = await ImdbCache.shared.meta(id) { return m }
+            if let m = await ImdbCache.shared.meta(id), m.rating > 0 { return m }
             return await meta(id, series: series)
         }
-        let found = await search(title, series: series)
-        let want = title.folded
-        var best = found.first(where: { $0.title.folded == want && (y.isEmpty || $0.year.hasPrefix(y)) })
-        if best == nil { best = found.first(where: { $0.title.folded == want }) }
-        if best == nil && !y.isEmpty {
-            best = found.first(where: { $0.year.hasPrefix(y) && ($0.title.folded.contains(want) || want.contains($0.title.folded)) })
-        }
+        let url = "\(base)/catalog/\(series ? "series" : "movie")/top/search=\(Api.enc(title.trimmed)).json"
+        // Network trouble: not remembered as "no match".
+        guard let o = try? await Api.obj(url) else { return nil }
+        let found = o.arr("metas").map(parse).filter { !$0.title.isEmpty && !$0.imdbId.isEmpty }
+        let best = pick(found, title: title, year: y)
         await ImdbCache.shared.setTitle(k, best?.imdbId ?? "")
         guard let b = best else { return nil }
-        if !b.plot.isEmpty && b.rating > 0 { return b }
+        if !b.plot.isEmpty && b.rating > 0 { await ImdbCache.shared.put(b); return b }
         return await meta(b.imdbId, series: series) ?? b
     }
 }

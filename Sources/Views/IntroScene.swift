@@ -252,5 +252,18 @@ enum IntroScene {
             gl.fill(Path(CGRect(x: cx - sw, y: sy - small, width: sw * 2, height: small * 2)),
                     with: .linearGradient(goldStops, startPoint: CGPoint(x: cx, y: sy - small * 0.5), endPoint: CGPoint(x: cx, y: sy + small * 0.5)))
         }
+        // 2.5: "signer: HKHAN" under IPTV PLAYER.
+        let gp = phase(t, 2.75, 0.5)
+        if gp > 0 {
+            let tiny = fs * 0.22
+            let sig = Text("signer: HKHAN").font(.custom("Orbitron-Bold", size: tiny)).kerning(tiny * 0.16)
+            let gy = sy + fs * 0.62 + (1 - gp) * fs * 0.15
+            var sc = ctx
+            sc.opacity = gp * fade * 0.95
+            var glow = sc
+            glow.addFilter(.blur(radius: tiny * 0.4))
+            glow.draw(ctx.resolve(sig.foregroundColor(color(0x5FD3FF, 0.6))), at: CGPoint(x: cx, y: gy))
+            sc.draw(ctx.resolve(sig.foregroundColor(color(0xCFE6F7, 1))), at: CGPoint(x: cx, y: gy))
+        }
     }
 }

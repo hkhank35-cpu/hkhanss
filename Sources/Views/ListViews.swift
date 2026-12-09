@@ -183,7 +183,7 @@ struct DetailView: View {
             }
         }
         .task { if isSeries && episodes.isEmpty { await loadEpisodes() } }
-        .task { imdb = await Imdb.lookup(channel.name, series: channel.kind == .series || isSeries) }
+        .task { if UserDefaults.standard.object(forKey: "imdbRatings") as? Bool ?? true { imdb = await Imdb.lookup(channel.name, series: channel.kind == .series || isSeries) } }
     }
 
     private var header: some View {

@@ -190,6 +190,7 @@ struct AppearanceSettingsView: View {
     @Environment(\.hk) private var hk
     @AppStorage("theme") private var theme = 0
     @AppStorage("introSound") private var introSound = true
+    @AppStorage("imdbRatings") private var imdbRatings = true
 
     var body: some View {
         List {
@@ -211,7 +212,10 @@ struct AppearanceSettingsView: View {
                 }
             }
             Section("Açılış") {
-                Toggle("Açılış müziği (gırtlak müziği + kam davulu)", isOn: $introSound)
+                Toggle("Açılış müziği", isOn: $introSound)
+            }
+            Section(footer: Text("Film ve dizi afişlerinde IMDb puanını gösterir (internetten bulunur, cihazda saklanır).")) {
+                Toggle("IMDb puanları", isOn: $imdbRatings)
             }
         }
         .scrollContentBackground(.hidden)

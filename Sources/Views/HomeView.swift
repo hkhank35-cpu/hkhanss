@@ -249,6 +249,11 @@ struct PosterCard: View {
     let channel: Channel
     var progress: Double?
     @Environment(\.hk) private var hk
+    @AppStorage("imdbRatings") private var imdbOn = true
+    /// 2.5: IMDb puanı (cached, else looked up 4 at a time; cancelled when the card scrolls away).
+    @State private var imdb: Double = 0
+
+    private var imdbEligible: Bool { imdbOn && (channel.kind == .movie || channel.isSeriesCard) }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
@@ -256,11 +261,20 @@ struct PosterCard: View {
                 RemoteImage(url: channel.logo, placeholder: channel.kind == .series ? "play.rectangle" : "film")
                     .aspectRatio(2 / 3, contentMode: .fit)
                     .clipShape(RoundedRectangle(cornerRadius: 14))
-                if channel.rating > 0 {
+                if imdb > 0 {
+                    Text(String(format: "IMDb %.1f", imdb)).font(.system(size: 11, weight: .heavy)).foregroundColor(.black)
+                        .padding(.horizontal, 6).padding(.vertical, 3)
+                        .background(Capsule().fill(Color(hex: 0xF5C518))).padding(6)
+                } else if channel.rating > 0 {
                     Text(String(format: "★ %.1f", channel.rating)).font(hk.f(11, .bold)).foregroundColor(.black)
                         .padding(.horizontal, 6).padding(.vertical, 3)
                         .background(Capsule().fill(hk.gold)).padding(6)
                 }
+            }
+            .task(id: channel.url + (imdbOn ? "1" : "0")) {
+                imdb = 0
+                guard imdbEligible else { return }
+                imdb = await Imdb.rating(channel.name, series: channel.kind == .series)
             }
             .overlay(alignment: .bottom) {
                 if let progress, progress > 0 {
