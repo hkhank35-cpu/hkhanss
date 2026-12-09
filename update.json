@@ -1,7 +1,7 @@
 {
-    "versionCode":  39,
-    "versionName":  "7.21.0",
-    "apk":  "HKHAANNS-v7.21.0.apk",
-    "sha256":  "1e1e1744e20775348db558af7592888f267071348fa2e1ebd0e6a5b8b8da6a1c",
-    "notes":  "Muzik hizli mod: anahtar ile aninda arama, hafif oynatici, sirayla calma."
+    "versionCode":  40,
+    "versionName":  "7.22.0",
+    "apk":  "HKHAANNS-v7.22.0.apk",
+    "sha256":  "4338609ad490e951077b27c65eff62ea778f390ec96b3cf28d1edf7466315e12",
+    "notes":  "Muzik anahtarsiz hazir; Kumanda klavyesi: yaz, yapistir, sil, Enter."
 }
