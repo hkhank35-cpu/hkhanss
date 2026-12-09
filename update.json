@@ -1,7 +1,7 @@
 {
-    "versionCode":  32,
-    "versionName":  "7.14.0",
-    "apk":  "HKHAANNS-v7.14.0.apk",
-    "sha256":  "5d435a911aa038d599731511ad18ef59d477c516714c77ce281a59ed3ae47ddf",
-    "notes":  "Yeni logo, yeni açılış ve tema, maç bildirimleri kaldırıldı"
+    "versionCode":  33,
+    "versionName":  "7.15.0",
+    "apk":  "HKHAANNS-v7.15.0.apk",
+    "sha256":  "8c99ce25892ed20583935e1d4ffaace28d60d9c9cfe76cfc5f75c079e513ffac",
+    "notes":  "IMDb puanlari, hizli ana sayfa, intro imzasi"
 }
