@@ -1,7 +1,7 @@
 {
-    "versionCode":  36,
-    "versionName":  "7.18.0",
-    "apk":  "HKHAANNS-v7.18.0.apk",
-    "sha256":  "12e8aa42073265ff1a381c2a72a5650289d3353aae1258e5141ed2bec28d09c6",
-    "notes":  "TV ve Radyo ayri sekmeler; baslik yazilari sigmazsa otomatik kuculur, Ayarlar \u003e Baslik yazi boyutu ile buyutup kucultulur; IMDb puanlari IMDb sari isaretiyle; 4 ekran kaldirildi."
+    "versionCode":  37,
+    "versionName":  "7.19.0",
+    "apk":  "HKHAANNS-v7.19.0.apk",
+    "sha256":  "0a4464b24bc160acae77361e206a3574f7cbf7659d51c65b1b3c58b47a45b8a9",
+    "notes":  "Yeni Muzik bolumu: sarki ara, uygulamadan cikmadan YouTube Music ile cal."
 }
