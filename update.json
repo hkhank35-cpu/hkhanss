@@ -1,7 +1,7 @@
 {
-    "versionCode":  35,
-    "versionName":  "7.17.0",
-    "apk":  "HKHAANNS-v7.17.0.apk",
-    "sha256":  "b08d4a6c73d35258c93c5594e37b1dcf56f819d870e3513ed1f0fd81e62206fe",
-    "notes":  "Android TV: uygulama ekranı artık TV\u0027ye otomatik sığıyor (Ayarlar › Oynatıcı › Arayüz boyutu), taşan üst düğmeler simgeye iniyor; ana sayfadaki GÖKTÜRKSS IPTV PLAYER yazısı kaldırıldı."
+    "versionCode":  36,
+    "versionName":  "7.18.0",
+    "apk":  "HKHAANNS-v7.18.0.apk",
+    "sha256":  "12e8aa42073265ff1a381c2a72a5650289d3353aae1258e5141ed2bec28d09c6",
+    "notes":  "TV ve Radyo ayri sekmeler; baslik yazilari sigmazsa otomatik kuculur, Ayarlar \u003e Baslik yazi boyutu ile buyutup kucultulur; IMDb puanlari IMDb sari isaretiyle; 4 ekran kaldirildi."
 }
