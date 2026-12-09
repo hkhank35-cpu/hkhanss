@@ -144,22 +144,9 @@ struct PlayerSettingsView: View {
     @Environment(\.hk) private var hk
     @AppStorage("rotation") private var rotation = 0
     @AppStorage("playIcon") private var playIcon = 0
-    @AppStorage("matchGfx") private var matchGfx = true
-    @AppStorage("otherGoals") private var otherGoals = true
-    @AppStorage("scoreTicker") private var scoreTicker = true
-    @AppStorage("favAutoSwitch") private var favAutoSwitch = true
 
     var body: some View {
         List {
-            Section {
-                Toggle("Canlı maç grafikleri", isOn: $matchGfx)
-                Toggle("Diğer maçta gol olunca haber ver", isOn: $otherGoals)
-                Toggle("Sol üstte diğer maçların skorları", isOn: $scoreTicker)
-                Toggle("Favori takım modu", isOn: $favAutoSwitch)
-            } header: { Text("Canlı maç") } footer: {
-                Text("Canlı maç grafikleri: logolu skorbord ve animasyonlu kartlar (gol, şut haritası ve mesafesi, sarı/kırmızı kart, oyuncu değişikliği, istatistik). Kart, yayındaki görüntü o ana gelince çıkar. Panelde “Maç merkezi”: Türkçe canlı anlatım, istatistik, puan durumu, kadrolar. Favori takımı Maç merkezinde ☆ ile seçin; maçı başlayınca canlı izlerken kanalına geçilir.")
-            }
-
             Section {
                 HStack(spacing: 14) {
                     ForEach(0..<3, id: \.self) { i in

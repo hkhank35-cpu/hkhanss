@@ -410,27 +410,6 @@ struct PlayerView: View {
                 if let err = model.error { errorBox(err) }
                 if controls { overlay(portrait: portrait) }
                 if episodesOpen { episodePanel(width: portrait ? geo.size.width * 0.88 : 400) }
-                if isLive { MatchGfxView(gfx: watch.gfx, compact: portrait) }
-                // 2.3: other matches in a small, see-through band top left; a goal there turns it gold.
-                if isLive, let t = watch.ticker, !centerOpen, !controls {
-                    VStack {
-                        HStack {
-                            Button { Task { await switchToMatch(t, quiet: false) } } label: {
-                                Text(watch.tickerGoal ? "⚽ GOL  \(t.home) \(t.homeScore)-\(t.awayScore) \(t.away) · \(t.clock)"
-                                     : "\(MatchCenter.involvesFav(t) ? "⭐ " : "")\(t.home) \(t.homeScore)-\(t.awayScore) \(t.away) · \(t.clock)")
-                                    .font(hk.f(11, watch.tickerGoal ? .heavy : .semibold))
-                                    .foregroundColor(watch.tickerGoal ? Color(hex: "FFE08A") : .white.opacity(0.9)).lineLimit(1)
-                                    .padding(.horizontal, 9).padding(.vertical, 4)
-                                    .background(RoundedRectangle(cornerRadius: 9).fill(watch.tickerGoal ? Color(hex: "3C2800").opacity(0.55) : Color.black.opacity(0.33)))
-                                    .overlay(RoundedRectangle(cornerRadius: 9).stroke(watch.tickerGoal ? MatchGfx.gold.opacity(0.8) : .clear))
-                                    .opacity(0.9)
-                            }
-                            Spacer()
-                        }
-                        .padding(.top, 10).padding(.leading, 12)
-                        Spacer()
-                    }
-                }
                 if let banner {
                     VStack { Text(banner).font(hk.f(14, .bold)).foregroundColor(.white)
                         .padding(.horizontal, 16).padding(.vertical, 10)
@@ -607,19 +586,6 @@ struct PlayerView: View {
                         }
                     } else {
                         pill("record.circle", "Kayıt", tint: .red) { recAsk = true }
-                    }
-                    if watch.linked {
-                        pill("sportscourt.fill", "Maç merkezi · \(watch.score)", tint: hk.gold) { centerOpen = true }
-                        pill("chart.bar.fill", "İstatistik", tint: hk.gold) {
-                            if watch.gfx.showStats() { controls = false } else { showBanner("Bu maç için henüz istatistik yok") }
-                        }
-                    } else if !watch.all.isEmpty && LiveSports.sporty(ch) {
-                        pill("sportscourt", "Maçı bağla") { pickOpen = true }
-                    }
-                    if let sw = watch.switchTo {
-                        pill("forward.fill", "\(sw.home) \(sw.homeScore)-\(sw.awayScore) \(sw.away) · geç", tint: .black, fill: hk.gold) {
-                            Task { await switchToMatch(sw, quiet: false) }
-                        }
                     }
                     if let p = prevIndex, p != request.index, p < request.list.count {
                         pill("arrow.uturn.backward", "Önceki kanal") { go(p) }

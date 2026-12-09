@@ -32,10 +32,15 @@ struct HKPalette: Equatable {
         // 2.1: "Ay Işığı" from logo v2 (moonlit wolf medallion): night navy, gold ring, moon blue. The default.
         HKPalette(name: "Ay Işığı", bg: Color(hex: 0x040A18), card: Color(hex: 0x0E1C3A), accent: Color(hex: 0xE3B55B),
                   accent2: Color(hex: 0x4F86D6), gold: Color(hex: 0xFFD98A), dim: Color(hex: 0x9AA8C4), font: "Inter", focus: Color(hex: 0xFFE3A3)),
+        // 2.4: "Gök Ağ" from logo v3 (navy blueprint grid, cyan signal, gold accents). The default.
+        HKPalette(name: "Gök Ağ", bg: Color(hex: 0x061224), card: Color(hex: 0x0F2642), accent: Color(hex: 0x5FD3FF),
+                  accent2: Color(hex: 0xE9C063), gold: Color(hex: 0xF2CF7A), dim: Color(hex: 0x93A8C2), font: "Inter", focus: Color(hex: 0x9FE4FF)),
     ]
 
     /// Index of "Ay Işığı".
     static let ay = 7
+    /// Index of "Gök Ağ" (logo v3), the default since 2.4.
+    static let gokAg = 8
 
     static func at(_ i: Int) -> HKPalette { all[max(0, min(i, all.count - 1))] }
 

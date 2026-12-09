@@ -1,7 +1,9 @@
 import SwiftUI
 
-/// Drawing of the "Ay Işığı" opening (see IntroView). Same timeline and layout as desktop src/intro.js and
-/// Android NeonIntroView.kt.
+/// Drawing of the "Gök Ağ" opening v4 (logo v3, see IntroView). Same timeline and layout as desktop
+/// src/intro.js and Android NeonIntroView.kt: navy blueprint grid, self-drawing network nodes, the emblem
+/// growing inside a cyan ring, the main hit at `IntroView.hit` (light burst, shock ring, broadcast waves),
+/// chrome "GÖKTÜRKSS" (Orbitron) opening from the centre with a light sweep, gold "IPTV PLAYER".
 enum IntroScene {
     static func ease(_ x: Double) -> Double {
         let c = min(1, max(0, x))
@@ -10,7 +12,7 @@ enum IntroScene {
 
     static func easeBack(_ x0: Double) -> Double {
         let x = min(1, max(0, x0))
-        let c = 1.4
+        let c = 1.5
         return 1 + (c + 1) * pow(x - 1, 3) + c * pow(x - 1, 2)
     }
 
@@ -28,48 +30,51 @@ enum IntroScene {
         var age = 9.0
         var amp = 0.0
         for (bt, a) in IntroView.beats where bt <= t { age = t - bt; amp = a }
-        return age < 0.5 ? amp * exp(-age * 7) : 0
+        return age < 0.6 ? amp * exp(-age * 6) : 0
     }
 
     static func color(_ hex: UInt32, _ a: Double = 1) -> Color {
         Color(red: Double((hex >> 16) & 0xFF) / 255, green: Double((hex >> 8) & 0xFF) / 255, blue: Double(hex & 0xFF) / 255, opacity: a)
     }
 
-    /// Jagged mountain ridge, 0 = high … 1 = low, deterministic.
-    static func ridge(_ n: Int, _ peaks: Int, _ seed: Int) -> [Double] {
-        var ks: [(Double, Double)] = [(0, 0.4 + rnd(seed, 0) * 0.5)]
-        for i in 1..<peaks {
-            let x = Double(i) / Double(peaks) + (rnd(seed, i * 3 + 1) - 0.5) * 0.4 / Double(peaks)
-            let y = i % 2 == 1 ? rnd(seed, i * 3 + 2) * 0.25 : 0.55 + rnd(seed, i * 3 + 2) * 0.45
-            ks.append((x, y))
-        }
-        ks.append((1, 0.4 + rnd(seed, 999) * 0.5))
-        return (0...n).map { i in
-            let x = Double(i) / Double(n)
-            var j = 0
-            while j < ks.count - 2 && ks[j + 1].0 < x { j += 1 }
-            let k = (x - ks[j].0) / max(1e-6, ks[j + 1].0 - ks[j].0)
-            return 1 - (ks[j].1 + (ks[j + 1].1 - ks[j].1) * k) + (rnd(seed, 2000 + i) - 0.5) * 0.06
-        }
-    }
+    static let cyan = color(0x5FD3FF)
+    static let cyanLight = color(0xBDEBFF)
 
-    static let far = ridge(120, 9, 31)
-    static let near = ridge(160, 13, 57)
+    /// Network constellations (corners, like the logo): points 0..1 and edges (from, to, start time).
+    struct Net { let pts: [CGPoint]; let edges: [(Int, Int, Double)] }
+    static let nets: [Net] = {
+        let boxes: [(Double, Double, Double, Double)] = [(0.62, 0, 0.38, 0.42), (0, 0.58, 0.36, 0.42), (0, 0, 0.22, 0.26), (0.8, 0.7, 0.2, 0.3)]
+        return boxes.enumerated().map { k, b in
+            let n = k < 2 ? 7 : 4
+            let pts = (0..<n).map { i in CGPoint(x: b.0 + rnd(k * 50 + i, 1) * b.2, y: b.1 + rnd(k * 50 + i, 2) * b.3) }
+            var edges: [(Int, Int, Double)] = []
+            for i in 1..<n {
+                var best = 0
+                var bd = 9.0
+                for j in 0..<i {
+                    let d = hypot(pts[i].x - pts[j].x, pts[i].y - pts[j].y)
+                    if d < bd { bd = d; best = j }
+                }
+                edges.append((best, i, 0.15 + rnd(k * 50 + i, 3) * 1.6))
+            }
+            if n > 4 { edges.append((1, n - 1, 1.2 + rnd(k, 4) * 0.6)) }
+            return Net(pts: pts, edges: edges)
+        }
+    }()
 
-    static let goldStops = Gradient(stops: [
-        .init(color: color(0xFFF0B8), location: 0), .init(color: color(0xE3B55B), location: 0.3), .init(color: color(0x8A5A16), location: 0.55),
-        .init(color: color(0xF2CF7A), location: 0.75), .init(color: color(0x9C6A1E), location: 1),
+    static let chromeStops = Gradient(stops: [
+        .init(color: color(0xFFFFFF), location: 0), .init(color: color(0xDDE6F0), location: 0.38), .init(color: color(0x8C9CB0), location: 0.5),
+        .init(color: color(0x5D6C80), location: 0.54), .init(color: color(0xB9C6D4), location: 0.62), .init(color: color(0xEEF4FA), location: 0.88),
+        .init(color: color(0x9EAEC0), location: 1),
     ])
-    static let silverStops = Gradient(stops: [
-        .init(color: color(0xFFFFFF), location: 0), .init(color: color(0xE4E8EF), location: 0.3), .init(color: color(0x9AA3B2), location: 0.5),
-        .init(color: color(0x6E7788), location: 0.53), .init(color: color(0xC4CAD4), location: 0.6), .init(color: color(0xF4F6F9), location: 0.85),
-        .init(color: color(0xA7AFBC), location: 1),
+    static let goldStops = Gradient(stops: [
+        .init(color: color(0xFFF1C4), location: 0), .init(color: color(0xE9C063), location: 0.5), .init(color: color(0xB07A22), location: 1),
     ])
 
     /// Arc as a polyline (angles in radians, 0 = right, growing clockwise on screen).
     static func arc(_ c: CGPoint, _ r: CGFloat, _ a0: Double, _ a1: Double) -> Path {
         var p = Path()
-        let steps = 120
+        let steps = 90
         for i in 0...steps {
             let a = a0 + (a1 - a0) * Double(i) / Double(steps)
             let pt = CGPoint(x: c.x + r * CGFloat(cos(a)), y: c.y + r * CGFloat(sin(a)))
@@ -78,259 +83,174 @@ enum IntroScene {
         return p
     }
 
-    /// Logo-style metal letters: blue glow, dark outer edge, gold outline, chrome-silver fill, optional light sweep.
-    static func metal(_ ctx: GraphicsContext, _ text: @escaping (Color) -> Text, size fs: CGFloat, at c: CGPoint, sweep: Double?) {
+    /// Logo-style chrome letters: cyan glow, dark edge, light-blue rim, chrome fill, optional light sweep.
+    static func chrome(_ ctx: GraphicsContext, _ text: @escaping (Color) -> Text, size fs: CGFloat, at c: CGPoint, sweep: Double?) {
         let white = ctx.resolve(text(.white))
         let box = white.measure(in: CGSize(width: 10_000, height: 10_000))
         let rect = CGRect(x: c.x - box.width / 2 - fs, y: c.y - box.height / 2 - fs, width: box.width + fs * 2, height: box.height + fs * 2)
         let top = c.y - box.height * 0.3
         let bottom = c.y + box.height * 0.32
-        // glow
         var g = ctx
-        g.addFilter(.blur(radius: fs * 0.22))
-        g.draw(ctx.resolve(text(color(0x2A5CC0, 0.95))), at: c)
-        // dark outer edge
-        let dark = ctx.resolve(text(color(0x050A14)))
+        g.addFilter(.blur(radius: fs * 0.2))
+        g.draw(ctx.resolve(text(color(0x50C8FF, 0.9))), at: c)
+        let dark = ctx.resolve(text(color(0x08182A)))
+        let rim = ctx.resolve(text(color(0x9FE4FF)))
         for i in 0..<12 {
             let a = Double(i) * .pi / 6
-            ctx.draw(dark, at: CGPoint(x: c.x + fs * 0.07 * CGFloat(cos(a)), y: c.y + fs * 0.07 * CGFloat(sin(a)) + fs * 0.03))
+            ctx.draw(dark, at: CGPoint(x: c.x + fs * 0.05 * CGFloat(cos(a)), y: c.y + fs * 0.05 * CGFloat(sin(a))))
         }
-        // gold outline
-        var gl = ctx
-        gl.clipToLayer { l in
-            for i in 0..<12 {
-                let a = Double(i) * .pi / 6
-                l.draw(white, at: CGPoint(x: c.x + fs * 0.038 * CGFloat(cos(a)), y: c.y + fs * 0.038 * CGFloat(sin(a))))
-            }
+        for i in 0..<12 {
+            let a = Double(i) * .pi / 6
+            ctx.draw(rim, at: CGPoint(x: c.x + fs * 0.018 * CGFloat(cos(a)), y: c.y + fs * 0.018 * CGFloat(sin(a))))
         }
-        gl.fill(Path(rect), with: .linearGradient(goldStops, startPoint: CGPoint(x: c.x, y: top - fs * 0.1), endPoint: CGPoint(x: c.x, y: bottom + fs * 0.05)))
-        // chrome-silver fill + sweep
         var sl = ctx
         sl.clipToLayer { l in l.draw(white, at: c) }
-        sl.fill(Path(rect), with: .linearGradient(silverStops, startPoint: CGPoint(x: c.x, y: top), endPoint: CGPoint(x: c.x, y: bottom)))
+        sl.fill(Path(rect), with: .linearGradient(chromeStops, startPoint: CGPoint(x: c.x, y: top), endPoint: CGPoint(x: c.x, y: bottom)))
         if let s = sweep, s > 0, s < 1 {
             let x = rect.minX + CGFloat(-0.2 + s * 1.4) * rect.width
-            let band = Gradient(colors: [color(0xFFFFFF, 0), color(0xFFFFFF, 0.85), color(0xFFFFFF, 0)])
-            sl.fill(Path(rect), with: .linearGradient(band, startPoint: CGPoint(x: x - rect.width * 0.08, y: rect.minY), endPoint: CGPoint(x: x + rect.width * 0.08, y: rect.maxY)))
+            let band = Gradient(colors: [color(0xFFFFFF, 0), color(0xFFFFFF, 0.9), color(0xFFFFFF, 0)])
+            sl.fill(Path(rect), with: .linearGradient(band, startPoint: CGPoint(x: x - rect.width * 0.07, y: rect.minY), endPoint: CGPoint(x: x + rect.width * 0.07, y: rect.maxY)))
         }
     }
 
-    static func goldBar(_ ctx: GraphicsContext, _ x0: CGFloat, _ x1: CGFloat, _ y: CGFloat, _ th: CGFloat) {
-        var p = Path()
-        p.move(to: CGPoint(x: x0, y: y)); p.addLine(to: CGPoint(x: x1, y: y - th)); p.addLine(to: CGPoint(x: x1, y: y + th)); p.closeSubpath()
-        let g = Gradient(stops: [.init(color: color(0xE3B55B, 0), location: 0), .init(color: color(0xE3B55B), location: 0.5), .init(color: color(0xFFF0B8), location: 1)])
-        ctx.fill(p, with: .linearGradient(g, startPoint: CGPoint(x: x0, y: y), endPoint: CGPoint(x: x1, y: y)))
-    }
-
-    static func draw(_ context: GraphicsContext, size: CGSize, t: Double) {
-        var ctx = context
-        let w = size.width
-        let h = size.height
-        let m = min(w, h)
-        let fade = 1 - phase(t, IntroView.duration - 0.45, 0.45)
+    static func draw(_ ctx: GraphicsContext, size: CGSize, t: Double) {
+        let w = size.width, h = size.height, m = min(w, h)
+        guard w > 0, h > 0 else { return }
+        let dur = IntroView.duration, hitT = IntroView.hit
+        let fade = 1 - phase(t, dur - 0.45, 0.45)
         let b = beat(t)
-        let cx = w / 2
-        let cy = h * (h > w ? 0.3 : 0.32)
-        let full = Path(CGRect(origin: .zero, size: size))
+        let hit = t >= hitT ? exp(-(t - hitT) * 4) : 0
+        let cx = w / 2, cy = h * 0.4
 
-        // night sky
-        let sky = Gradient(stops: [.init(color: color(0x16305E), location: 0), .init(color: color(0x0A1834), location: 0.35),
-                                   .init(color: color(0x050C1E), location: 0.7), .init(color: color(0x02050C), location: 1)])
-        ctx.fill(full, with: .radialGradient(sky, center: CGPoint(x: cx, y: cy), startRadius: 0, endRadius: max(w, h) * 0.85))
+        // background
+        let bg = Gradient(stops: [.init(color: color(0x18406A), location: 0), .init(color: color(0x0C2340), location: 0.4),
+                                  .init(color: color(0x071528), location: 0.75), .init(color: color(0x030A16), location: 1)])
+        ctx.fill(Path(CGRect(origin: .zero, size: size)), with: .radialGradient(bg, center: CGPoint(x: cx, y: cy), startRadius: 0, endRadius: max(w, h) * 0.8))
 
-        // stars
-        let sp = phase(t, 0, 1.2)
-        for i in 0..<150 {
-            let r = CGFloat(0.3 + rnd(i, 3) * rnd(i, 6) * 1.6)
-            let x = CGFloat(rnd(i, 1)) * w
-            let y = CGFloat(rnd(i, 2) * 0.8) * h
-            ctx.opacity = sp * fade * (0.35 + 0.65 * (0.5 + 0.5 * sin(t * (0.6 + rnd(i, 5) * 2.4) + rnd(i, 4) * 6.28)))
-            ctx.fill(Path(ellipseIn: CGRect(x: x - r, y: y - r, width: r * 2, height: r * 2)), with: .color(color(0xDCE8FF)))
-        }
+        // blueprint grid
+        let cell = m * 0.085
+        var grid = Path()
+        var x = cx.truncatingRemainder(dividingBy: cell)
+        while x < w { grid.move(to: CGPoint(x: x, y: 0)); grid.addLine(to: CGPoint(x: x, y: h)); x += cell }
+        var y = cy.truncatingRemainder(dividingBy: cell)
+        while y < h { grid.move(to: CGPoint(x: 0, y: y)); grid.addLine(to: CGPoint(x: w, y: y)); y += cell }
+        var gc = ctx
+        gc.opacity = fade * phase(t, 0, 1.6)
+        let gg = Gradient(stops: [.init(color: color(0x6EBEF0, 0.16), location: 0), .init(color: color(0x6EBEF0, 0.08), location: 0.75), .init(color: color(0x6EBEF0, 0), location: 1)])
+        gc.stroke(grid, with: .radialGradient(gg, center: CGPoint(x: cx, y: cy), startRadius: 0, endRadius: hypot(w, h) * 0.75), lineWidth: 1)
 
-        // moon glow behind the emblem
-        let ep = phase(t, 0.1, 1.4)
-        let sz = m * 0.44 * CGFloat(0.86 + 0.14 * easeBack((t - 0.1) / 1.4)) * CGFloat(1 + b * 0.015)
-        let r = sz / 2
-        let ey = cy + CGFloat(1 - ep) * m * 0.06
-        ctx.opacity = ep * fade * (0.75 + b * 0.5)
-        let halo = Gradient(stops: [.init(color: color(0x96C8FF, 0.42), location: 0.17), .init(color: color(0x4682F0, 0.16), location: 0.45), .init(color: color(0x285AC8, 0), location: 1)])
-        ctx.fill(Path(ellipseIn: CGRect(x: cx - r * 2.3, y: ey - r * 2.3, width: r * 4.6, height: r * 4.6)),
-                 with: .radialGradient(halo, center: CGPoint(x: cx, y: ey), startRadius: 0, endRadius: r * 2.3))
-
-        // mountains, pines, mist
-        let ma = phase(t, 0, 1) * fade
-        func layer(_ pts: [Double], _ top: CGFloat, _ amp: CGFloat, _ lift: CGFloat) -> Path {
-            var p = Path()
-            p.move(to: CGPoint(x: 0, y: h))
-            for (i, v) in pts.enumerated() { p.addLine(to: CGPoint(x: CGFloat(i) / CGFloat(pts.count - 1) * w, y: h * top + CGFloat(v) * h * amp - lift)) }
-            p.addLine(to: CGPoint(x: w, y: h)); p.closeSubpath()
-            return p
-        }
-        ctx.opacity = ma
-        // tall phone screens: lower, flatter hills so the peaks do not turn into spikes
-        let tall = h > w * 1.2
-        let nearTop: CGFloat = tall ? 0.86 : 0.8
-        let nearAmp: CGFloat = tall ? 0.07 : 0.13
-        let farP = layer(far, tall ? 0.75 : 0.66, tall ? 0.11 : 0.2, CGFloat(phase(t, 0, 1.6)) * 0.015 * h)
-        ctx.fill(farP, with: .color(color(0x0A1A3C)))
-        ctx.stroke(farP, with: .color(color(0xA0CDFF, 0.28)), lineWidth: 1.2)
-        let nearP = layer(near, nearTop, nearAmp, 0)
-        ctx.fill(nearP, with: .color(color(0x040B1A)))
-        ctx.stroke(nearP, with: .color(color(0x8CBEFF, 0.12)), lineWidth: 1.2)
-        var pines = Path()
-        for i in 0..<70 {
-            let px = rnd(i, 21)
-            let ph = CGFloat(0.5 + rnd(i, 22) * 0.8)
-            let j = Int(px * Double(near.count - 1))
-            let x = CGFloat(px) * w
-            let y = h * nearTop + CGFloat(near[j]) * h * nearAmp + 2
-            let th = min(h * 0.045, w * 0.07) * ph
-            let tw = th * 0.32
-            for k in 0..<3 {
-                let yy = y - th * CGFloat(k) * 0.3
-                let s = 1 - CGFloat(k) * 0.22
-                pines.move(to: CGPoint(x: x - tw * s, y: yy)); pines.addLine(to: CGPoint(x: x, y: yy - th * 0.55)); pines.addLine(to: CGPoint(x: x + tw * s, y: yy)); pines.closeSubpath()
+        // network
+        for net in nets {
+            for (i, j, t0) in net.edges {
+                let k = phase(t, t0, 0.7)
+                guard k > 0 else { continue }
+                let a = CGPoint(x: net.pts[i].x * w, y: net.pts[i].y * h)
+                let e = CGPoint(x: net.pts[j].x * w, y: net.pts[j].y * h)
+                var p = Path(); p.move(to: a); p.addLine(to: CGPoint(x: a.x + (e.x - a.x) * k, y: a.y + (e.y - a.y) * k))
+                ctx.stroke(p, with: .color(color(0x5FD3FF, 0.45 * fade * 0.9)), lineWidth: 1.2)
+            }
+            for (i, pt) in net.pts.enumerated() {
+                let k = phase(t, 0.1 + Double(i) * 0.18, 0.5)
+                guard k > 0 else { continue }
+                let r = (2.2 + b * 2.5) * k
+                let c = CGPoint(x: pt.x * w, y: pt.y * h)
+                ctx.fill(Path(ellipseIn: CGRect(x: c.x - r * 3.2, y: c.y - r * 3.2, width: r * 6.4, height: r * 6.4)), with: .color(color(0x5FD3FF, fade * 0.9 * k * 0.35)))
+                ctx.fill(Path(ellipseIn: CGRect(x: c.x - r, y: c.y - r, width: r * 2, height: r * 2)), with: .color(color(0xBDEBFF, fade * 0.9 * k)))
             }
         }
-        ctx.fill(pines, with: .color(color(0x040B1A)))
-        for i in 0..<3 {
-            let x = CGFloat((Double(i) * 0.37 + t * (0.018 + Double(i) * 0.006)).truncatingRemainder(dividingBy: 1.4) - 0.2) * w
-            let y = h * (0.86 + CGFloat(i) * 0.04)
-            let mist = Gradient(colors: [color(0x78A0E6, 0.10), color(0x78A0E6, 0)])
-            ctx.fill(full, with: .radialGradient(mist, center: CGPoint(x: x, y: y), startRadius: 0, endRadius: w * 0.35))
+
+        // light dust
+        let sp = phase(t, 0.2, 1.2)
+        for i in 0..<50 {
+            let px = rnd(i, 10), py = rnd(i, 11), pr = 0.5 + rnd(i, 12) * 1.5, ph = rnd(i, 13) * 6.28, spd = 0.008 + rnd(i, 14) * 0.02
+            let yy = ((py - t * spd).truncatingRemainder(dividingBy: 1) + 1).truncatingRemainder(dividingBy: 1)
+            let a = max(0, sp * fade * (0.2 + 0.4 * sin(t * 2 + ph)))
+            let c = CGPoint(x: px * w + sin(t * 0.8 + ph) * 6, y: yy * h)
+            ctx.fill(Path(ellipseIn: CGRect(x: c.x - pr, y: c.y - pr, width: pr * 2, height: pr * 2)), with: .color(color(0x9FE4FF, a)))
         }
 
-        // rising silver-blue motes + gold dust
-        for i in 0..<60 {
-            let speed = 0.012 + rnd(i, 35) * 0.03
-            var y = (rnd(i, 32) - t * speed).truncatingRemainder(dividingBy: 1)
-            if y < 0 { y += 1 }
-            let rr = CGFloat(0.6 + rnd(i, 33) * 1.6)
-            let x = CGFloat(rnd(i, 31)) * w + CGFloat(sin(t + rnd(i, 34) * 6.28)) * 8
-            ctx.opacity = max(0, sp * fade * (0.25 + 0.45 * sin(t * 2 + rnd(i, 34) * 6.28)))
-            ctx.fill(Path(ellipseIn: CGRect(x: x - rr, y: CGFloat(y) * h - rr, width: rr * 2, height: rr * 2)),
-                     with: .color(rnd(i, 36) < 0.45 ? color(0xF6DFA0) : color(0xB8D8FF)))
-        }
-
-        // the moon-and-wolf window, with a moonlight sweep
-        let rect = CGRect(x: cx - r, y: ey - r, width: sz, height: sz)
-        let img = ctx.resolve(Image("IntroArt"))
-        ctx.opacity = ep * fade
-        let swp = (t - 1.55) / 1.0
-        if swp > 0 && swp < 1 {
-            let sx = rect.minX - sz * 0.6 + CGFloat(swp) * sz * 2.2
-            let shine = Gradient(colors: [color(0xDCEBFF, 0), color(0xDCEBFF, 0.45), color(0xDCEBFF, 0)])
-            ctx.drawLayer { layer in
-                layer.draw(img, in: rect)
-                layer.blendMode = .sourceAtop
-                layer.fill(Path(rect), with: .linearGradient(shine, startPoint: CGPoint(x: sx - sz * 0.22, y: rect.minY),
-                                                             endPoint: CGPoint(x: sx + sz * 0.22, y: rect.minY + sz * 0.45)))
-            }
-        } else {
-            ctx.draw(img, in: rect)
-        }
-
-        // gold double ring drawing itself from the top towards both sides
-        let rp = phase(t, 0.35, 1.2)
+        // emblem + halo
+        let ep = phase(t, 0.5, 1.5)
+        let sz = m * 0.5 * (0.88 + 0.12 * easeBack((t - 0.5) / 1.5)) * (1 + hit * 0.03 + b * 0.01)
+        let R = sz / 2
+        let ey = cy + (1 - ep) * m * 0.04
         let center = CGPoint(x: cx, y: ey)
+        let halo = Gradient(stops: [.init(color: color(0x5FD3FF, 0.38), location: 0.15), .init(color: color(0x3C96E6, 0.14), location: 0.45), .init(color: color(0x286ED2, 0), location: 1)])
+        var hc = ctx
+        hc.opacity = ep * fade * min(1, 0.7 + b * 0.4 + hit * 0.6)
+        hc.fill(Path(ellipseIn: CGRect(x: cx - R * 1.9, y: ey - R * 1.9, width: R * 3.8, height: R * 3.8)), with: .radialGradient(halo, center: center, startRadius: 0, endRadius: R * 1.9))
+        var ic = ctx
+        ic.opacity = ep * fade
+        ic.draw(ctx.resolve(Image("IntroArt")), in: CGRect(x: cx - R, y: ey - R, width: sz, height: sz))
+        if hit > 0.01 {
+            var fc = ctx
+            fc.blendMode = .plusLighter
+            fc.opacity = hit * fade
+            let fl = Gradient(colors: [color(0xD2F5FF, 0.55), color(0x5FD3FF, 0)])
+            fc.fill(Path(ellipseIn: CGRect(x: cx - R * 1.1, y: ey - R * 1.1, width: R * 2.2, height: R * 2.2)), with: .radialGradient(fl, center: center, startRadius: 0, endRadius: R * 1.1))
+        }
+
+        // self-drawing ring
+        let rp = phase(t, 0.8, 1.4)
         if rp > 0 {
-            let a0 = -Double.pi / 2 - Double.pi * rp
-            let a1 = -Double.pi / 2 + Double.pi * rp
-            let gold = GraphicsContext.Shading.linearGradient(goldStops, startPoint: CGPoint(x: cx - r, y: ey - r), endPoint: CGPoint(x: cx + r, y: ey + r))
-            var glow = ctx
-            glow.opacity = fade * (0.35 + b * 0.5)
-            glow.addFilter(.blur(radius: 5 + CGFloat(b) * 6))
-            glow.stroke(arc(center, r * 1.03, a0, a1), with: .color(color(0xFFD278)), lineWidth: max(4, m * 0.01))
-            ctx.opacity = fade
-            ctx.stroke(arc(center, r * 1.03, a0, a1), with: gold, style: StrokeStyle(lineWidth: max(2.5, m * 0.006), lineCap: .round))
-            ctx.stroke(arc(center, r * 1.075, a0, a1), with: gold, lineWidth: max(1, m * 0.0018))
-            if rp > 0.98 {
-                for i in 0..<4 {
-                    let a = -Double.pi / 2 + Double(i) * Double.pi / 2
-                    let px = cx + CGFloat(cos(a)) * r * 1.052
-                    let py = ey + CGFloat(sin(a)) * r * 1.052
-                    let d = m * 0.011
-                    let ca = CGFloat(cos(a)), sa = CGFloat(sin(a))
-                    func pt(_ u: CGFloat, _ v: CGFloat) -> CGPoint { CGPoint(x: px + u * ca - v * sa, y: py + u * sa + v * ca) }
-                    var p = Path()
-                    p.move(to: pt(-d, 0)); p.addLine(to: pt(0, -d * 0.6)); p.addLine(to: pt(d, 0)); p.addLine(to: pt(0, d * 0.6)); p.closeSubpath()
-                    ctx.fill(p, with: gold)
+            let path = arc(center, R * 1.02, .pi / 2 - .pi * rp, .pi / 2 + .pi * rp)
+            ctx.stroke(path, with: .color(color(0x5FD3FF, fade * (0.18 + b * 0.25))), style: StrokeStyle(lineWidth: max(6, m * 0.012), lineCap: .round))
+            ctx.stroke(path, with: .color(color(0x5FD3FF, fade * 0.9)), style: StrokeStyle(lineWidth: max(1.5, m * 0.003), lineCap: .round))
+        }
+        // shock ring + broadcast waves
+        if t >= hitT {
+            let k = min(1, (t - hitT) / 1.1)
+            let rr = R * (1.02 + ease(k) * 0.9)
+            ctx.stroke(Path(ellipseIn: CGRect(x: cx - rr, y: ey - rr, width: rr * 2, height: rr * 2)), with: .color(color(0xBDEBFF, (1 - k) * 0.7 * fade)), lineWidth: 1 + 3 * (1 - k))
+            for i in 0..<3 {
+                let kk = min(1, max(0, (t - hitT - 0.12 - Double(i) * 0.16) / 0.9))
+                guard kk > 0, kk < 1 else { continue }
+                let r2 = R * (1.12 + kk * 0.5 + Double(i) * 0.07)
+                for side in [0.0, Double.pi] {
+                    ctx.stroke(arc(center, r2, side - 0.45, side + 0.45), with: .color(color(0x5FD3FF, (1 - kk) * 0.6 * fade)), lineWidth: 2)
                 }
             }
         }
-        // beat rings (gold, then moon blue)
-        if t > 0.2 {
-            for (n, bt) in IntroView.beats.enumerated() {
-                let age = t - bt.0
-                if age < 0 || age > 1 { continue }
-                let rr = r * CGFloat(1.08 + age * 0.4)
-                ctx.opacity = 0.5 * bt.1 * (1 - age) * fade * ep
-                ctx.stroke(Path(ellipseIn: CGRect(x: cx - rr, y: ey - rr, width: rr * 2, height: rr * 2)),
-                           with: .color(n % 2 == 1 ? color(0x9FCBFF) : color(0xE9C66E)), lineWidth: CGFloat(1.5 + 2.5 * (1 - age)))
-            }
-        }
+        if hit > 0.01 { ctx.fill(Path(CGRect(origin: .zero, size: size)), with: .color(color(0xCFF2FF, hit * 0.18 * fade))) }
 
-        // the name, like the logo
-        let fs = min(m * 0.118, w * 0.1)
-        let titleY = ey + r * 1.075 + fs * 0.42 + fs * 0.62
-        let tp = phase(t, 1.2, 1.0)
+        // title
+        let fs = min(m * 0.1, w * 0.085)
+        let titleY = ey + R * 1.06 + fs * 0.85
+        let tp = phase(t, hitT - 0.05, 0.8)
         if tp > 0 {
             var tc = ctx
-            let open = CGFloat(tp) * (w * 0.5)
+            let open = tp * (w * 0.5)
             tc.clip(to: Path(CGRect(x: cx - open, y: titleY - fs * 1.5, width: open * 2, height: fs * 3)))
             tc.opacity = min(1, tp * 1.4) * fade
-            tc.translateBy(x: 0, y: CGFloat(1 - tp) * fs * 0.12)
-            metal(tc, { c in Text("GÖKTÜRKSS").font(.custom("Cinzel-Black", size: fs)).kerning(fs * 0.02).foregroundColor(c) },
-                  size: fs, at: CGPoint(x: cx, y: titleY), sweep: (t - 2.35) / 0.95)
+            let sc = 1.08 - 0.08 * tp
+            tc.translateBy(x: cx, y: titleY); tc.scaleBy(x: sc, y: sc); tc.translateBy(x: -cx, y: -titleY)
+            let sw = (t - 2.95) / 0.9
+            chrome(tc, { c in Text("GÖKTÜRKSS").font(.custom("Orbitron-Black", size: fs)).kerning(fs * 0.04).foregroundColor(c) },
+                   size: fs, at: CGPoint(x: cx, y: titleY), sweep: sw)
         }
-        let sy = titleY + fs * 0.72
-        let fl = phase(t, 2.0, 0.35) * (1 - phase(t, 2.6, 1.6) * 0.55)
-        if fl > 0 {
-            var f = ctx
-            f.opacity = fl * fade
-            f.translateBy(x: cx, y: sy - fs * 0.3)
-            f.scaleBy(x: 1, y: 0.12)
-            let fg = Gradient(stops: [.init(color: color(0xC8E6FF, 0.9), location: 0), .init(color: color(0x5AA0FF, 0.55), location: 0.08), .init(color: color(0x2864FF, 0), location: 1)])
-            f.fill(Path(ellipseIn: CGRect(x: -fs * 2.6, y: -fs * 2.6, width: fs * 5.2, height: fs * 5.2)),
-                   with: .radialGradient(fg, center: .zero, startRadius: 0, endRadius: fs * 2.6))
-        }
-        let lp = phase(t, 1.9, 0.8)
+        let small = fs * 0.36
+        let sy = titleY + fs * 0.95
+        let lp = phase(t, 2.55, 0.8)
         if lp > 0 {
-            let small = fs * 0.34
-            let sub: (Color) -> Text = { c in Text("IPTV PLAYER").font(.custom("Cinzel-Bold", size: small)).kerning(small * 0.22).foregroundColor(c) }
-            let sw = ctx.resolve(sub(.white)).measure(in: CGSize(width: 10_000, height: 1_000)).width
-            let gap = sw * 0.5 + fs * 0.25
-            let len = fs * 1.9 * CGFloat(lp)
-            ctx.opacity = fade
-            goldBar(ctx, cx - gap - len, cx - gap, sy, fs * 0.025)
-            goldBar(ctx, cx + gap + len, cx + gap, sy, fs * 0.025)
-            var sc = ctx
-            sc.opacity = phase(t, 2.05, 0.7) * fade
-            metal(sc, sub, size: small, at: CGPoint(x: cx, y: sy), sweep: nil)
-        }
-        // winged gold wolf head
-        let wp = phase(t, 2.5, 0.7)
-        if wp > 0 {
-            let wy = sy + fs * 0.85
-            let s = fs * 0.62 * CGFloat(0.9 + 0.1 * wp)
-            ctx.opacity = wp * fade
-            let wolfRect = CGRect(x: cx - s / 2, y: wy - s / 2, width: s, height: s)
-            let wg = Gradient(stops: [.init(color: color(0xFFF0B8), location: 0), .init(color: color(0xE3B55B), location: 0.45), .init(color: color(0x8A5A16), location: 1)])
-            ctx.fill(GlyphShape.kurt.path(in: wolfRect), with: .linearGradient(wg, startPoint: CGPoint(x: cx, y: wolfRect.minY), endPoint: CGPoint(x: cx, y: wolfRect.maxY)), style: FillStyle(eoFill: true))
-            let wl = fs * 1.5 * CGFloat(wp)
+            let sub = Text("IPTV PLAYER").font(.custom("Orbitron-Bold", size: small)).kerning(small * 0.18)
+            let resolved = ctx.resolve(sub.foregroundColor(.white))
+            let sw = resolved.measure(in: CGSize(width: 10_000, height: 1_000)).width
+            let gap = sw * 0.5 + fs * 0.12, len = fs * 1.6 * lp
             for dir in [-1.0, 1.0] {
-                for k in 0..<3 {
-                    let kk = CGFloat(k)
-                    let x0 = cx + CGFloat(dir) * s * 0.55
-                    let x1 = cx + CGFloat(dir) * (s * 0.55 + wl * (1 - kk * 0.22))
-                    let y0 = wy - s * 0.05 + kk * s * 0.18
-                    var p = Path()
-                    p.move(to: CGPoint(x: x0, y: y0 - s * 0.05)); p.addLine(to: CGPoint(x: x1, y: y0 - s * 0.16 - kk * s * 0.02)); p.addLine(to: CGPoint(x: x0, y: y0 + s * 0.03)); p.closeSubpath()
-                    let g = Gradient(colors: [color(0xF2CF7A), color(0xE3B55B, 0)])
-                    ctx.fill(p, with: .linearGradient(g, startPoint: CGPoint(x: x0, y: y0), endPoint: CGPoint(x: x1, y: y0)))
-                }
+                let x0 = cx + dir * gap, x1 = cx + dir * (gap + len)
+                let bar = Gradient(colors: [color(0xE9C063, 0.9 * fade), color(0xE9C063, 0)])
+                ctx.fill(Path(CGRect(x: min(x0, x1), y: sy - 1, width: abs(x1 - x0), height: 2)),
+                         with: .linearGradient(bar, startPoint: CGPoint(x: x0, y: sy), endPoint: CGPoint(x: x1, y: sy)))
             }
+            var sc = ctx
+            sc.opacity = phase(t, 2.6, 0.6) * fade
+            var glow = sc
+            glow.addFilter(.blur(radius: small * 0.35))
+            glow.draw(ctx.resolve(sub.foregroundColor(color(0xFFC85A, 0.45))), at: CGPoint(x: cx, y: sy))
+            var gl = sc
+            gl.clipToLayer { l in l.draw(resolved, at: CGPoint(x: cx, y: sy)) }
+            gl.fill(Path(CGRect(x: cx - sw, y: sy - small, width: sw * 2, height: small * 2)),
+                    with: .linearGradient(goldStops, startPoint: CGPoint(x: cx, y: sy - small * 0.5), endPoint: CGPoint(x: cx, y: sy + small * 0.5)))
         }
     }
 }

@@ -37,7 +37,13 @@ final class MatchWatch: ObservableObject {
     /// Score of the linked match ("1-0").
     var score: String { match.map { "\($0.homeScore)-\($0.awayScore)" } ?? "0-0" }
 
+    /// 2026-12-09: maç skorbordu, skor bandı, maç geçişleri ve bildirimleri kaldırıldı (kullanıcı isteği): nothing polls.
     func start(_ c: Channel, playlists: [Playlist]) {
+        task?.cancel(); task = nil
+        match = nil; info = nil; gfx.bind(nil); url = c.url
+    }
+
+    private func startPolling(_ c: Channel, playlists: [Playlist]) {
         task?.cancel()
         match = nil; info = nil
         gfx.bind(nil)

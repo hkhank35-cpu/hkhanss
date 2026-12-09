@@ -15,6 +15,11 @@ struct HKHAANNSApp: App {
             d.set(HKPalette.ay, forKey: "theme")
             d.set(true, forKey: "themeV21")
         }
+        // 2.4: logo v3's "Gök Ağ" becomes everyone's main theme once.
+        if !d.bool(forKey: "themeV24") {
+            d.set(HKPalette.gokAg, forKey: "theme")
+            d.set(true, forKey: "themeV24")
+        }
     }
 
     var body: some Scene {

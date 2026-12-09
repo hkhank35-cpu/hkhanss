@@ -1,11 +1,10 @@
 import SwiftUI
 import AVFoundation
 
-/// GÖKTÜRKSS opening v3 "Ay Işığı" (~4.9 s), the same scene as the Android and desktop apps: night sky, stars,
-/// moon glow, mist and mountain + pine silhouettes; the logo's moon-and-howling-wolf window rises while a gold
-/// double ring draws itself, gold / moon-blue rings pulse on `beats`; the name like the logo (Cinzel capitals,
-/// chrome-silver fill, gold outline, blue glow) opens from the centre with a light sweep, then gold bars with
-/// "IPTV PLAYER", a blue flare and a winged gold wolf head. Music: throat singing only (intro.m4a). Tap skips.
+/// GÖKTÜRKSS opening v4 "Gök Ağ" (logo v3, ~5 s), the same scene as the Android and desktop apps: navy blueprint
+/// grid, network nodes drawing their links, the emblem (wolf + shaman staff) growing inside a cyan ring, a light
+/// burst + shock ring + broadcast waves on the main hit, chrome "GÖKTÜRKSS" (Orbitron) and gold "IPTV PLAYER".
+/// Music: cinematic startup score (intro.m4a, gokturkss-assets/premium.js). Tap skips.
 struct IntroView: View {
     let onFinish: () -> Void
     @AppStorage("introSound") private var introSound = true
@@ -14,10 +13,10 @@ struct IntroView: View {
 
     init(onFinish: @escaping () -> Void) { self.onFinish = onFinish }
 
-    static let duration: Double = 4.9
+    static let duration: Double = 5.0
+    static let hit: Double = 2.3
     static let beats: [(Double, Double)] = [
-        (0, 1), (0.5, 0.6), (0.75, 0.8), (1.25, 0.6), (1.5, 0.85), (2.0, 0.6), (2.25, 0.8),
-        (2.75, 0.6), (3.0, 0.85), (3.5, 0.6), (3.75, 0.8), (4.25, 0.55), (4.5, 1),
+        (0, 0.8), (0.55, 0.3), (0.82, 0.3), (1.09, 0.35), (1.36, 0.35), (1.63, 0.4), (1.9, 0.45), (2.3, 1), (3.35, 0.35),
     ]
 
     var body: some View {
@@ -26,7 +25,7 @@ struct IntroView: View {
                 IntroScene.draw(ctx, size: size, t: tl.date.timeIntervalSince(start))
             }
         }
-        .background(Color(red: 0.008, green: 0.02, blue: 0.047))
+        .background(Color(red: 0.027, green: 0.082, blue: 0.157))
         .ignoresSafeArea()
         .contentShape(Rectangle())
         .onTapGesture { finish(skip: true) }
