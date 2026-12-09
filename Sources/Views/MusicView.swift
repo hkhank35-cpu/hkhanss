@@ -156,7 +156,7 @@ private struct WebBox: UIViewRepresentable {
 
 struct MusicView: View {
     @StateObject private var music = MusicWeb()
-    @AppStorage("ytKey") private var ytKey = ""
+    @AppStorage("ytKey") private var ytKey = "AIzaSyDeYbZj1quO8P4AwOWdLpFPe74ZKn9J_xI"
     @State private var query = ""
     @State private var siteMode = false
     @State private var askKey = false
