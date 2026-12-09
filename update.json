@@ -1,7 +1,7 @@
 {
-    "versionCode":  34,
-    "versionName":  "7.16.0",
-    "apk":  "HKHAANNS-v7.16.0.apk",
-    "sha256":  "0b133e93e500ee8b19821b3787d17900ebebd90df718d54bb7fa4a962ac4d12a",
-    "notes":  "Android TV: ekran otomatik sığdırma (Ayarlar › Video › Ekran sığdırma), takılı kalan Yakınlaştır/Doldur Sığdır\u0027a döndü; oynatırken ekranın ara ara kapanması düzeltildi."
+    "versionCode":  35,
+    "versionName":  "7.17.0",
+    "apk":  "HKHAANNS-v7.17.0.apk",
+    "sha256":  "b08d4a6c73d35258c93c5594e37b1dcf56f819d870e3513ed1f0fd81e62206fe",
+    "notes":  "Android TV: uygulama ekranı artık TV\u0027ye otomatik sığıyor (Ayarlar › Oynatıcı › Arayüz boyutu), taşan üst düğmeler simgeye iniyor; ana sayfadaki GÖKTÜRKSS IPTV PLAYER yazısı kaldırıldı."
 }
