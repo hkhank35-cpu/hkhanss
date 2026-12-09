@@ -1,7 +1,7 @@
 {
-    "versionCode":  31,
-    "versionName":  "7.13.0",
-    "apk":  "HKHAANNS-v7.13.0.apk",
-    "sha256":  "9d5c96057aeac3a039b85bdd8ec9f8dd47ae184d328bff5b574a5d9af405664b",
-    "notes":  "Netflix tarzı vitrin ve önizleme, açılışta liste güncelleme, sadece Türk ligleri ve Avrupa kupaları, bölüm sonunda otomatik sonraki bölüm"
+    "versionCode":  32,
+    "versionName":  "7.14.0",
+    "apk":  "HKHAANNS-v7.14.0.apk",
+    "sha256":  "5d435a911aa038d599731511ad18ef59d477c516714c77ce281a59ed3ae47ddf",
+    "notes":  "Yeni logo, yeni açılış ve tema, maç bildirimleri kaldırıldı"
 }
