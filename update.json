@@ -1,7 +1,7 @@
 {
-    "versionCode":  33,
-    "versionName":  "7.15.0",
-    "apk":  "HKHAANNS-v7.15.0.apk",
-    "sha256":  "8c99ce25892ed20583935e1d4ffaace28d60d9c9cfe76cfc5f75c079e513ffac",
-    "notes":  "IMDb puanlari, hizli ana sayfa, intro imzasi"
+    "versionCode":  34,
+    "versionName":  "7.16.0",
+    "apk":  "HKHAANNS-v7.16.0.apk",
+    "sha256":  "0b133e93e500ee8b19821b3787d17900ebebd90df718d54bb7fa4a962ac4d12a",
+    "notes":  "Android TV: ekran otomatik sığdırma (Ayarlar › Video › Ekran sığdırma), takılı kalan Yakınlaştır/Doldur Sığdır\u0027a döndü; oynatırken ekranın ara ara kapanması düzeltildi."
 }
