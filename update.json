@@ -1,7 +1,7 @@
 {
-    "versionCode":  44,
-    "versionName":  "7.26.0",
-    "apk":  "HKHAANNS-v7.26.0.apk",
-    "sha256":  "a419ffa5bb7a73230ffb6e5efd6130b0f566180d16fc770889f57508df6072a6",
-    "notes":  "Önizleme düzeltildi (sunucu açmazsa internetten fragman), Disney+ tarzı Koleksiyonlar, Prime Video tarzı X-Ray, listeler çok daha hızlı güncellenir, daha büyük canlı TV önizlemesi, Bugün TV\u0027de Ne Var kaldırıldı, telefon klavyesi düzeltildi (yazdıkça TV\u0027de görünür)."
+    "versionCode":  45,
+    "versionName":  "7.27.0",
+    "apk":  "HKHAANNS-v7.27.0.apk",
+    "sha256":  "20f2351a84254e91311d1e04d1e82a89ae5c0336bcfb79f3afd527481e1aad1c",
+    "notes":  "Koleksiyonlarda gerçek logolar (Marvel, DC, Star Wars, Harry Potter, 007 ve diğerleri; Recep İvedik resimli). Takılma ve donma düzeltmeleri: canlı yayın 8, film ve dizi 12 saniyede kendiliğinden yeniden bağlanır, donan filmler de kurtarılır."
 }
