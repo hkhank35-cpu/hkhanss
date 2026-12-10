@@ -1,7 +1,7 @@
 {
-    "versionCode":  47,
-    "versionName":  "7.29.0",
-    "apk":  "HKHAANNS-v7.29.0.apk",
-    "sha256":  "b0e6f99149add07e8380cb2fb859bc67032bd0c0990ad88e2a022de25532129f",
-    "notes":  "Listeler çok daha hızlı güncellenir (TV kutularında da), güncellemede ekran kilitlenmez; Popüler vitrini yarım kalmaz; sekmeler OK ile açılır; BluTV ve Paramount+ logoları."
+    "versionCode":  48,
+    "versionName":  "8.0.0",
+    "apk":  "HKHAANNS-v8.0.0.apk",
+    "sha256":  "91f0460dc2503d8362fb9be12785638640f3e77b3a2024b60555821827c5cc89",
+    "notes":  "v8.0.0 Premium arayüz: yaylanan odak animasyonu ve ışık efekti, rafların sırayla kayarak gelmesi, vitrin yazılarının süzülerek değişmesi, yumuşak sayfa geçişleri. Sekme sırası: Giriş, Canlı TV, Filmler, Diziler, Radyo. Müzik bölümü kaldırıldı."
 }
