@@ -1,7 +1,7 @@
 {
-    "versionCode":  40,
-    "versionName":  "7.22.0",
-    "apk":  "HKHAANNS-v7.22.0.apk",
-    "sha256":  "4338609ad490e951077b27c65eff62ea778f390ec96b3cf28d1edf7466315e12",
-    "notes":  "Muzik anahtarsiz hazir; Kumanda klavyesi: yaz, yapistir, sil, Enter."
+    "versionCode":  42,
+    "versionName":  "7.24.0",
+    "apk":  "HKHAANNS-v7.24.0.apk",
+    "sha256":  "43a424c747fadb846837953967f825f7c875ae0a5b9c197b8efb88d4086b2892",
+    "notes":  "Yaş etiketleri ve içerik uyarıları, film sürümleri tek afişte (Dublaj/Altyazı/4K), tvOS tarzı platformlar, IMDb+TMDB rozetleri, ana sayfada saat-tarih-gün, Canlı TV önizlemesi, ana sayfa bölümlerini gizle/sırala, sessize alınca altyazı"
 }
