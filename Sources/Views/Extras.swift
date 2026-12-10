@@ -29,6 +29,16 @@ enum Platforms {
         StreamPlatform(id: "hbo", name: "HBO Max", keys: ["hbo", "hbo max", "hbomax"], image: "plat_hbo", word: nil, top: 0x2A1B6E, bottom: 0x0B0B2B),
         StreamPlatform(id: "apple", name: "Apple TV+", keys: ["apple tv", "apple"], image: "plat_apple", word: nil, top: 0x2E2E33, bottom: 0x1C1C20),
         StreamPlatform(id: "blutv", name: "BluTV", keys: ["blutv", "blu tv"], image: nil, word: "BluTV", top: 0x5468C8, bottom: 0x7C8BE2),
+        // 2.11: the other platforms Android has (square app icon on the brand colour).
+        StreamPlatform(id: "exxen", name: "Exxen", keys: ["exxen"], image: "plat_exxen", word: nil, top: 0xFFD200, bottom: 0xFFD200),
+        StreamPlatform(id: "gain", name: "Gain", keys: ["gain"], image: "plat_gain", word: nil, top: 0x101010, bottom: 0x101010),
+        StreamPlatform(id: "tod", name: "TOD", keys: ["tod", "bein connect", "digiturk"], image: "plat_tod", word: nil, top: 0x1A0838, bottom: 0x1A0838),
+        StreamPlatform(id: "tabii", name: "tabii", keys: ["tabii", "trt"], image: "plat_tabii", word: nil, top: 0x07131F, bottom: 0x07131F),
+        StreamPlatform(id: "paramount", name: "Paramount+", keys: ["paramount"], image: "plat_paramount", word: nil, top: 0x0064FF, bottom: 0x0064FF),
+        StreamPlatform(id: "tvplus", name: "TV+", keys: ["tv+", "tvplus", "tv plus"], image: "plat_tvplus", word: nil, top: 0x1C1650, bottom: 0x1C1650),
+        StreamPlatform(id: "puhu", name: "puhutv", keys: ["puhu"], image: "plat_puhu", word: nil, top: 0x15002E, bottom: 0x15002E),
+        StreamPlatform(id: "mubi", name: "MUBI", keys: ["mubi"], image: "plat_mubi", word: nil, top: 0x001489, bottom: 0x001489),
+        StreamPlatform(id: "hulu", name: "Hulu", keys: ["hulu"], image: "plat_hulu", word: nil, top: 0x0B0C0F, bottom: 0x0B0C0F),
     ]
 
     private static let patterns: [String: [NSRegularExpression]] = Dictionary(uniqueKeysWithValues: all.map { p in
@@ -73,7 +83,7 @@ struct PlatformTile: View {
         ZStack {
             LinearGradient(colors: [Color(hex: p.top), Color(hex: p.bottom)], startPoint: .top, endPoint: .bottom)
             if let img = p.image, let ui = UIImage(named: img) {
-                Image(uiImage: ui).resizable().scaledToFit().padding(.horizontal, height * 0.22).padding(.vertical, height * 0.16)
+                Image(uiImage: ui).resizable().scaledToFit().padding(.horizontal, height * 0.22).padding(.vertical, height * (ui.size.width < ui.size.height * 1.3 ? 0.2 : 0.16))
             } else {
                 Text(p.word ?? p.name).font(.system(size: height * 0.28, weight: .black)).foregroundColor(.white)
             }

@@ -243,16 +243,17 @@ final class PlayerModel: NSObject, ObservableObject {
             frozenSince = nil
             let since = waitingSince ?? now
             waitingSince = since
-            if now.timeIntervalSince(since) > (c.isVod ? 20 : 12) {
+            if now.timeIntervalSince(since) > (c.isVod ? 12 : 8) { // 2.11: was 20 / 12 s
                 waitingSince = nil
                 reconnect("Yayın takıldı, yeniden bağlanılıyor…")
             }
             return
         }
         waitingSince = nil
-        guard status == .playing, !c.isVod else { frozenSince = nil; return }
+        // 2.11: films and series too (a decoder or server hang mid-file froze them for good).
+        guard status == .playing else { frozenSince = nil; return }
         if position != lastPos { lastPos = position; frozenSince = now; return }
-        if let f = frozenSince, now.timeIntervalSince(f) > 10 {
+        if let f = frozenSince, now.timeIntervalSince(f) > (c.isVod ? 12 : 8) {
             frozenSince = nil
             reconnect("Görüntü dondu, yeniden bağlanılıyor…")
         }
@@ -276,12 +277,20 @@ final class PlayerModel: NSObject, ObservableObject {
         }
     }
 
+    /// 2.11: target of a seek still in flight, so quick repeated skips add up instead of restarting from the old spot.
+    private var seekTarget: Double?
+
     func seek(_ to: Double) {
         lastSeek = Date()
-        player.seek(to: CMTime(seconds: max(0, to), preferredTimescale: 600))
+        var t = max(0, to)
+        if duration > 0 { t = min(t, max(0, duration - 2)) }
+        seekTarget = t
+        player.seek(to: CMTime(seconds: t, preferredTimescale: 600)) { [weak self] done in
+            Task { @MainActor in if done, self?.seekTarget == t { self?.seekTarget = nil } }
+        }
     }
 
-    func skip(_ by: Double) { seek(position + by) }
+    func skip(_ by: Double) { seek((seekTarget ?? position) + by) }
 
     /// Canlı yayında geri / ileri sar (yayının kayıt penceresi içinde).
     func liveSeek(_ by: Double) {
