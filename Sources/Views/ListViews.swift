@@ -103,6 +103,7 @@ struct PosterGridView: View {
     @State private var query = ""
     @State private var sort = 0
     @ObservedObject private var versions = Versions.shared
+    @StateObject private var preview = VodPreviewModel()
 
     private var all: [Channel] { kind == .movie ? store.movies : store.seriesCards }
 
@@ -178,6 +179,8 @@ struct DetailView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
+                VodPreviewBand(channel: channel, model: preview)
+                    .padding(.horizontal, -16).padding(.top, -16).padding(.bottom, -60)
                 header
                 if isSeries { episodeList } else { playButtons }
                 if channel.plot.isEmpty, let p = imdb?.plot, !p.isEmpty {
@@ -207,6 +210,9 @@ struct DetailView: View {
             }
         }
         .task { if isSeries && episodes.isEmpty { await loadEpisodes() } }
+        .onAppear { if router.play == nil { preview.start(isSeries ? channel : cur) } }
+        .onDisappear { preview.stop() }
+        .onChange(of: router.play == nil) { closed in if closed { preview.start(isSeries ? channel : cur) } else { preview.stop() } }
         .task {
             if UserDefaults.standard.object(forKey: "imdbRatings") as? Bool ?? true { imdb = await Imdb.lookup(channel.name, series: channel.kind == .series || isSeries) }
             if channel.kind == .movie && AgeRating.on {

@@ -543,3 +543,84 @@ struct LivePreviewBox: View {
         .padding(.horizontal, 16)
     }
 }
+
+// MARK: - 2.10 Netflix tarzı film/dizi önizlemesi (sayfanın üstünde video bandı)
+
+@MainActor
+final class VodPreviewModel: ObservableObject {
+    let player = AVPlayer()
+    @Published var ready = false
+    @Published var sound = UserDefaults.standard.bool(forKey: "heroSound")
+    private var obs: NSKeyValueObservation?
+    private var task: Task<Void, Never>?
+
+    func start(_ c: Channel) {
+        guard UserDefaults.standard.object(forKey: "vodPreview") as? Bool ?? true, task == nil, player.currentItem == nil else { return }
+        task = Task { @MainActor in
+            try? await Task.sleep(nanoseconds: 1_500_000_000)
+            if Task.isCancelled { return }
+            var target = c
+            if c.isSeriesCard {
+                guard let eps = try? await Store.shared.episodes(of: c), let first = eps.first(where: { Store.shared.progress[$0.url] != nil }) ?? eps.first else { return }
+                target = first
+            }
+            if Task.isCancelled { return }
+            guard let asset = PlayerModel.asset(for: target) else { return }
+            let item = AVPlayerItem(asset: asset)
+            item.preferredPeakBitRate = 3_000_000
+            let at = Store.shared.progress[target.url] ?? (target.kind == .series ? 180 : 540)
+            player.replaceCurrentItem(with: item)
+            player.isMuted = !sound
+            obs = player.observe(\.timeControlStatus, options: [.new]) { [weak self] p, _ in
+                let playing = p.timeControlStatus == .playing
+                Task { @MainActor in if playing { withAnimation(.easeIn(duration: 0.6)) { self?.ready = true } } }
+            }
+            await player.seek(to: CMTime(seconds: at, preferredTimescale: 600))
+            if Task.isCancelled { return }
+            player.play()
+        }
+    }
+
+    func toggleSound() {
+        sound.toggle()
+        UserDefaults.standard.set(sound, forKey: "heroSound")
+        player.isMuted = !sound
+    }
+
+    func stop() {
+        task?.cancel()
+        task = nil
+        obs = nil
+        player.pause()
+        player.replaceCurrentItem(with: nil)
+        ready = false
+    }
+}
+
+/// Video bandı: önce görsel, sonra içeriğin kendisi (sessiz; 🔇/🔊 ile ses).
+struct VodPreviewBand: View {
+    let channel: Channel
+    @ObservedObject var model: VodPreviewModel
+    @Environment(\.hk) private var hk
+
+    var body: some View {
+        ZStack {
+            RemoteImage(url: channel.logo).scaledToFill()
+            if model.ready { VideoSurface(player: model.player, gravity: .resizeAspectFill).transition(.opacity) }
+            LinearGradient(colors: [.clear, .clear, hk.bg], startPoint: .top, endPoint: .bottom)
+        }
+        .frame(maxWidth: .infinity)
+        .frame(height: 230)
+        .clipped()
+        .overlay(alignment: .bottomTrailing) {
+            if model.ready {
+                Button { model.toggleSound() } label: {
+                    Image(systemName: model.sound ? "speaker.wave.2.fill" : "speaker.slash.fill")
+                        .font(.system(size: 14, weight: .bold)).foregroundColor(.white)
+                        .frame(width: 36, height: 36).background(Circle().fill(Color.black.opacity(0.6)))
+                }
+                .padding(.trailing, 14).padding(.bottom, 26)
+            }
+        }
+    }
+}
