@@ -1,7 +1,7 @@
 {
-    "versionCode":  49,
-    "versionName":  "9.0.0",
-    "apk":  "HKHAANNS-v9.0.0.apk",
-    "sha256":  "505281bc61fd0abc4c0ae97d3f90b297a4f501bedfeb5a56d3237858bc7659cc",
-    "notes":  "v9.0.0 Ultra premium yeni görünüm: Obsidyen sinema teması (derin siyah + şampanya altını), ana sayfada kenardan kenara sinema vitrini ve üstünde süzülen bar, TV/TV box\u0027ta solda açılır ikon menüsü, telefonda yüzen cam alt bar ve yeni simgeler, afişlerde beyaz odak çerçevesi. TV Rehberi bölümü kaldırıldı."
+    "versionCode":  50,
+    "versionName":  "9.1.0",
+    "apk":  "HKHAANNS-v9.1.0.apk",
+    "sha256":  "deb800a5656c9f69c3e689caf1385e28a8f220f72a787e4554deaac31d2c7a82",
+    "notes":  "v9.1: TV kutusunda arama yazarken takılma giderildi; Bugün ne izlesem\u0027de IMDb puanı; Netflix tarzı ileri/geri sarma; premium oynatıcı başlığı ve kalite rozetleri (4K/HDR/Dolby/DTS); AC3, E-AC3, DTS, TrueHD ses çözücü; RTSP, RTMP, Smooth Streaming desteği; 4K çözülemezse 1080p\u0027ye otomatik geçiş; daha hızlı açılış"
 }
