@@ -186,11 +186,15 @@ struct PosterRow: View {
                 LazyHStack(spacing: 12) {
                     ForEach(Array(items.enumerated()), id: \.element.id) { i, c in
                         NavigationLink { DetailView(channel: c) } label: {
-                            // 2.13: Top 10 like the desktop app: a huge outlined number behind the poster.
-                            HStack(alignment: .top, spacing: -20) {
-                                if ranked && i < 10 { RankNumber(rank: i + 1).frame(height: 180, alignment: .bottom) }
-                                PosterCard(channel: c, progress: showProgress ? store.progress[c.url] : nil).frame(width: 120)
-                            }
+                            PosterCard(channel: c, progress: showProgress ? store.progress[c.url] : nil).frame(width: 120)
+                                .overlay(alignment: .bottomLeading) {
+                                    if ranked && i < 10 {
+                                        Text("\(i + 1)").font(.system(size: 52, weight: .black, design: .rounded))
+                                            .foregroundColor(Color(hex: 0xF2C45A))
+                                            .shadow(color: .black, radius: 2).shadow(color: .black.opacity(0.8), radius: 8, y: 3)
+                                            .offset(x: -4, y: -30)
+                                    }
+                                }
                         }
                         .buttonStyle(.plain)
                         .overlay(alignment: .topTrailing) {
@@ -217,30 +221,6 @@ struct PosterRow: View {
             Button("Tümünü sil", role: .destructive) { store.forgetAllProgress() }
             Button("Vazgeç", role: .cancel) {}
         }
-    }
-}
-
-/// 2.13 Top 10 rakamı (masaüstü ve Android ile aynı): filled with the page colour, a light outline
-/// tinted with the accent, standing behind the left edge of the poster.
-struct RankNumber: View {
-    let rank: Int
-    @Environment(\.hk) private var hk
-
-    var body: some View {
-        let text = Text("\(rank)").font(.system(size: 136, weight: .black)).tracking(-10)
-        let line = hk.accent.opacity(0.35)
-        ZStack {
-            ForEach(0..<12, id: \.self) { k in
-                let a = Double(k) / 12 * 2 * .pi
-                text.foregroundColor(Color.white.opacity(0.7)).overlay(text.foregroundColor(line))
-                    .offset(x: cos(a) * 2.2, y: sin(a) * 2.2)
-            }
-            text.foregroundColor(hk.bg)
-        }
-        .fixedSize()
-        .shadow(color: .black.opacity(0.6), radius: 14, y: 8)
-        .padding(.bottom, -14)
-        .allowsHitTesting(false)
     }
 }
 
