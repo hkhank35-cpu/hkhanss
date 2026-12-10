@@ -12,8 +12,18 @@ struct LiveView: View {
     @State private var group: String?
     @State private var query = ""
     @State private var favOnly = false
+    @AppStorage("livePreview") private var previewOn = true
+    @StateObject private var preview = LivePreviewModel()
 
     private var all: [Channel] { preset ?? (kind == .radio ? store.radios : store.live) }
+    private var usePreview: Bool { kind == .live && previewOn }
+
+    private func tap(_ list: [Channel], _ i: Int) {
+        let c = list[i]
+        if usePreview && preview.current?.url != c.url { preview.show(c); return }
+        preview.stop()
+        router.open(list, i)
+    }
 
     private var shown: [Channel] {
         var l = all
@@ -27,6 +37,13 @@ struct LiveView: View {
     var body: some View {
         let list = shown
         VStack(spacing: 10) {
+            if usePreview && !all.isEmpty {
+                LivePreviewBox(model: preview) { c in
+                    preview.stop()
+                    router.open(list, list.firstIndex(of: c) ?? 0)
+                }
+                .padding(.top, 6)
+            }
             GroupBar(groups: store.groups(all), selected: $group).padding(.top, 6)
             if all.isEmpty {
                 Spacer()
@@ -35,8 +52,8 @@ struct LiveView: View {
             } else {
                 List {
                     ForEach(Array(list.enumerated()), id: \.element.id) { i, c in
-                        Button { router.open(list, i) } label: { ChannelLine(channel: c, number: i + 1) }
-                            .listRowBackground(Color.clear)
+                        Button { tap(list, i) } label: { ChannelLine(channel: c, number: i + 1) }
+                            .listRowBackground(preview.current?.url == c.url ? hk.accent.opacity(0.16) : Color.clear)
                             .listRowSeparatorTint(Color.white.opacity(0.06))
                             .swipeActions {
                                 Button { store.toggleFavorite(c) } label: {
@@ -57,6 +74,7 @@ struct LiveView: View {
             }
         }
         .background(hk.bg.ignoresSafeArea())
+        .onDisappear { preview.stop() }
         .navigationTitle(title ?? (kind == .radio ? "Radyo" : "Canlı TV"))
         .searchable(text: $query, prompt: kind == .radio ? "Radyo ara" : "Kanal ara")
         .refreshable { await store.refresh() }
@@ -84,6 +102,7 @@ struct PosterGridView: View {
     @State private var group: String?
     @State private var query = ""
     @State private var sort = 0
+    @ObservedObject private var versions = Versions.shared
 
     private var all: [Channel] { kind == .movie ? store.movies : store.seriesCards }
 
@@ -98,7 +117,7 @@ struct PosterGridView: View {
         case 3: l.sort { $0.name.localizedCompare($1.name) == .orderedAscending }
         default: break
         }
-        return l
+        return kind == .movie ? versions.merge(l) : l
     }
 
     var body: some View {
@@ -147,8 +166,13 @@ struct DetailView: View {
     @State private var loading = false
     @State private var error: String?
     @State private var imdb: CatalogItem?
+    @State private var pick: Channel?
+    @State private var age = ""
+    @ObservedObject private var versions = Versions.shared
 
     private var isSeries: Bool { channel.isSeriesCard }
+    /// 2.9: the film version being played (Dublaj / Altyazı / 4K); the one with a resume point first.
+    private var cur: Channel { pick ?? versions.preferred(channel) }
     private var seasons: [Int] { Array(Set(episodes.map(\.season))).sorted() }
 
     var body: some View {
@@ -183,7 +207,12 @@ struct DetailView: View {
             }
         }
         .task { if isSeries && episodes.isEmpty { await loadEpisodes() } }
-        .task { if UserDefaults.standard.object(forKey: "imdbRatings") as? Bool ?? true { imdb = await Imdb.lookup(channel.name, series: channel.kind == .series || isSeries) } }
+        .task {
+            if UserDefaults.standard.object(forKey: "imdbRatings") as? Bool ?? true { imdb = await Imdb.lookup(channel.name, series: channel.kind == .series || isSeries) }
+            if channel.kind == .movie && AgeRating.on {
+                if let id = imdb?.imdbId, !id.isEmpty { age = await AgeStore.shared.label(id) } else { age = await AgeRating.label(forName: channel.name) }
+            }
+        }
     }
 
     private var header: some View {
@@ -195,10 +224,16 @@ struct DetailView: View {
                     .font(hk.f(11, .bold)).tracking(1.2).foregroundColor(.black)
                     .padding(.horizontal, 8).padding(.vertical, 3).background(RoundedRectangle(cornerRadius: 6).fill(hk.accent))
                 Text(channel.name).hkTitle(22, lines: 3).foregroundColor(.white)
-                if let r = imdb?.rating, r > 0 {
-                    ImdbBadge(rating: r, size: 14)
-                } else if channel.rating > 0 {
-                    Text(String(format: "★ %.1f / 10", channel.rating)).font(hk.f(15, .bold)).foregroundColor(hk.gold)
+                HStack(spacing: 6) {
+                    if let r = imdb?.rating, r > 0 { ImdbBadge(rating: r, size: 14) }
+                    if channel.rating > 0 { TmdbBadge(rating: channel.rating, size: 14) }
+                }
+                let warn = AgeRating.warnings(channel.genre + " " + (imdb?.genres ?? ""), age)
+                if !age.isEmpty || !warn.isEmpty {
+                    HStack(alignment: .top, spacing: 8) {
+                        if !age.isEmpty { AgeBadge(label: age, size: 13) }
+                        if !warn.isEmpty { Text("⚠ İçerik uyarısı: " + warn.joined(separator: ", ")).font(hk.f(12)).foregroundColor(Color(hex: 0xFFCF70)) }
+                    }
                 }
                 Text([channel.group, channel.genre].filter { !$0.isEmpty }.joined(separator: " · "))
                     .font(hk.f(13)).foregroundColor(hk.dim).lineLimit(3)
@@ -208,17 +243,28 @@ struct DetailView: View {
 
     @ViewBuilder
     private var playButtons: some View {
-        if let saved = store.progress[channel.url] {
-            GradientButton(title: "Devam Et (\(Int(saved) / 60) dk)", icon: "play.fill") { router.open([channel], 0) }
+        let vers = versions.of(channel)
+        if !vers.isEmpty {
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 8) {
+                    Text("Sürüm:").font(hk.f(13)).foregroundColor(hk.dim)
+                    ForEach(vers) { v in
+                        Chip(text: (v.ch.url == cur.url ? "✓ " : "") + v.label + (store.progress[v.ch.url] != nil ? " ◔" : ""), selected: v.ch.url == cur.url) { pick = v.ch }
+                    }
+                }
+            }
+        }
+        if let saved = store.progress[cur.url] {
+            GradientButton(title: "Devam Et (\(Int(saved) / 60) dk)", icon: "play.fill") { router.open([cur], 0) }
             Button {
-                store.clearProgress(channel.url)
-                router.open([channel], 0)
+                store.clearProgress(cur.url)
+                router.open([cur], 0)
             } label: {
                 Text("Baştan Başla").font(hk.f(15, .bold)).foregroundColor(.white).frame(maxWidth: .infinity).frame(height: 46)
                     .background(RoundedRectangle(cornerRadius: 16).fill(hk.card))
             }
         } else {
-            GradientButton(title: "İzle", icon: "play.fill") { router.open([channel], 0) }
+            GradientButton(title: "İzle", icon: "play.fill") { router.open([cur], 0) }
         }
     }
 

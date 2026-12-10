@@ -44,6 +44,9 @@ final class PlayerModel: NSObject, ObservableObject {
     private var frozenSince: Date?
     private var lastSeek = Date.distantPast
     private var resumedURL: String?
+    /// 2.9 Sessize alınca otomatik altyazı.
+    private var lastMuted = false
+    private var subsByMute = false
     /// Called when a film/episode reaches its end (auto next episode).
     var onEnded: (() -> Void)?
     /// Called when the sleep timer runs out.
@@ -105,6 +108,8 @@ final class PlayerModel: NSObject, ObservableObject {
         subtitleOptions = []
         audioGroup = nil
         subGroup = nil
+        subsByMute = false
+        lastMuted = false
         guard let asset = PlayerModel.asset(for: c) else { error = "Geçersiz yayın adresi"; return }
         let item = AVPlayerItem(asset: asset)
         // 0 = AVPlayer decides; a fixed 4 s forward buffer made weak connections stutter.
@@ -218,6 +223,7 @@ final class PlayerModel: NSObject, ObservableObject {
         }
         saveTick += 1
         if saveTick % 20 == 0 { save() }
+        muteSubs()
         if playing { playingTicks += 1; if playingTicks > 40 { retries = 0 } } else { playingTicks = 0 }
         if let s = sleepAt, Date() >= s {
             sleepAt = nil
@@ -298,6 +304,26 @@ final class PlayerModel: NSObject, ObservableObject {
     }
 
     // MARK: audio / subtitles
+
+    private func muteSubs() {
+        let muted = player.isMuted || AVAudioSession.sharedInstance().outputVolume <= 0.001
+        guard muted != lastMuted else { return }
+        lastMuted = muted
+        guard let item = player.currentItem, let g = subGroup, current?.kind != .radio else { return }
+        if muted {
+            guard UserDefaults.standard.object(forKey: "muteSubs") as? Bool ?? true,
+                  item.currentMediaSelection.selectedMediaOption(in: g) == nil, !subtitleOptions.isEmpty else { return }
+            let tr = subtitleOptions.first { ($0.extendedLanguageTag ?? $0.locale?.identifier ?? "").lowercased().hasPrefix("tr") }
+            item.select(tr ?? subtitleOptions[0], in: g)
+            subsByMute = true
+            notice = "Ses kapalı: altyazı açıldı"
+            objectWillChange.send()
+        } else if subsByMute {
+            subsByMute = false
+            item.select(nil, in: g)
+            objectWillChange.send()
+        }
+    }
 
     private func loadOptions(_ asset: AVURLAsset) async {
         let a = (try? await asset.loadMediaSelectionGroup(for: .audible)) ?? nil

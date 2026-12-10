@@ -192,6 +192,10 @@ struct AppearanceSettingsView: View {
     @AppStorage("introSound") private var introSound = true
     @AppStorage("imdbRatings") private var imdbRatings = true
     @AppStorage("titleSize") private var titleSize = 0
+    @AppStorage("livePreview") private var livePreview = true
+    @AppStorage("mergeVersions") private var mergeVersions = true
+    @AppStorage("ageLabels") private var ageLabels = true
+    @AppStorage("muteSubs") private var muteSubs = true
 
     var body: some View {
         List {
@@ -223,6 +227,13 @@ struct AppearanceSettingsView: View {
             }
             Section(footer: Text("Film ve dizi afişlerinde IMDb puanını gösterir (internetten bulunur, cihazda saklanır).")) {
                 Toggle("IMDb puanları", isOn: $imdbRatings)
+            }
+            Section(header: Text("Yenilikler"), footer: Text("Yaş etiketleri Wikidata'dan (IMDb kimliğiyle) gelir; içerik uyarıları filmin türüne göredir.")) {
+                NavigationLink { HomeSectionsEditor() } label: { Text("Ana sayfa bölümleri") }
+                Toggle("Canlı TV önizleme", isOn: $livePreview)
+                Toggle("Film sürümlerini tek afişte topla", isOn: $mergeVersions)
+                Toggle("Yaş etiketleri ve içerik uyarıları", isOn: $ageLabels)
+                Toggle("Sessize alınca altyazıyı aç", isOn: $muteSubs)
             }
         }
         .scrollContentBackground(.hidden)

@@ -6,6 +6,9 @@ struct HomeView: View {
     @Environment(\.hk) private var hk
     @State private var discover = false
     @State private var query = ""
+    @AppStorage("homeOrder") private var homeOrder = ""
+    @AppStorage("homeHidden") private var homeHidden = ""
+    @ObservedObject private var versions = Versions.shared
 
     var body: some View {
         ScrollView {
@@ -21,23 +24,16 @@ struct HomeView: View {
                     SearchResults(query: query)
                 } else {
                     // v1.9 premium Giriş: vitrin, devam et, popüler ligler canlı, popüler filmler/diziler, katalog.
-                    let popMovies = store.popular(store.movies)
+                    let popMovies = versions.merge(store.popular(store.movies))
                     let popSeries = store.popular(store.seriesCards)
                     let featured = featuredPool(popMovies, popSeries)
+                    let hidden = HomeSections.hidden(homeHidden)
+                    if !hidden.contains("clock") && HomeSections.order(homeOrder).first == "clock" { HeaderClock() }
                     if featured.isEmpty { hero } else { FeaturedCarousel(items: featured) }
-                    if !store.continueWatching.isEmpty {
-                        PosterRow(title: "İzlemeye Devam Et", items: store.continueWatching, showProgress: true, deletable: true)
+                    // 2.9: bölümler kullanıcının seçtiği sırayla (Ayarlar › Ana sayfa bölümleri).
+                    ForEach(HomeSections.order(homeOrder).filter { !hidden.contains($0) }, id: \.self) { id in
+                        section(id, popMovies: popMovies, popSeries: popSeries, first: HomeSections.order(homeOrder).first == id)
                     }
-                    LiveSportsSection()
-                    if !popMovies.isEmpty { PosterRow(title: "🔥 Popüler Filmler", items: popMovies, ranked: true) }
-                    if !popSeries.isEmpty { PosterRow(title: "🔥 Popüler Diziler", items: popSeries, ranked: true) }
-                    CatalogHomeRow()
-                    if !store.recentlyAdded.isEmpty { PosterRow(title: "Yeni Eklenenler", items: store.recentlyAdded) }
-                    if !store.favoriteChannels.isEmpty {
-                        ChannelRow(title: "Favoriler", items: store.favoriteChannels)
-                    }
-                    discoverCard
-                    stats
                 }
             }
             .padding(.vertical, 12)
@@ -58,6 +54,27 @@ struct HomeView: View {
             }
         }
         .sheet(isPresented: $discover) { DiscoverView() }
+    }
+
+    @ViewBuilder
+    private func section(_ id: String, popMovies: [Channel], popSeries: [Channel], first: Bool) -> some View {
+        switch id {
+        case "clock": if !first { HeaderClock() }
+        case "continue":
+            if !store.continueWatching.isEmpty {
+                PosterRow(title: "İzlemeye Devam Et", items: store.continueWatching, showProgress: true, deletable: true)
+            }
+        case "platforms": PlatformRow()
+        case "live_sport": LiveSportsSection()
+        case "pop_movies": if !popMovies.isEmpty { PosterRow(title: "🔥 Popüler Filmler", items: popMovies, ranked: true) }
+        case "pop_series": if !popSeries.isEmpty { PosterRow(title: "🔥 Popüler Diziler", items: popSeries, ranked: true) }
+        case "catalog": CatalogHomeRow()
+        case "recent": if !store.recentlyAdded.isEmpty { PosterRow(title: "Yeni Eklenenler", items: versions.merge(store.recentlyAdded)) }
+        case "favorites": if !store.favoriteChannels.isEmpty { ChannelRow(title: "Favoriler", items: store.favoriteChannels) }
+        case "discover": discoverCard
+        case "stats": stats
+        default: EmptyView()
+        }
     }
 
     private func featuredPool(_ m: [Channel], _ s: [Channel]) -> [Channel] {
@@ -252,6 +269,8 @@ struct PosterCard: View {
     @AppStorage("imdbRatings") private var imdbOn = true
     /// 2.5: IMDb puanı (cached, else looked up 4 at a time; cancelled when the card scrolls away).
     @State private var imdb: Double = 0
+    @State private var age = ""
+    @ObservedObject private var versions = Versions.shared
 
     private var imdbEligible: Bool { imdbOn && (channel.kind == .movie || channel.isSeriesCard) }
 
@@ -261,18 +280,31 @@ struct PosterCard: View {
                 RemoteImage(url: channel.logo, placeholder: channel.kind == .series ? "play.rectangle" : "film")
                     .aspectRatio(2 / 3, contentMode: .fit)
                     .clipShape(RoundedRectangle(cornerRadius: 14))
-                if imdb > 0 {
-                    ImdbBadge(rating: imdb).padding(6)
-                } else if channel.rating > 0 {
-                    Text(String(format: "★ %.1f", channel.rating)).font(hk.f(11, .bold)).foregroundColor(.black)
-                        .padding(.horizontal, 6).padding(.vertical, 3)
-                        .background(Capsule().fill(hk.gold)).padding(6)
+                // 2.9: IMDb ve TMDB alt alta, sağ üstte.
+                VStack(alignment: .trailing, spacing: 4) {
+                    if imdb > 0 { ImdbBadge(rating: imdb) }
+                    if channel.rating > 0 && channel.isVod { TmdbBadge(rating: channel.rating) }
+                }
+                .padding(6)
+            }
+            .overlay(alignment: .bottomTrailing) {
+                if !age.isEmpty { AgeBadge(label: age).padding(6) }
+            }
+            .overlay(alignment: .bottomLeading) {
+                let vb = versions.badge(channel)
+                if !vb.isEmpty {
+                    Text(vb).font(.system(size: 9, weight: .heavy)).foregroundColor(Color(hex: 0x7FD8FF)).lineLimit(1)
+                        .padding(.horizontal, 5).padding(.vertical, 3)
+                        .background(RoundedRectangle(cornerRadius: 6).fill(Color(hex: 0x061224).opacity(0.85)))
+                        .padding(6).padding(.trailing, 40)
                 }
             }
             .task(id: channel.url + (imdbOn ? "1" : "0")) {
                 imdb = 0
+                age = ""
                 guard imdbEligible else { return }
                 imdb = await Imdb.rating(channel.name, series: channel.kind == .series)
+                if channel.kind == .movie && !Task.isCancelled { age = await AgeRating.label(forName: channel.name) }
             }
             .overlay(alignment: .bottom) {
                 if let progress, progress > 0 {
