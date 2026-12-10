@@ -1,7 +1,7 @@
 {
-    "versionCode":  48,
-    "versionName":  "8.0.0",
-    "apk":  "HKHAANNS-v8.0.0.apk",
-    "sha256":  "91f0460dc2503d8362fb9be12785638640f3e77b3a2024b60555821827c5cc89",
-    "notes":  "v8.0.0 Premium arayüz: yaylanan odak animasyonu ve ışık efekti, rafların sırayla kayarak gelmesi, vitrin yazılarının süzülerek değişmesi, yumuşak sayfa geçişleri. Sekme sırası: Giriş, Canlı TV, Filmler, Diziler, Radyo. Müzik bölümü kaldırıldı."
+    "versionCode":  49,
+    "versionName":  "9.0.0",
+    "apk":  "HKHAANNS-v9.0.0.apk",
+    "sha256":  "505281bc61fd0abc4c0ae97d3f90b297a4f501bedfeb5a56d3237858bc7659cc",
+    "notes":  "v9.0.0 Ultra premium yeni görünüm: Obsidyen sinema teması (derin siyah + şampanya altını), ana sayfada kenardan kenara sinema vitrini ve üstünde süzülen bar, TV/TV box\u0027ta solda açılır ikon menüsü, telefonda yüzen cam alt bar ve yeni simgeler, afişlerde beyaz odak çerçevesi. TV Rehberi bölümü kaldırıldı."
 }
