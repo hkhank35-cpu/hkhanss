@@ -299,7 +299,9 @@
   'use strict';
   const $ = id => document.getElementById(id);
   const LS = 'gk_panel';
-  let st = JSON.parse(localStorage.getItem(LS) || '{}');
+  // Yerel mod: panel/sunucu.js ile http://localhost açılınca token gerekmez, git ile yayınlar.
+  const LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  let st = LOCAL ? { repo: 'hkhank35-cpu/hkhanss', token: 'yerel' } : JSON.parse(localStorage.getItem(LS) || '{}');
   let cfg = null, orig = null, sha = null, page = 'overview', editIdx = -1;
   let latest = null, runs = null, commits = null;
 
@@ -380,8 +382,8 @@
 
   /* ---------- GitHub ---------- */
   async function gh(path, opts = {}) {
-    const r = await fetch('https://api.github.com' + path, Object.assign({}, opts, {
-      headers: Object.assign({ Accept: 'application/vnd.github+json', Authorization: 'Bearer ' + st.token, 'X-GitHub-Api-Version': '2022-11-28' }, opts.headers || {}),
+    const r = await fetch((LOCAL ? '/gh' : 'https://api.github.com') + path, Object.assign({}, opts, {
+      headers: Object.assign({ Accept: 'application/vnd.github+json' }, LOCAL ? {} : { Authorization: 'Bearer ' + st.token }, { 'X-GitHub-Api-Version': '2022-11-28' }, opts.headers || {}),
       cache: 'no-store',
     }));
     if (r.status === 204) return null;
