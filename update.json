@@ -1,7 +1,7 @@
 {
-    "versionCode":  46,
-    "versionName":  "7.28.0",
-    "apk":  "HKHAANNS-v7.28.0.apk",
-    "sha256":  "82032232eae65eb50247c37c766394d9f3335f378b832e64dc6d87e27670f395",
-    "notes":  "TV kutularında açılışta donma giderildi: büyük listelerde ana sayfa takılmaz, zayıf kutularda listeler belleği taşırmadan sırayla iner. Güncelleme artık listeleri beklemeden sunulur."
+    "versionCode":  47,
+    "versionName":  "7.29.0",
+    "apk":  "HKHAANNS-v7.29.0.apk",
+    "sha256":  "b0e6f99149add07e8380cb2fb859bc67032bd0c0990ad88e2a022de25532129f",
+    "notes":  "Listeler çok daha hızlı güncellenir (TV kutularında da), güncellemede ekran kilitlenmez; Popüler vitrini yarım kalmaz; sekmeler OK ile açılır; BluTV ve Paramount+ logoları."
 }
