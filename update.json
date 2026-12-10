@@ -1,7 +1,7 @@
 {
-    "versionCode":  42,
-    "versionName":  "7.24.0",
-    "apk":  "HKHAANNS-v7.24.0.apk",
-    "sha256":  "43a424c747fadb846837953967f825f7c875ae0a5b9c197b8efb88d4086b2892",
-    "notes":  "Yaş etiketleri ve içerik uyarıları, film sürümleri tek afişte (Dublaj/Altyazı/4K), tvOS tarzı platformlar, IMDb+TMDB rozetleri, ana sayfada saat-tarih-gün, Canlı TV önizlemesi, ana sayfa bölümlerini gizle/sırala, sessize alınca altyazı"
+    "versionCode":  43,
+    "versionName":  "7.25.0",
+    "apk":  "HKHAANNS-v7.25.0.apk",
+    "sha256":  "0642e723f785395c90be24f63ea92fd1dd49f8cf95a20a45eb39eb4773b333f4",
+    "notes":  "Netflix tarzı önizleme: Popüler satırlarında seçili film/dizi arka planda oynar; film ve dizi sayfası açılınca içerik arkada oynar. Telefonda yeni premium film sayfası (üstte video, büyük Oynat düğmesi, Listem/Favori/İzlendi/Paylaş)."
 }
