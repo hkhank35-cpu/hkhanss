@@ -1,7 +1,7 @@
 {
-    "versionCode":  50,
-    "versionName":  "9.1.0",
-    "apk":  "HKHAANNS-v9.1.0.apk",
-    "sha256":  "deb800a5656c9f69c3e689caf1385e28a8f220f72a787e4554deaac31d2c7a82",
-    "notes":  "v9.1: TV kutusunda arama yazarken takılma giderildi; Bugün ne izlesem\u0027de IMDb puanı; Netflix tarzı ileri/geri sarma; premium oynatıcı başlığı ve kalite rozetleri (4K/HDR/Dolby/DTS); AC3, E-AC3, DTS, TrueHD ses çözücü; RTSP, RTMP, Smooth Streaming desteği; 4K çözülemezse 1080p\u0027ye otomatik geçiş; daha hızlı açılış"
+    "versionCode":  51,
+    "versionName":  "9.2.0",
+    "apk":  "HKHAANNS-v9.2.0.apk",
+    "sha256":  "8dd33831e17654f461a3cc48e15f6ece25885bd74d5a0eb0bc86b9f804dc155a",
+    "notes":  "v9.2.0: Daha hızlı açılış (listeler ve vitrin arka planı TV kutularında çok daha çabuk), akıllı Jeneriği Atla (diziye göre öğrenir), Kimler izliyor? profil ekranı, TV için Sinema Modu ekran koruyucu, ana sayfa çökme düzeltmesi."
 }
