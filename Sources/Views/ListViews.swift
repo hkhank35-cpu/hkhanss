@@ -169,6 +169,7 @@ struct DetailView: View {
     @State private var imdb: CatalogItem?
     @State private var pick: Channel?
     @State private var age = ""
+    @State private var freshEps: Set<String> = []
     @ObservedObject private var versions = Versions.shared
 
     private var isSeries: Bool { channel.isSeriesCard }
@@ -315,6 +316,10 @@ struct DetailView: View {
         HStack(spacing: 12) {
             Text("\(e.episode)").font(hk.f(18, .bold)).foregroundColor(hk.accent).frame(width: 34)
             VStack(alignment: .leading, spacing: 3) {
+                if freshEps.contains(e.url) {
+                    Text("YENİ").font(.system(size: 10, weight: .heavy)).foregroundColor(.white)
+                        .padding(.horizontal, 6).padding(.vertical, 2).background(RoundedRectangle(cornerRadius: 3).fill(Color(hex: 0xE50914)))
+                }
                 Text(e.name).font(hk.f(14, .bold)).foregroundColor(.white).lineLimit(2)
                 if !e.plot.isEmpty { Text(e.plot).font(hk.f(12)).foregroundColor(hk.dim).lineLimit(2) }
             }
@@ -332,6 +337,10 @@ struct DetailView: View {
         do {
             episodes = try await store.episodes(of: channel)
             season = episodes.first?.season ?? 1
+            // 2.13 YENİ BÖLÜM: mark what is new since last time, then count everything as seen.
+            freshEps = NewEpisodes.shared.fresh(channel, episodes)
+            NewEpisodes.shared.opened(channel, episodes, store: store)
+            if let f = episodes.first(where: { freshEps.contains($0.url) }) { season = f.season }
         } catch {
             self.error = error.localizedDescription
         }

@@ -402,8 +402,9 @@ struct AgeBadge: View {
 
 enum HomeSections {
     static let defaults: [(String, String)] = [
-        ("clock", "Saat ve tarih"), ("continue", "İzlemeye devam et"), ("platforms", "Platformlar"), ("live_sport", "Canlı maçlar"),
-        ("pop_movies", "Popüler Filmler"), ("pop_series", "Popüler Diziler"), ("catalog", "Canlı TV Kataloğu"),
+        ("clock", "Saat ve tarih"), ("continue", "İzlemeye devam et"), ("new_episodes", "Yeni bölümler"), ("top10_movies", "Bugün İlk 10 · Filmler"),
+        ("platforms", "Platformlar"), ("live_sport", "Canlı maçlar"),
+        ("pop_movies", "Popüler Filmler"), ("top10_series", "Bugün İlk 10 · Diziler"), ("pop_series", "Popüler Diziler"), ("catalog", "Canlı TV Kataloğu"),
         ("recent", "Yeni eklenenler"), ("favorites", "Favoriler"), ("discover", "Bugün ne izlesem?"), ("stats", "Sayılar"),
     ]
     static func title(_ id: String) -> String { defaults.first { $0.0 == id }?.1 ?? id }

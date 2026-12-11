@@ -9,6 +9,8 @@ struct HomeView: View {
     @AppStorage("homeOrder") private var homeOrder = ""
     @AppStorage("homeHidden") private var homeHidden = ""
     @ObservedObject private var versions = Versions.shared
+    @ObservedObject private var top10 = Top10.shared
+    @ObservedObject private var newEps = NewEpisodes.shared
 
     var body: some View {
         ScrollView {
@@ -54,6 +56,11 @@ struct HomeView: View {
             }
         }
         .sheet(isPresented: $discover) { DiscoverView() }
+        // 2.13: "Bugün İlk 10" chart and new episodes, refreshed when the lists change.
+        .task(id: store.channels.count) {
+            await top10.refresh(store)
+            await newEps.refresh(store)
+        }
     }
 
     @ViewBuilder
@@ -64,6 +71,11 @@ struct HomeView: View {
             if !store.continueWatching.isEmpty {
                 PosterRow(title: "İzlemeye Devam Et", items: store.continueWatching, showProgress: true, deletable: true)
             }
+        case "new_episodes":
+            let cards = newEps.cards(store)
+            if !cards.isEmpty { PosterRow(title: "🆕 Yeni bölümler", items: cards) }
+        case "top10_movies": if !top10.movies.isEmpty { Top10Row(title: "🔟 Bugün İlk 10 · Filmler", items: top10.movies) }
+        case "top10_series": if !top10.series.isEmpty { Top10Row(title: "🔟 Bugün İlk 10 · Diziler", items: top10.series) }
         case "platforms": PlatformRow()
         case "live_sport": LiveSportsSection()
         case "pop_movies": if !popMovies.isEmpty { PosterRow(title: "🔥 Popüler Filmler", items: popMovies, ranked: true) }
@@ -197,6 +209,7 @@ struct PosterRow: View {
                                 }
                         }
                         .buttonStyle(.plain)
+                        .simultaneousGesture(TapGesture().onEnded { Haptics.tap() })
                         .overlay(alignment: .topTrailing) {
                             if deletable {
                                 Button { withAnimation { store.forget(c.url) } } label: {
@@ -271,6 +284,7 @@ struct PosterCard: View {
     @State private var imdb: Double = 0
     @State private var age = ""
     @ObservedObject private var versions = Versions.shared
+    @ObservedObject private var newEps = NewEpisodes.shared
 
     private var imdbEligible: Bool { imdbOn && (channel.kind == .movie || channel.isSeriesCard) }
 
@@ -280,6 +294,9 @@ struct PosterCard: View {
                 RemoteImage(url: channel.logo, placeholder: channel.kind == .series ? "play.rectangle" : "film")
                     .aspectRatio(2 / 3, contentMode: .fit)
                     .clipShape(RoundedRectangle(cornerRadius: 14))
+                    .overlay(alignment: .bottom) {
+                        if newEps.has(channel) { NewEpisodeBadge().padding(.bottom, 10) }
+                    }
                 // 2.9: IMDb ve TMDB alt alta, sağ üstte.
                 VStack(alignment: .trailing, spacing: 4) {
                     if imdb > 0 { ImdbBadge(rating: imdb) }

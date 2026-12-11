@@ -196,6 +196,7 @@ struct AppearanceSettingsView: View {
     @AppStorage("mergeVersions") private var mergeVersions = true
     @AppStorage("ageLabels") private var ageLabels = true
     @AppStorage("muteSubs") private var muteSubs = true
+    @AppStorage("haptics") private var haptics = true
 
     var body: some View {
         List {
@@ -234,6 +235,7 @@ struct AppearanceSettingsView: View {
                 Toggle("Film sürümlerini tek afişte topla", isOn: $mergeVersions)
                 Toggle("Yaş etiketleri ve içerik uyarıları", isOn: $ageLabels)
                 Toggle("Sessize alınca altyazıyı aç", isOn: $muteSubs)
+                Toggle("Dokunsal geri bildirim", isOn: $haptics)
             }
         }
         .scrollContentBackground(.hidden)
