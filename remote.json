@@ -1,15 +1,7 @@
 {
   "version": 1,
-  "updated": "2026-12-10T21:53:13Z",
-  "announcements": [
-    {
-      "id": "amxi3fkd7",
-      "title": "İYİ GECELER KURT AİLESİ",
-      "text": "ALLAH TÜRLKÜ KORUSUN",
-      "level": "info",
-      "from": "2026-12-11T00:52"
-    }
-  ],
+  "updated": "2026-12-11T13:38:46Z",
+  "announcements": [],
   "minVersion": {
     "android": 0,
     "desktop": "0.0.0",
