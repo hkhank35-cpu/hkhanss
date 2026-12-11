@@ -1,7 +1,7 @@
 {
-    "versionCode":  51,
-    "versionName":  "9.2.0",
-    "apk":  "HKHAANNS-v9.2.0.apk",
-    "sha256":  "8dd33831e17654f461a3cc48e15f6ece25885bd74d5a0eb0bc86b9f804dc155a",
-    "notes":  "v9.2.0: Daha hızlı açılış (listeler ve vitrin arka planı TV kutularında çok daha çabuk), akıllı Jeneriği Atla (diziye göre öğrenir), Kimler izliyor? profil ekranı, TV için Sinema Modu ekran koruyucu, ana sayfa çökme düzeltmesi."
+    "versionCode":  52,
+    "versionName":  "9.3.0",
+    "apk":  "HKHAANNS-v9.3.0.apk",
+    "sha256":  "2383a8c751010342b63e6f19ebdbf1810b16383326149fafa31ef88f73774139",
+    "notes":  "Bugün İlk 10 rafları, Popüler\u0027de altın premium numaralar, YENİ BÖLÜM etiketi ve Yeni bölümler rafı, Yayın Akışı ızgarası, telefonla QR kumanda, 4 Ekran, poster renginde arka plan, posterden büyüyen detay geçişi, TV gezinme sesleri ve titreşim, akıllı otomatik Türkçe altyazı, çökme düzeltmesi."
 }
