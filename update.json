@@ -1,7 +1,7 @@
 {
-    "versionCode":  52,
-    "versionName":  "9.3.0",
-    "apk":  "HKHAANNS-v9.3.0.apk",
-    "sha256":  "2383a8c751010342b63e6f19ebdbf1810b16383326149fafa31ef88f73774139",
-    "notes":  "Bugün İlk 10 rafları, Popüler\u0027de altın premium numaralar, YENİ BÖLÜM etiketi ve Yeni bölümler rafı, Yayın Akışı ızgarası, telefonla QR kumanda, 4 Ekran, poster renginde arka plan, posterden büyüyen detay geçişi, TV gezinme sesleri ve titreşim, akıllı otomatik Türkçe altyazı, çökme düzeltmesi."
+    "versionCode":  53,
+    "versionName":  "9.4.0",
+    "apk":  "HKHAANNS-v9.4.0.apk",
+    "sha256":  "1628cd2bbb5e5f934b8bead0932b215fad0701e83771d7fa66bc33c398c1a325",
+    "notes":  "Netflix tarzı yeni oynatıcı: hız, görüntü (Sığdır, Doldur, Tam ekran), ses ve altyazı, bölümler tek satırda; basılı tutunca hızlanan ileri / geri sarma (16x\u0027e kadar). Yedek kanala otomatik geçiş. HD, FHD, 4K ve yedek kanallar tek kartta, kalite oynatıcıdan seçilir. Film ve bölümleri indirip internetsiz izleme. Ses gecikmesi ayarı. Televizyonda yarım kalan filmi telefonda sürdürme. Film ve dizi konuları, türler ve ülkeler Türkçe. Dev boyutlu altyazıların filmi takması düzeltildi."
 }
