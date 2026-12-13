@@ -1,0 +1,50 @@
+# Tribüncep: imzasız .ipa derler, simülatörde açıp ekran görüntüsü alır, APK ile birlikte sürüm olarak yayınlar.
+name: Tribüncep
+on:
+  push:
+    branches: [tribuncep]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  derle:
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Xcode
+        run: sudo xcode-select -s /Applications/Xcode_16.4.app 2>/dev/null || true; xcodebuild -version
+      - name: Projeyi kur
+        run: npm ci --ignore-scripts && node scripts/ios.mjs
+      - name: Derle (imzasız)
+        run: |
+          set -o pipefail
+          cd ios/App
+          xcodebuild -workspace App.xcworkspace -scheme App -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath ../../dd CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build > ../../derleme.log 2>&1 || { grep -E "error:" -A3 ../../derleme.log | head -60; exit 1; }
+      - name: ipa
+        run: |
+          mkdir -p Payload && cp -R dd/Build/Products/Release-iphoneos/App.app Payload/
+          VER=$(node -p "require('./package.json').version")
+          zip -qry "yayin/Tribuncep-$VER.ipa" Payload && ls -la yayin
+      - name: Simülatörde aç
+        continue-on-error: true
+        timeout-minutes: 15
+        run: |
+          cd ios/App
+          xcodebuild -workspace App.xcworkspace -scheme App -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath ../../ds CODE_SIGNING_ALLOWED=NO build > ../../sim.log 2>&1 || { grep -E "error:" -A3 ../../sim.log | head -40; exit 1; }
+          ID=$(xcrun simctl list devices available | grep -E "iPhone 16 \(" | head -1 | grep -oE "[0-9A-F-]{36}")
+          xcrun simctl boot "$ID"; xcrun simctl bootstatus "$ID" -b
+          xcrun simctl install "$ID" ../../ds/Build/Products/Debug-iphonesimulator/App.app
+          xcrun simctl launch "$ID" com.tribuncep.app; sleep 45
+          xcrun simctl io "$ID" screenshot ../../yayin/iphone-ekran.png
+      - name: Yayınla
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VER=$(node -p "require('./package.json').version")
+          TAG="tribuncep-v${VER}"
+          gh release delete "$TAG" --yes --cleanup-tag 2>/dev/null || true
+          gh release create "$TAG" $(ls yayin/*.apk yayin/*.ipa yayin/*.png 2>/dev/null) --target "$GITHUB_SHA" --prerelease --title "Tribüncep ${VER}" --notes-file yayin/NOTLAR.md

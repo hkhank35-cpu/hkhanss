@@ -1,0 +1,4 @@
+// Ekran görüntülerini tek levhada toplar: node test/levha.mjs <klasör> <çıktı.png> [başla] [adet]
+import pp from 'puppeteer-core'; import fs from 'node:fs'; import path from 'node:path';
+const [, , d, o, b = 0, a = 8] = process.argv, f = fs.readdirSync(d).filter(x => x.endsWith('.png')).sort().slice(+b, +b + +a), br = await pp.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true }), p = await br.newPage(); await p.setViewport({ width: 1640, height: 900 });
+await p.setContent(`<body style="margin:0;background:#888;display:grid;grid-template-columns:repeat(4,400px);gap:10px;font:14px sans-serif">${f.map(x => `<div>${x}<img style="width:400px;display:block" src="data:image/png;base64,${fs.readFileSync(path.join(d, x), 'base64')}"></div>`).join('')}`); await p.screenshot({ path: o, fullPage: true }); await br.close();

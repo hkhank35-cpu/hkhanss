@@ -1,0 +1,9 @@
+{
+  "appId": "com.tribuncep.app",
+  "appName": "Tribüncep",
+  "webDir": "www",
+  "server": { "androidScheme": "https", "hostname": "tribuncep.app" },
+  "android": { "backgroundColor": "#07211b", "webContentsDebuggingEnabled": false },
+  "ios": { "backgroundColor": "#07211b", "contentInset": "never" },
+  "plugins": { "LocalNotifications": { "iconColor": "#E2BE7A" } }
+}

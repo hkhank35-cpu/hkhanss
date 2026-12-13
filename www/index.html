@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="tr" data-tema="koyu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07211b">
+<title>Tribüncep</title>
+<script>try{const t=JSON.parse(localStorage['tribuncep']||'{}').tema;document.documentElement.dataset.tema=t==='acik'||(t==='sistem'&&matchMedia('(prefers-color-scheme:light)').matches)?'acik':'koyu'}catch{}</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="ust"></header>
+  <main id="ana" tabindex="-1"></main>
+  <nav id="alt" aria-label="Ana menü"></nav>
+</div>
+<div id="sayfalar"></div>
+<div id="perde" hidden></div>
+<div id="tost" role="status" aria-live="polite"></div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

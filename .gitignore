@@ -1,0 +1,9 @@
+node_modules/
+android/
+ios/
+*.apk
+*.ipa
+!yayin/*.apk
+test/.*.mjs
+*.log
+ekran/
