@@ -1,7 +1,7 @@
 {
-    "versionCode":  54,
-    "versionName":  "9.5.0",
-    "apk":  "HKHAANNS-v9.5.0.apk",
-    "sha256":  "19584fa08bf19672c9ff920dfb18c60988bf1e2461b8f3c2eb9802415a9f3a7b",
-    "notes":  "Her format açılıyor: kutunun çözemediği yayınlar artık kendiliğinden yazılım çözücüsüne, o da yetmezse uygulamanın içindeki VLC motoruna geçiyor (MPEG-2, VC-1/WMV, XviD, VOB, OGV, DTS, TrueHD ve daha fazlası). Görüntü ya da ses çözücüsü bozulunca \u0027Yayın açılamadı\u0027 yerine yayın devam ediyor. Ayarlar \u003e Donanım hızlandırma\u0027ya \u0027VLC motoru (her format)\u0027 eklendi. Kapalı kanallarda bekleme süresi kısaldı."
+    "versionCode":  55,
+    "versionName":  "9.6.0",
+    "apk":  "HKHAANNS-v9.6.0.apk",
+    "sha256":  "bc7c9ea38c33fa7e96ad3b25bbfc809f9eacaaff4814042c1c9da8f8b689bec7",
+    "notes":  "4K icin yeni altyapi: yayin kutunun bellegine yazilmadan dogrudan oynar, tampon surekli dolu tutulur. Akilli 4K: kare duserse kutuna uygun oynatma yolunu kendisi bulur. Duzensiz sunucularda art arda donma yerine tek kisa bekleme. Bulut esitleme: baska cihazda kaldigin dakika ve bolum, o cihaz kapali olsa bile burada acilir (PC surumu 3.5.0 gerekir). Oynatici ve ses cozucu yenilendi."
 }
