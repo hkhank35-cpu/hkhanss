@@ -1,7 +1,7 @@
 {
-    "versionCode":  55,
-    "versionName":  "9.6.0",
-    "apk":  "HKHAANNS-v9.6.0.apk",
-    "sha256":  "bc7c9ea38c33fa7e96ad3b25bbfc809f9eacaaff4814042c1c9da8f8b689bec7",
-    "notes":  "4K icin yeni altyapi: yayin kutunun bellegine yazilmadan dogrudan oynar, tampon surekli dolu tutulur. Akilli 4K: kare duserse kutuna uygun oynatma yolunu kendisi bulur. Duzensiz sunucularda art arda donma yerine tek kisa bekleme. Bulut esitleme: baska cihazda kaldigin dakika ve bolum, o cihaz kapali olsa bile burada acilir (PC surumu 3.5.0 gerekir). Oynatici ve ses cozucu yenilendi."
+    "versionCode":  56,
+    "versionName":  "9.6.1",
+    "apk":  "HKHAANNS-v9.6.1.apk",
+    "sha256":  "3eb40618e9c2fdbdafc86194f91d8af29cb1fe9465def8f98e6f45d14176cc59",
+    "notes":  "Ses devam ederken goruntu donarsa uygulama bunu fark eder ve goruntuyu kendisi geri getirir. 4K agir gelip HD\u0027ye inildiginde artik kendiliginden 4K\u0027ya geri donmez."
 }
