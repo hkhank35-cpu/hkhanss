@@ -1,23 +1,25 @@
-# Dua Vakti 3.0.0
+# Dua Vakti 3.2.0
 
 Namaz vakitleri, Kur'an, dualar, hareketli çizimlerle namaz ve abdest anlatımı. Üyelik ve reklam yoktur.
 
-**[Android uygulamasını indir (DuaVakti-3.0.0.apk)](https://github.com/hkhank35-cpu/hkhanss/raw/dua-vakti/DuaVakti-3.0.0.apk)**
+**[Android uygulamasını indir (DuaVakti-3.2.0.apk)](https://github.com/hkhank35-cpu/hkhanss/raw/dua-vakti/DuaVakti-3.2.0.apk)**
 
-İndirilen dosyaya dokun. Android sorarsa bu kaynaktan yüklemeye izin ver. Önceki sürüm kuruluysa üstüne kurulur.
-
-**2.0.0 kullananlar güncellemeli:** o sürümde ezan ve vakit bildirimleri ile ana ekran aracı çalışmıyordu, düzeltildi.
+İndirilen dosyaya dokun. Android sorarsa bu kaynaktan yüklemeye izin ver. Önceki sürüm kuruluysa üstüne kurulur, kayıtların korunur.
 
 ## Yenilikler
-- Zümrüt ve altın renkli yeni tema
-- Namaz sureleri ve namaz duaları: Arapçası, okunuşu, anlamı
-- Esmâ-i Hüsnâ, isme dokununca okunur
-- Günün ayeti ve günün duası sesli dinlenir
-- Vakitler için üç boy ana ekran aracı
-- Hatim takibi ile zekât ve fitre hesabı kaldırıldı
+- Yazı büyütme ve küçültme
+- Cuma, kandil, Ramazan ve bayramda değişen tema; ana ekran araçları da uyum sağlar
+- Ayet, dua ve tebrikleri resim olarak paylaşma
+- Sahur alarmı, iftar geri sayımı ve imsakiye
+- Kaza namazı ve orucu takibi
+- Ezber: ayeti tekrar dinle, kelimeleri gizle, aralıklarla hatırla
+- Gece modu: kısık ışık, uyku sureleri ve duaları
+- Yakındaki camiler: Türkiye listesi internetsiz çalışır, harita ve yol tarifi internet ister
 
-<img src="ekranlar/1-ana-sayfa.png" width="200"> <img src="ekranlar/2-koyu-tema.png" width="200"> <img src="ekranlar/3-esma.png" width="200"> <img src="ekranlar/4-ayetel-kursi.png" width="200"> <img src="ekranlar/5-araclar.png" width="260">
+Sahur alarmı ve iftar sayacı bir haftalık kurulur; Ramazan'da haftada en az bir kez uygulamayı aç.
 
-Ezan kaydı: emrahddd, Freesound 168652, CC0. Esmâ-i Hüsnâ kayıtları: Mohammed Abid Nafi, MIT. Kur'an metni: Tanzil.
+<img src="ekranlar/1-ana-sayfa.png" width="200"> <img src="ekranlar/6-ramazan.png" width="200"> <img src="ekranlar/7-bayram.png" width="200"> <img src="ekranlar/8-camiler.png" width="200"> <img src="ekranlar/9-kart.png" width="260"> <img src="ekranlar/2-koyu-tema.png" width="200"> <img src="ekranlar/3-esma.png" width="200"> <img src="ekranlar/4-ayetel-kursi.png" width="200"> <img src="ekranlar/5-araclar.png" width="260">
 
-SHA-256: `9c22ba5b8b11466ae882a0e4a931f8e5a898565f7279308f0de9f3e7e83a1c5f`
+Ezan kaydı: emrahddd, Freesound 168652, CC0. Esmâ-i Hüsnâ kayıtları: Mohammed Abid Nafi, MIT. Kur'an metni: Tanzil. Cami kayıtları ve harita: © [OpenStreetMap katkıcıları](https://www.openstreetmap.org/copyright), ODbL.
+
+SHA-256: `033da30f21de7224814a573e9d32a80afc9266a68e42506931ca1630a6baed0d`
