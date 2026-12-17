@@ -1,7 +1,14 @@
 {
   "version": 1,
-  "updated": "2026-12-11T13:38:46Z",
-  "announcements": [],
+  "updated": "2026-12-17T19:10:47Z",
+  "announcements": [
+    {
+      "id": "amxrxpp97",
+      "title": "İYİ GECELER KURT AİLESİ",
+      "text": "GÖKTÜRKSS IPTV PLAYER  HAYIRLI CUMALAR DİLER.",
+      "level": "info"
+    }
+  ],
   "minVersion": {
     "android": 0,
     "desktop": "0.0.0",
