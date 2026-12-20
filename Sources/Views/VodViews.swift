@@ -157,7 +157,7 @@ struct WatchlistView: View {
                 }
                 .pickerStyle(.segmented)
                 .padding(.horizontal, 16).padding(.vertical, 8)
-                LazyVGrid(columns: [GridItem(.adaptive(minimum: 108, maximum: 170), spacing: 12)], spacing: 16) {
+                LazyVGrid(columns: [GridItem(.adaptive(minimum: 108, maximum: 170), spacing: 12, alignment: .top)], spacing: 16) {
                     ForEach(list) { c in
                         NavigationLink { DetailView(channel: c) } label: { PosterCard(channel: c) }
                             .buttonStyle(.plain)

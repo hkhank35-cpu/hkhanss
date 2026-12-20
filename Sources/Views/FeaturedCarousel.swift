@@ -28,7 +28,8 @@ struct FeaturedCarousel: View {
 
     private func slide(_ c: Channel, rank: Int) -> some View {
         ZStack(alignment: .bottomLeading) {
-            RemoteImage(url: c.logo).frame(maxWidth: .infinity, maxHeight: .infinity).blur(radius: 18).opacity(0.55).clipped()
+            // An overlay: a filling picture must not make the slide taller than the card.
+            Color.clear.overlay { RemoteImage(url: c.logo).blur(radius: 18).opacity(0.55) }.clipped()
             LinearGradient(colors: [.black.opacity(0.85), .black.opacity(0.25)], startPoint: .bottom, endPoint: .top)
             HStack(alignment: .bottom, spacing: 14) {
                 RemoteImage(url: c.logo, placeholder: c.kind == .series ? "play.rectangle" : "film")

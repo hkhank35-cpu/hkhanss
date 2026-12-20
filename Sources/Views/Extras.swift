@@ -149,7 +149,7 @@ struct PlatformView: View {
                 }
                 .pickerStyle(.segmented)
                 .padding(.horizontal, 16)
-                LazyVGrid(columns: [GridItem(.adaptive(minimum: 108, maximum: 170), spacing: 12)], spacing: 16) {
+                LazyVGrid(columns: [GridItem(.adaptive(minimum: 108, maximum: 170), spacing: 12, alignment: .top)], spacing: 16) {
                     ForEach(list) { ch in
                         NavigationLink { DetailView(channel: ch) } label: { PosterCard(channel: ch) }.buttonStyle(.plain)
                             .contextMenu { WatchMenuButton(channel: ch) }

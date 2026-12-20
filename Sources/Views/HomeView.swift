@@ -224,7 +224,7 @@ struct PosterRow: View {
                         }
                         .buttonStyle(.plain)
                         .simultaneousGesture(TapGesture().onEnded { Haptics.tap() })
-                        .overlay(alignment: .topTrailing) {
+                        .overlay(alignment: .topLeading) {
                             if deletable {
                                 Button { withAnimation { store.forget(c.url) } } label: {
                                     Image(systemName: "trash.fill").font(.system(size: 13, weight: .bold)).foregroundColor(.white)

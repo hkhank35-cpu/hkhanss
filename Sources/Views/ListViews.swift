@@ -127,7 +127,7 @@ struct PosterGridView: View {
             } else if model.loaded && model.items.isEmpty {
                 Text("Bu seçimle sonuç yok").font(hk.f(15)).foregroundColor(hk.dim).padding(.top, 80)
             }
-            LazyVGrid(columns: [GridItem(.adaptive(minimum: 108, maximum: 170), spacing: 12)], spacing: 16) {
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 108, maximum: 170), spacing: 12, alignment: .top)], spacing: 16) {
                 ForEach(model.items) { c in
                     NavigationLink { DetailView(channel: c) } label: { PosterCard(channel: c) }
                         .buttonStyle(.plain)

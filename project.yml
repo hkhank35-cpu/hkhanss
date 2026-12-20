@@ -14,6 +14,8 @@ targets:
     info:
       path: Support/Info.plist
       properties:
+        CFBundleDevelopmentRegion: tr
+        CFBundleLocalizations: [tr]
         CFBundleDisplayName: "GÖKTÜRKSS IPTV PLAYER"
         CFBundleShortVersionString: "$(MARKETING_VERSION)"
         CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"

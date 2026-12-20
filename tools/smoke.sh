@@ -6,7 +6,8 @@ DEV=$(xcrun simctl list devices available -j | python3 -c "
 import json,sys
 d=json.load(sys.stdin)['devices']
 l=[x['udid'] for k in sorted(d) if 'iOS' in k for x in d[k] if x['name'].startswith('iPhone')]
-print(l[-1])")
+big=[x['udid'] for k in sorted(d) if 'iOS' in k for x in d[k] if 'Pro Max' in x['name']]
+print((big or l)[-1])")
 xcrun simctl boot "$DEV"; xcrun simctl bootstatus "$DEV" > /dev/null
 xcrun simctl install "$DEV" "$APP" || exit 1
 DATA="$(xcrun simctl get_app_container "$DEV" $ID data)/Library/Application Support/HKHAANNS"
@@ -26,7 +27,9 @@ shot 01-eski-kayit 12 -hkTab 0
 xcrun simctl terminate "$DEV" $ID
 python3 tools/smoke_seed.py "$DATA"
 shot 02-giris 25 -hkTab 0
-shot 03-giris-oneri 12 -hkTab 0 -homeOrder rec_movies,rec_series,rec_genres,watchlist
+H=clock,continue,new_episodes,top10_movies,top10_series,platforms,live_sport,pop_movies,pop_series,recent,favorites,discover,stats
+shot 03-giris-oneri 14 -hkTab 0 -homeHidden $H,watchlist,rec_genres
+shot 03b-giris-turler 10 -hkTab 0 -homeHidden $H,rec_movies,rec_series
 shot 04-tv 6 -hkTab 1
 shot 05-film-imdb 14 -hkTab 2 -hkSort 1
 shot 06-film-2019 8 -hkTab 2 -hkSort 3 -hkYear 2019
