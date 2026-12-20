@@ -20,12 +20,29 @@ struct HKHAANNSApp: App {
             d.set(HKPalette.gokAg, forKey: "theme")
             d.set(true, forKey: "themeV24")
         }
+        #if targetEnvironment(simulator)
+        // tools/smoke.sh: "-hkTab 2" opens a tab directly.
+        if d.object(forKey: "hkTab") != nil { _intro = State(initialValue: false) }
+        #endif
+    }
+
+    @ViewBuilder
+    private var root: some View {
+        #if targetEnvironment(simulator)
+        switch UserDefaults.standard.string(forKey: "hkOpen") ?? "" {
+        case "watchlist": NavigationStack { WatchlistView() }.environmentObject(Router.shared)
+        case "detail": NavigationStack { if let c = store.movies.first { DetailView(channel: c) } }.environmentObject(Router.shared)
+        default: RootView().onAppear { Router.shared.tab = UserDefaults.standard.integer(forKey: "hkTab") }
+        }
+        #else
+        RootView()
+        #endif
     }
 
     var body: some Scene {
         WindowGroup {
             ZStack {
-                RootView()
+                root
                     .environmentObject(store)
                     .environment(\.hk, HKPalette.at(theme))
                     .tint(HKPalette.at(theme).accent)

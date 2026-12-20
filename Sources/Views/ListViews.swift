@@ -141,6 +141,13 @@ struct PosterGridView: View {
         .searchable(text: $query, prompt: kind == .movie ? "Film ara" : "Dizi ara")
         .refreshable { await store.refresh() }
         .task(id: request) { await model.load(request, store: store) }
+        #if targetEnvironment(simulator)
+        .onAppear {
+            let d = UserDefaults.standard
+            if let s = VodSort(rawValue: d.integer(forKey: "hkSort")) { sort = s }
+            if d.integer(forKey: "hkYear") > 0 { year = d.integer(forKey: "hkYear") }
+        }
+        #endif
     }
 }
 
