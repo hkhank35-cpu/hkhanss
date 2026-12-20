@@ -11,6 +11,7 @@ struct HomeView: View {
     @ObservedObject private var versions = Versions.shared
     @ObservedObject private var top10 = Top10.shared
     @ObservedObject private var newEps = NewEpisodes.shared
+    @ObservedObject private var recs = Recommend.shared
 
     var body: some View {
         ScrollView {
@@ -54,6 +55,10 @@ struct HomeView: View {
             ToolbarItem(placement: .navigationBarLeading) {
                 NavigationLink { LiveView(kind: .radio) } label: { Image(systemName: "radio.fill") }
             }
+            ToolbarItem(placement: .navigationBarLeading) {
+                NavigationLink { WatchlistView() } label: { Image(systemName: "bookmark.fill") }
+                    .accessibilityLabel("İzleme Listem")
+            }
         }
         .sheet(isPresented: $discover) { DiscoverView() }
         // 2.13: "Bugün İlk 10" chart and new episodes, refreshed when the lists change.
@@ -61,6 +66,7 @@ struct HomeView: View {
             await top10.refresh(store)
             await newEps.refresh(store)
         }
+        .task(id: Recommend.signature(store)) { await recs.refresh(store) }
     }
 
     @ViewBuilder
@@ -71,6 +77,15 @@ struct HomeView: View {
             if !store.continueWatching.isEmpty {
                 PosterRow(title: "İzlemeye Devam Et", items: store.continueWatching, showProgress: true, deletable: true)
             }
+        case "watchlist":
+            let mine = store.watchChannels
+            if !mine.isEmpty { PosterRow(title: "🔖 İzleme Listem", items: Array(mine.prefix(30))) }
+        case "rec_movies":
+            if !recs.shelves.movies.isEmpty { PosterRow(title: recs.shelves.personal ? "🎯 Sana özel filmler" : "⭐ IMDb puanı yüksek filmler", items: recs.shelves.movies) }
+        case "rec_series":
+            if !recs.shelves.series.isEmpty { PosterRow(title: recs.shelves.personal ? "🎯 Sana özel diziler" : "⭐ IMDb puanı yüksek diziler", items: recs.shelves.series) }
+        case "rec_genres":
+            ForEach(recs.shelves.genres.filter { !$0.items.isEmpty }) { g in PosterRow(title: "Sevdiğin tür: \(g.label)", items: g.items) }
         case "new_episodes":
             let cards = newEps.cards(store)
             if !cards.isEmpty { PosterRow(title: "🆕 Yeni bölümler", items: cards) }
@@ -220,6 +235,7 @@ struct PosterRow: View {
                             }
                         }
                         .contextMenu {
+                            WatchMenuButton(channel: c)
                             if deletable {
                                 Button(role: .destructive) { store.forget(c.url) } label: { Label("Sil (kaldığın yeri unut)", systemImage: "trash") }
                             }
@@ -252,6 +268,7 @@ struct ChannelRow: View {
                         if c.isVod {
                             NavigationLink { DetailView(channel: c) } label: { PosterCard(channel: c).frame(width: 110) }
                                 .buttonStyle(.plain)
+                                .contextMenu { WatchMenuButton(channel: c) }
                         } else {
                             Button { router.open(items.filter { !$0.isVod }, items.filter { !$0.isVod }.firstIndex(of: c) ?? 0) } label: {
                                 VStack(spacing: 6) {
@@ -281,6 +298,7 @@ struct PosterCard: View {
     @AppStorage("imdbRatings") private var imdbOn = true
     /// 2.5: IMDb puanı (cached, else looked up 4 at a time; cancelled when the card scrolls away).
     @State private var imdb: Double = 0
+    @State private var tmdb: Double = 0
     @State private var age = ""
     @ObservedObject private var versions = Versions.shared
     @ObservedObject private var newEps = NewEpisodes.shared
@@ -299,7 +317,7 @@ struct PosterCard: View {
                 // 2.9: IMDb ve TMDB alt alta, sağ üstte.
                 VStack(alignment: .trailing, spacing: 4) {
                     if imdb > 0 { ImdbBadge(rating: imdb) }
-                    if channel.rating > 0 && channel.isVod { TmdbBadge(rating: channel.rating) }
+                    if tmdb > 0 || channel.rating > 0 { TmdbBadge(rating: channel.rating > 0 ? channel.rating : tmdb) }
                 }
                 .padding(6)
             }
@@ -317,9 +335,12 @@ struct PosterCard: View {
             }
             .task(id: channel.url + (imdbOn ? "1" : "0")) {
                 imdb = 0
+                tmdb = 0
                 age = ""
+                if imdbEligible { imdb = await Imdb.rating(channel.name, series: channel.kind == .series) }
+                if Task.isCancelled { return }
+                if channel.rating <= 0 { tmdb = await Tmdb.shared.rating(channel) }
                 guard imdbEligible else { return }
-                imdb = await Imdb.rating(channel.name, series: channel.kind == .series)
                 if channel.kind == .movie && !Task.isCancelled { age = await AgeRating.label(forName: channel.name) }
             }
             .overlay(alignment: .bottom) {

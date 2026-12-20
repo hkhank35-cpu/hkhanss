@@ -158,8 +158,12 @@ actor ImdbCache {
     /// 2.5: imdb id → rating for every title, and when a title had no match (asked again after a week).
     private var ratings: [String: Double] = [:]
     private var missAt: [String: Double] = [:]
+    /// 2.15: year and genres by imdb id (year filter, recommendations).
+    struct Info: Codable { var y: String; var g: String }
+    private var info: [String: Info] = [:]
     private let file: URL
     private let ratingsFile: URL
+    private let infoFile: URL
     private var saveTask: Task<Void, Never>?
 
     init() {
@@ -167,6 +171,8 @@ actor ImdbCache {
         try? FileManager.default.createDirectory(at: d, withIntermediateDirectories: true)
         file = d.appendingPathComponent("imdb_titles.json")
         ratingsFile = d.appendingPathComponent("imdb_ratings.json")
+        infoFile = d.appendingPathComponent("imdb_info.json")
+        if let data = try? Data(contentsOf: infoFile), let i = try? JSONDecoder().decode([String: Info].self, from: data) { info = i }
         if let data = try? Data(contentsOf: file), let t = try? JSONDecoder().decode([String: String].self, from: data) { titles = t }
         if let data = try? Data(contentsOf: ratingsFile), let r = try? JSONDecoder().decode(Saved.self, from: data) { ratings = r.ratings; missAt = r.miss }
     }
@@ -178,6 +184,26 @@ actor ImdbCache {
     func put(_ m: CatalogItem, force: Bool = false) {
         if force || m.rating > 0 || metas[m.imdbId] == nil { metas[m.imdbId] = m }
         if m.rating > 0 && !m.imdbId.isEmpty { ratings[m.imdbId] = m.rating; saveSoon() }
+        if !m.imdbId.isEmpty && !(m.year.isEmpty && m.genres.isEmpty) { info[m.imdbId] = Info(y: m.year, g: m.genres); saveSoon() }
+    }
+
+    /// Known title that nobody rated yet: asked again after a week.
+    func unrated(_ id: String) { missAt[id] = Date().timeIntervalSince1970; saveSoon() }
+
+    /// Copy of everything known, for sorting thousands of titles at once.
+    struct Snapshot {
+        let titles: [String: String]
+        let ratings: [String: Double]
+        let missAt: [String: Double]
+        let info: [String: Info]
+        func rating(_ k: String, now: Double) -> Double? { ImdbCache.known(k, titles, ratings, missAt, now) }
+    }
+    func snapshot() -> Snapshot { Snapshot(titles: titles, ratings: ratings, missAt: missAt, info: info) }
+
+    private static func known(_ k: String, _ titles: [String: String], _ ratings: [String: Double], _ missAt: [String: Double], _ now: Double) -> Double? {
+        guard let id = titles[k] else { return nil }
+        if !id.isEmpty, let r = ratings[id] { return r }
+        return now - (missAt[id.isEmpty ? k : id] ?? 0) > 7 * 86_400 ? nil : 0
     }
 
     func title(_ k: String) -> String? { titles[k] }
@@ -190,11 +216,7 @@ actor ImdbCache {
 
     /// > 0 rating, 0 no IMDb match, nil not looked up yet (or a week-old miss).
     func cachedRating(_ k: String) -> Double? {
-        guard let id = titles[k] else { return nil }
-        if id.isEmpty { return Date().timeIntervalSince1970 - (missAt[k] ?? 0) > 7 * 86_400 ? nil : 0 }
-        if let r = ratings[id] { return r }
-        if let m = metas[id], m.rating > 0 { return m.rating }
-        return nil
+        ImdbCache.known(k, titles, ratings, missAt, Date().timeIntervalSince1970)
     }
 
     /// Cards ask for hundreds of titles: write at most every 4 s.
@@ -209,6 +231,7 @@ actor ImdbCache {
     private func writeNow() {
         saveTask = nil
         if let d = try? JSONEncoder().encode(titles) { try? d.write(to: file, options: .atomic) }
+        if let d = try? JSONEncoder().encode(info) { try? d.write(to: infoFile, options: .atomic) }
         if let d = try? JSONEncoder().encode(Saved(ratings: ratings, miss: missAt)) { try? d.write(to: ratingsFile, options: .atomic) }
     }
 }
@@ -216,7 +239,8 @@ actor ImdbCache {
 /// At most 4 Cinemeta lookups at a time (a grid of posters asks for many at once).
 actor ImdbGate {
     static let shared = ImdbGate()
-    private var free = 4
+    private var free: Int
+    init(free: Int = 4) { self.free = free }
     private var waiting: [CheckedContinuation<Void, Never>] = []
     func acquire() async {
         if free > 0 { free -= 1; return }
@@ -278,21 +302,79 @@ enum Imdb {
         return await ImdbCache.shared.meta(id)
     }
 
-    /// "TR: Inception (2010) [Dublaj]" → ("Inception", "2010").
+    // 2.15: compiled once, and every list title is worked out once (sorting asks for thousands of them).
+    private static func rx(_ p: String, ci: Bool = false) -> NSRegularExpression { try! NSRegularExpression(pattern: p, options: ci ? [.caseInsensitive] : []) }
+    private static let yearRx = rx("[(\\[]?\\b(19\\d{2}|20\\d{2})\\b[)\\]]?")
+    private static let prefixRx = rx("^\\s*[A-Za-z]{2,3}\\s*[:|-]\\s+")
+    private static let tagsRx = rx("\\[[^\\]]*]|\\([^)]*\\)|\\b(tr|türkçe|turkce|dublaj|altyazı|altyazi|altyazılı|subtitles|dual|multi|1080p|720p|2160p|4k|uhd|fhd|hd|webrip|web-dl|bluray|hevc|x264|x265)\\b", ci: true)
+    private static let endRx = rx("(\\s*[-|:]\\s*)+$")
+    private static let sepRx = rx("(\\s+[-|]\\s*)+(?=\\s)")
+    private static let spaceRx = rx("\\s+")
+    private static let segTagRx = rx("^(?:(?:tr|en|eng|de|es|fr|it|ar|ru|pt|nl|jp|ja|kr|ko|zh|hi|multi|dual|short|4k|uhd|fhd|hd|hdr|sub|dub|dublaj|dublajl[ıi]|altyaz[ıi]|altyaz[ıi]l[ıi]|subtitles?|türkçe|turkce)(?:[\\s\\-+/,]+|$))+$", ci: true)
+    private static let segYearRx = rx("^\\(?((?:19|20)\\d{2})\\)?$")
+
+    private static func sub(_ r: NSRegularExpression, _ s: String, _ with: String) -> String {
+        r.stringByReplacingMatches(in: s, range: NSRange(s.startIndex..., in: s), withTemplate: with)
+    }
+    private static func group(_ r: NSRegularExpression, _ s: String) -> String? {
+        guard let m = r.firstMatch(in: s, range: NSRange(s.startIndex..., in: s)), let g = Range(m.range(at: 1), in: s) else { return nil }
+        return String(s[g])
+    }
+    private static func matches(_ r: NSRegularExpression, _ s: String) -> Bool { r.firstMatch(in: s, range: NSRange(s.startIndex..., in: s)) != nil }
+
+    struct Parts { let title: String; let folded: String; let year: String }
+    private static let partsLock = NSLock()
+    private static var partsMemo: [String: Parts] = [:]
+
+    static func parts(_ raw: String) -> Parts {
+        partsLock.lock()
+        let hit = partsMemo[raw]
+        partsLock.unlock()
+        if let hit { return hit }
+        let (t, y) = workOut(raw)
+        let p = Parts(title: t, folded: t.folded, year: y)
+        partsLock.lock()
+        partsMemo[raw] = p
+        partsLock.unlock()
+        return p
+    }
+
+    /// "TR: Inception (2010) [Dublaj]" → ("Inception", "2010"); "Film | 2019 | TR Subtitles" → ("Film", "2019").
     static func cleanTitle(_ raw: String) -> (String, String) {
-        let yearRe = "[(\\[]?\\b(19\\d{2}|20\\d{2})\\b[)\\]]?"
-        let year = raw.firstGroup(yearRe) ?? ""
-        var t = raw.replacingRegex("^\\s*[A-Za-z]{2,3}\\s*[:|-]\\s+", with: "")
-        t = t.replacingRegex(yearRe, with: " ")
-        t = t.replacingRegex("\\[[^\\]]*]|\\([^)]*\\)|\\b(tr|türkçe|turkce|dublaj|altyazı|altyazi|altyazılı|dual|multi|1080p|720p|2160p|4k|uhd|fhd|hd|webrip|web-dl|bluray|hevc|x264|x265)\\b", with: " ", ci: true)
-        t = t.replacingRegex("(\\s*[-|:]\\s*)+$", with: "").replacingRegex("(\\s+[-|]\\s*)+(?=\\s)", with: " ").replacingRegex("\\s+", with: " ").trimmed
+        let p = parts(raw)
+        return (p.title, p.year)
+    }
+
+    private static func workOut(_ raw: String) -> (String, String) {
+        if raw.contains("|") {
+            let segs = raw.components(separatedBy: "|").map(\.trimmed).filter { !$0.isEmpty }
+            if segs.count > 1 {
+                let i = segs.firstIndex { !matches(segTagRx, $0) && !matches(segYearRx, $0) } ?? 0
+                let year = segs.enumerated().filter { $0.offset != i }.compactMap { group(segYearRx, $0.element) }.first
+                let (t, y) = cleanPlain(segs[i], hasYear: year != nil)
+                return (t.nonEmpty(segs[i]), year ?? y)
+            }
+        }
+        return cleanPlain(raw, hasYear: false)
+    }
+
+    /// hasYear: the year stood on its own, so a number in the name ("Blade Runner 2049") belongs to it.
+    private static func cleanPlain(_ raw: String, hasYear: Bool) -> (String, String) {
+        let year = hasYear ? "" : group(yearRx, raw) ?? ""
+        var t = sub(prefixRx, raw, "")
+        if !hasYear { t = sub(yearRx, t, " ") }
+        t = sub(tagsRx, t, " ")
+        t = sub(spaceRx, sub(sepRx, sub(endRx, t, ""), " "), " ").trimmed
         return (t, year)
     }
 
+    /// Name for comparing: no accents or punctuation, "&" = "and".
+    static func plain(_ s: String) -> String { s.replacingOccurrences(of: "&", with: " and ").folded }
+
     static func key(_ raw: String, series: Bool, year: String = "") -> String? {
-        let (title, y) = cleanTitle(raw)
-        guard title.count >= 2 else { return nil }
-        return title.folded + "|" + (year.isEmpty ? y : year) + "|" + (series ? "s" : "m")
+        let p = parts(raw)
+        guard p.title.count >= 2 else { return nil }
+        return p.folded + "|" + (year.isEmpty ? p.year : year) + "|" + (series ? "s" : "m")
     }
 
     /// Without network: > 0 rating, 0 no match, nil unknown.
@@ -331,28 +413,71 @@ enum Imdb {
             ?? found.prefix(2).first(where: { yearOk($0) })
     }
 
+    private static let filmIds: Set<String> = ["movie", "tvMovie", "video", "short", "tvSpecial", "tvShort"]
+    private static let showIds: Set<String> = ["tvSeries", "tvMiniSeries"]
+
+    /// IMDb's own suggestion service ("Esaretin Bedeli" → tt0111161); nil = network trouble.
+    private static func suggest(_ title: String, series: Bool) async -> [CatalogItem]? {
+        let q = title.lowercased(with: Locale(identifier: "tr_TR")).replacingRegex("[/?#%\\\\]+", with: " ").trimmed
+        if q.isEmpty { return [] }
+        guard let o = try? await Api.obj("https://v3.sg.media-imdb.com/suggestion/x/\(Api.enc(q)).json") else { return nil }
+        let want = series ? showIds : filmIds
+        return o.arr("d").filter { $0.str("id").hasPrefix("tt") && want.contains($0.str("qid")) }.map { d in
+            var it = CatalogItem(id: d.str("id"), title: d.str("l"))
+            it.series = series
+            it.imdbId = d.str("id")
+            it.year = d.str("yr").nonEmpty(d.str("y"))
+            return it
+        }
+    }
+
+    /// Same name and year; a year off by one; a season's year; then (Turkish name, English answer) the year alone among the first three.
+    static func pickSuggest(_ found: [CatalogItem], title: String, year y: String) -> CatalogItem? {
+        let want = plain(title)
+        let same = found.filter { plain($0.title) == want }
+        guard let yi = Int(y) else { return same.first }
+        func from(_ m: CatalogItem) -> Int { Int(m.year.prefix(4)) ?? 0 }
+        func inRun(_ m: CatalogItem) -> Bool {
+            let ys = m.year.allMatches("\\d{4}").compactMap { Int($0) }
+            guard let a = ys.first else { return false }
+            let open = m.year.trimmed.hasSuffix("–") || m.year.trimmed.hasSuffix("-")
+            return yi >= a && yi <= (ys.count > 1 ? ys[1] : (open ? 9999 : a))
+        }
+        return same.first { from($0) == yi } ?? same.first { abs(from($0) - yi) <= 1 } ?? same.first { inRun($0) }
+            ?? found.prefix(3).first { from($0) == yi }
+    }
+
     /// IPTV title → IMDb entry (remembered on disk).
     static func lookup(_ raw: String, series: Bool, year: String = "") async -> CatalogItem? {
-        let (title, y0) = cleanTitle(raw)
-        let y = year.isEmpty ? y0 : year
-        guard title.count >= 2 else { return nil }
-        let k = title.folded + "|" + y + "|" + (series ? "s" : "m")
+        guard let k = key(raw, series: series, year: year) else { return nil }
+        let p = parts(raw)
+        let y = year.isEmpty ? p.year : year
         let known = await ImdbCache.shared.title(k)
         let knownMiss = await ImdbCache.shared.cachedRating(k) == 0
         if let id = known, !id.isEmpty || knownMiss {
-            if id.isEmpty { return nil }
-            if let m = await ImdbCache.shared.meta(id), m.rating > 0 { return m }
-            return await meta(id, series: series)
+            return id.isEmpty ? nil : await rated(id, series: series)
         }
-        let url = "\(base)/catalog/\(series ? "series" : "movie")/top/search=\(Api.enc(title.trimmed)).json"
-        // Network trouble: not remembered as "no match".
-        guard let o = try? await Api.obj(url) else { return nil }
-        let found = o.arr("metas").map(parse).filter { !$0.title.isEmpty && !$0.imdbId.isEmpty }
-        let best = pick(found, title: title, year: y)
+        // 2.15: IMDb's suggestions first (they know the Turkish names), then Cinemeta's search.
+        let sug = await suggest(p.title, series: series)
+        var best = sug.flatMap { pickSuggest($0, title: p.title, year: y) }
+        if best == nil {
+            let o = try? await Api.obj("\(base)/catalog/\(series ? "series" : "movie")/top/search=\(Api.enc(p.title)).json")
+            let found = o?.arr("metas").map(parse).filter { !$0.title.isEmpty && !$0.imdbId.isEmpty }
+            best = found.flatMap { pick($0, title: p.title, year: y) }
+            // Network trouble: not remembered as "no match".
+            if best == nil && (sug == nil || found == nil) { return nil }
+        }
         await ImdbCache.shared.setTitle(k, best?.imdbId ?? "")
         guard let b = best else { return nil }
         if !b.plot.isEmpty && b.rating > 0 { await ImdbCache.shared.put(b); return b }
-        return await meta(b.imdbId, series: series) ?? b
+        return await rated(b.imdbId, series: series) ?? b
+    }
+
+    private static func rated(_ id: String, series: Bool) async -> CatalogItem? {
+        if let m = await ImdbCache.shared.meta(id), m.rating > 0 { return m }
+        let m = await meta(id, series: series)
+        if let m, m.rating <= 0 { await ImdbCache.shared.unrated(id) }
+        return m
     }
 }
 

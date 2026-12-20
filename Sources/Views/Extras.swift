@@ -152,6 +152,7 @@ struct PlatformView: View {
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: 108, maximum: 170), spacing: 12)], spacing: 16) {
                     ForEach(list) { ch in
                         NavigationLink { DetailView(channel: ch) } label: { PosterCard(channel: ch) }.buttonStyle(.plain)
+                            .contextMenu { WatchMenuButton(channel: ch) }
                     }
                 }
                 .padding(.horizontal, 16)
@@ -402,9 +403,10 @@ struct AgeBadge: View {
 
 enum HomeSections {
     static let defaults: [(String, String)] = [
-        ("clock", "Saat ve tarih"), ("continue", "İzlemeye devam et"), ("new_episodes", "Yeni bölümler"), ("top10_movies", "Bugün İlk 10 · Filmler"),
+        ("clock", "Saat ve tarih"), ("continue", "İzlemeye devam et"), ("watchlist", "İzleme Listem"), ("new_episodes", "Yeni bölümler"), ("rec_movies", "Sana özel filmler"), ("rec_series", "Sana özel diziler"),
+        ("top10_movies", "Bugün İlk 10 · Filmler"),
         ("platforms", "Platformlar"), ("live_sport", "Canlı maçlar"),
-        ("pop_movies", "Popüler Filmler"), ("top10_series", "Bugün İlk 10 · Diziler"), ("pop_series", "Popüler Diziler"),
+        ("pop_movies", "Popüler Filmler"), ("top10_series", "Bugün İlk 10 · Diziler"), ("pop_series", "Popüler Diziler"), ("rec_genres", "Sevdiğin türler"),
         ("recent", "Yeni eklenenler"), ("favorites", "Favoriler"), ("discover", "Bugün ne izlesem?"), ("stats", "Sayılar"),
     ]
     static func title(_ id: String) -> String { defaults.first { $0.0 == id }?.1 ?? id }

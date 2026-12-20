@@ -12,6 +12,8 @@ final class Store: ObservableObject {
     @Published private(set) var recents: [Recent] = []
     /// url → seconds watched, for films and episodes.
     @Published private(set) var progress: [String: Double] = [:]
+    /// 2.15 İzleme Listem: film and series cards, newest first.
+    @Published private(set) var watchlist: [Recent] = []
     @Published var loading = false
     @Published var lastError: String?
 
@@ -28,6 +30,7 @@ final class Store: ObservableObject {
         var favorites: [String]
         var recents: [Recent]
         var progress: [String: Double]
+        var watchlist: [Recent]?
     }
 
     init() {
@@ -37,6 +40,7 @@ final class Store: ObservableObject {
             favorites = Set(s.favorites)
             recents = s.recents.filter { $0.channel.isVod }  // kanal geçmişi tutulmaz
             progress = s.progress
+            watchlist = s.watchlist ?? []
         }
         if let d = try? Data(contentsOf: dir.appendingPathComponent("channels.json")),
            let c = try? JSONDecoder().decode([Channel].self, from: d) {
@@ -47,7 +51,7 @@ final class Store: ObservableObject {
 
     func save() {
         guard savingEnabled else { return }
-        let s = State(playlists: playlists, favorites: Array(favorites), recents: recents, progress: progress)
+        let s = State(playlists: playlists, favorites: Array(favorites), recents: recents, progress: progress, watchlist: watchlist)
         if let d = try? JSONEncoder().encode(s) { try? d.write(to: dir.appendingPathComponent("state.json"), options: .atomic) }
     }
 
@@ -164,6 +168,27 @@ final class Store: ObservableObject {
         let own = channels.filter { favorites.contains($0.url) }
         let urls = Set(own.map { $0.url })
         return own + Store.builtinRadios.filter { favorites.contains($0.url) && !urls.contains($0.url) }
+    }
+
+    // MARK: İzleme Listem
+
+    /// The film itself, or the series an episode belongs to; nil when there is no such card.
+    func card(for c: Channel) -> Channel? {
+        if c.kind == .movie || c.isSeriesCard { return c }
+        guard c.kind == .series else { return nil }
+        if c.season == 0 { return c }
+        guard !c.seriesKey.isEmpty else { return nil }
+        return channels.first { $0.isSeriesCard && $0.seriesKey == c.seriesKey && $0.sourceId == c.sourceId }
+    }
+    func inWatchlist(_ c: Channel) -> Bool { watchlist.contains { $0.channel.url == c.url } }
+    func toggleWatch(_ c: Channel) {
+        if inWatchlist(c) { watchlist.removeAll { $0.channel.url == c.url } } else { watchlist.insert(Recent(channel: c, at: Date()), at: 0) }
+        save()
+    }
+    /// Entries of a removed list stay saved but are not shown.
+    var watchChannels: [Channel] {
+        let ids = Set(playlists.map(\.id))
+        return watchlist.map(\.channel).filter { ids.contains($0.sourceId) }
     }
 
     func played(_ c: Channel) {

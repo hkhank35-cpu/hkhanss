@@ -94,64 +94,53 @@ struct LiveView: View {
     }
 }
 
-/// Films or series: category chips, sort, poster grid.
+/// Films or series: category chips, sort + year filter, poster grid.
 struct PosterGridView: View {
     let kind: Kind
     @EnvironmentObject private var store: Store
     @Environment(\.hk) private var hk
+    @AppStorage("imdbRatings") private var imdbOn = true
     @State private var group: String?
     @State private var query = ""
-    @State private var sort = 0
+    @State private var sort = VodSort.standard
+    @State private var year: Int?
     @ObservedObject private var versions = Versions.shared
+    @StateObject private var model = VodGridModel()
 
-    private var all: [Channel] { kind == .movie ? store.movies : store.seriesCards }
-
-    private var shown: [Channel] {
-        var l = all
-        if let group { l = l.filter { $0.group == group } }
-        let q = Radio.norm(query.trimmed)
-        if !q.isEmpty { l = l.filter { Radio.norm($0.name).contains(q) } }
-        switch sort {
-        case 1: l.sort { $0.added > $1.added }
-        case 2: l.sort { $0.rating > $1.rating }
-        case 3: l.sort { $0.name.localizedCompare($1.name) == .orderedAscending }
-        default: break
-        }
-        return kind == .movie ? versions.merge(l) : l
+    private var request: VodGridModel.Request {
+        VodGridModel.Request(kind: kind, lists: "\(store.channels.count)|\(store.channels.first?.url ?? "")|\(store.channels.last?.url ?? "")",
+                             group: group, query: query, sort: sort, year: year, versions: versions.ready, imdbOn: imdbOn)
     }
 
     var body: some View {
-        let list = shown
         ScrollView {
-            GroupBar(groups: store.groups(all), selected: $group).padding(.vertical, 6)
-            if all.isEmpty {
-                Text(store.loading ? "Yükleniyor…" : (kind == .movie ? "Listenizde film yok" : "Listenizde dizi yok"))
-                    .font(hk.f(15)).foregroundColor(hk.dim).padding(.top, 80)
-            }
-            LazyVGrid(columns: [GridItem(.adaptive(minimum: 108, maximum: 170), spacing: 12)], spacing: 16) {
-                ForEach(list) { c in
-                    NavigationLink { DetailView(channel: c) } label: { PosterCard(channel: c) }
-                        .buttonStyle(.plain)
+            GroupBar(groups: model.groups, selected: $group).padding(.vertical, 6)
+            if model.total > 0 {
+                SortYearBar(sort: $sort, year: $year, years: model.years, shown: model.items.count)
+                if !model.progress.isEmpty {
+                    Text(model.progress).font(hk.f(12)).foregroundColor(hk.dim).padding(.top, 4)
                 }
             }
-            .padding(.horizontal, 16)
+            if model.total == 0 {
+                Text(store.loading || !model.loaded ? "Yükleniyor…" : (kind == .movie ? "Listenizde film yok" : "Listenizde dizi yok"))
+                    .font(hk.f(15)).foregroundColor(hk.dim).padding(.top, 80)
+            } else if model.loaded && model.items.isEmpty {
+                Text("Bu seçimle sonuç yok").font(hk.f(15)).foregroundColor(hk.dim).padding(.top, 80)
+            }
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 108, maximum: 170), spacing: 12)], spacing: 16) {
+                ForEach(model.items) { c in
+                    NavigationLink { DetailView(channel: c) } label: { PosterCard(channel: c) }
+                        .buttonStyle(.plain)
+                        .contextMenu { WatchMenuButton(channel: c) }
+                }
+            }
+            .padding(.horizontal, 16).padding(.top, 8)
         }
         .background(hk.bg.ignoresSafeArea())
         .navigationTitle(kind == .movie ? "Filmler" : "Diziler")
         .searchable(text: $query, prompt: kind == .movie ? "Film ara" : "Dizi ara")
         .refreshable { await store.refresh() }
-        .toolbar {
-            ToolbarItem(placement: .navigationBarTrailing) {
-                Menu {
-                    Picker("Sırala", selection: $sort) {
-                        Text("Liste sırası").tag(0)
-                        Text("Yeni eklenen").tag(1)
-                        Text("Puan").tag(2)
-                        Text("A → Z").tag(3)
-                    }
-                } label: { Image(systemName: "arrow.up.arrow.down") }
-            }
-        }
+        .task(id: request) { await model.load(request, store: store) }
     }
 }
 
@@ -166,6 +155,7 @@ struct DetailView: View {
     @State private var loading = false
     @State private var error: String?
     @State private var imdb: CatalogItem?
+    @State private var tmdb: Double = 0
     @State private var pick: Channel?
     @State private var age = ""
     @State private var freshEps: Set<String> = []
@@ -207,6 +197,12 @@ struct DetailView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .navigationBarTrailing) {
+                if let card = store.card(for: channel) {
+                    Button { store.toggleWatch(card); Haptics.tap() } label: { Image(systemName: store.inWatchlist(card) ? "bookmark.fill" : "bookmark") }
+                        .accessibilityLabel(store.inWatchlist(card) ? "İzleme Listemden çıkar" : "İzleme Listeme ekle")
+                }
+            }
+            ToolbarItem(placement: .navigationBarTrailing) {
                 Button { store.toggleFavorite(channel) } label: { Image(systemName: store.isFavorite(channel) ? "heart.fill" : "heart") }
             }
         }
@@ -216,6 +212,7 @@ struct DetailView: View {
         .onChange(of: router.play == nil) { closed in if closed { preview.start(isSeries ? channel : cur) } else { preview.stop() } }
         .task {
             if UserDefaults.standard.object(forKey: "imdbRatings") as? Bool ?? true { imdb = await Imdb.lookup(channel.name, series: channel.kind == .series || isSeries) }
+            if channel.rating <= 0 { tmdb = await Tmdb.shared.rating(channel) }
             if channel.kind == .movie && AgeRating.on {
                 if let id = imdb?.imdbId, !id.isEmpty { age = await AgeStore.shared.label(id) } else { age = await AgeRating.label(forName: channel.name) }
             }
@@ -233,7 +230,7 @@ struct DetailView: View {
                 Text(channel.name).hkTitle(22, lines: 3).foregroundColor(.white)
                 HStack(spacing: 6) {
                     if let r = imdb?.rating, r > 0 { ImdbBadge(rating: r, size: 14) }
-                    if channel.rating > 0 { TmdbBadge(rating: channel.rating, size: 14) }
+                    if tmdb > 0 || channel.rating > 0 { TmdbBadge(rating: channel.rating > 0 ? channel.rating : tmdb, size: 14) }
                 }
                 let warn = AgeRating.warnings(channel.genre + " " + (imdb?.genres ?? ""), age)
                 if !age.isEmpty || !warn.isEmpty {

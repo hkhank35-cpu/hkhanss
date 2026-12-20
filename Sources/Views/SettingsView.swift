@@ -229,6 +229,7 @@ struct AppearanceSettingsView: View {
             Section(footer: Text("Film ve dizi afişlerinde IMDb puanını gösterir (internetten bulunur, cihazda saklanır).")) {
                 Toggle("IMDb puanları", isOn: $imdbRatings)
             }
+            TmdbKeySection()
             Section(header: Text("Yenilikler"), footer: Text("Yaş etiketleri Wikidata'dan (IMDb kimliğiyle) gelir; içerik uyarıları filmin türüne göredir.")) {
                 NavigationLink { HomeSectionsEditor() } label: { Text("Ana sayfa bölümleri") }
                 Toggle("Canlı TV önizleme", isOn: $livePreview)

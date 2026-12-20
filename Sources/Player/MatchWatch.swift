@@ -43,59 +43,6 @@ final class MatchWatch: ObservableObject {
         match = nil; info = nil; gfx.bind(nil); url = c.url
     }
 
-    private func startPolling(_ c: Channel, playlists: [Playlist]) {
-        task?.cancel()
-        match = nil; info = nil
-        gfx.bind(nil)
-        url = c.url
-        guard c.kind == .live else { return }
-        let pin = pinned[c.url]
-        task = Task { [weak self] in
-            try? await Task.sleep(nanoseconds: 1_500_000_000)
-            var round = 0
-            while !Task.isCancelled {
-                guard let self, self.url == c.url else { return }
-                var m = self.match
-                if m == nil || round % 2 == 0 {
-                    let r: (match: LiveMatch?, all: [LiveMatch])
-                    if let cur = self.match {
-                        let list = await LiveSports.liveMatches(force: true)
-                        r = (list.first { $0.id == cur.id } ?? cur, list)
-                    } else {
-                        r = await LiveSports.matchOn(c, playlists: playlists, pinned: self.pinned[c.url] ?? pin)
-                    }
-                    if Task.isCancelled || self.url != c.url { return }
-                    self.all = r.all
-                    self.otherGoals(r.all)
-                    self.favouriteKickOff(r.all)
-                    m = r.match
-                }
-                var live = true
-                if let m0 = m, let i = await MatchCenter.load(m0), !Task.isCancelled, self.url == c.url {
-                    if self.match == nil { self.onBanner?("⚽ Maç bağlandı: \(m0.home) - \(m0.away)") }
-                    var mm = m0
-                    // The summary often has a goal before the scoreboard does.
-                    if let s = LivePlays.lastScore(i.plays), (Int(s.0) ?? 0) + (Int(s.1) ?? 0) > (Int(m0.homeScore) ?? 0) + (Int(m0.awayScore) ?? 0) {
-                        mm = LiveMatch(id: m0.id, league: m0.league, slug: m0.slug, home: m0.home, away: m0.away, homeFull: m0.homeFull, awayFull: m0.awayFull,
-                                       homeLogo: m0.homeLogo, awayLogo: m0.awayLogo, homeScore: s.0, awayScore: s.1,
-                                       clock: i.state == "in" && !i.detail.isEmpty ? i.detail : m0.clock, homeId: m0.homeId, awayId: m0.awayId, time: m0.time)
-                    } else if i.state == "in" && !i.detail.isEmpty {
-                        mm = LiveMatch(id: m0.id, league: m0.league, slug: m0.slug, home: m0.home, away: m0.away, homeFull: m0.homeFull, awayFull: m0.awayFull,
-                                       homeLogo: m0.homeLogo, awayLogo: m0.awayLogo, homeScore: m0.homeScore, awayScore: m0.awayScore,
-                                       clock: i.detail, homeId: m0.homeId, awayId: m0.awayId, time: m0.time)
-                    }
-                    self.match = mm
-                    self.info = i
-                    self.gfx.update(mm, i)
-                    live = i.state != "post"
-                }
-                self.others = self.all.filter { $0.id != self.match?.id }
-                round += 1
-                try? await Task.sleep(nanoseconds: live ? 10_000_000_000 : 90_000_000_000)
-            }
-        }
-    }
-
     func stop() { task?.cancel(); task = nil; gfx.bind(nil) }
 
     func pin(_ m: LiveMatch?, channel c: Channel, playlists: [Playlist]) {
