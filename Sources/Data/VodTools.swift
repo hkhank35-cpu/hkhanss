@@ -206,9 +206,15 @@ enum VodSort: Int, CaseIterable, Identifiable {
 
     static func sort(_ items: [Channel], _ mode: VodSort, _ s: RatingSnap) -> [Channel] {
         func by(_ f: (Channel) -> Double) -> [Channel] {
-            items.enumerated().map { ($0.element, f($0.element), $0.offset) }
-                .sorted { a, b in a.1 != b.1 ? a.1 > b.1 : a.0.rating != b.0.rating ? a.0.rating > b.0.rating : a.2 < b.2 }
-                .map { $0.0 }
+            var rows: [(c: Channel, v: Double, i: Int)] = []
+            rows.reserveCapacity(items.count)
+            for (i, c) in items.enumerated() { rows.append((c, f(c), i)) }
+            rows.sort { a, b in
+                if a.v != b.v { return a.v > b.v }
+                if a.c.rating != b.c.rating { return a.c.rating > b.c.rating }
+                return a.i < b.i
+            }
+            return rows.map { $0.c }
         }
         switch mode {
         case .standard: return items
@@ -225,7 +231,11 @@ enum VodSort: Int, CaseIterable, Identifiable {
     /// 2000 and later one by one, before that by decade; newest first, unknown last.
     static func years(_ items: [Channel], _ s: RatingSnap) -> [Year] {
         var n: [Int: Int] = [:]
-        for c in items { let y = s.year(c); n[y >= 2000 || y == 0 ? y : y / 10 * 10, default: 0] += 1 }
+        for c in items {
+            let y = s.year(c)
+            let k = (y >= 2000 || y == 0) ? y : y / 10 * 10
+            n[k, default: 0] += 1
+        }
         return n.keys.sorted(by: >).map { Year(from: $0, to: $0 > 0 && $0 < 2000 ? $0 + 9 : $0, count: n[$0] ?? 0) }
     }
 
@@ -310,7 +320,10 @@ enum RecEngine {
         func guess(_ c: Channel) -> Double { let r = imdb(c); return r > 0 ? r : min(c.rating, 8.6) } // tek oyla 10 olan öne geçmesin
         func affinity(_ c: Channel) -> Double {
             let g = genres(c)
-            return g.isEmpty ? 0 : g.reduce(0) { $0 + (w[$1] ?? 0) } / Double(g.count).squareRoot()
+            if g.isEmpty { return 0 }
+            var sum: Double = 0
+            for x in g { sum += w[x] ?? 0 }
+            return sum / Double(g.count).squareRoot()
         }
         var skipped: [String: Bool] = [:]
         func usable(_ c: Channel) -> Bool {
@@ -332,11 +345,18 @@ enum RecEngine {
                 if let e = best[k], e.1 >= s { continue }
                 best[k] = (c, s, i)
             }
-            return best.values.sorted { $0.1 != $1.1 ? $0.1 > $1.1 : $0.2 < $1.2 }.prefix(n).map { $0.0 }
+            let rows = best.values.sorted { a, b in
+                if a.1 != b.1 { return a.1 > b.1 }
+                return a.2 < b.2
+            }
+            return rows.prefix(n).map { $0.0 }
         }
         /// IMDb 7 and up; while ratings are still missing, the provider's order fills the row.
         func finish(_ cands: [Channel], _ atLeast: Double, _ score: (Channel) -> Double) -> [Channel] {
-            let known = cands.filter { imdb($0) >= atLeast }.map { ($0, score($0)) }.sorted { $0.1 > $1.1 }.map { $0.0 }
+            var rows: [(Channel, Double)] = []
+            for c in cands where imdb(c) >= atLeast { rows.append((c, score(c))) }
+            rows.sort { $0.1 > $1.1 }
+            let known: [Channel] = rows.map { $0.0 }
             if known.count >= 8 { return Array(known.prefix(24)) }
             let have = Set(known.map(\.url))
             return Array((known + cands.filter { !have.contains($0.url) && snap.imdb($0) == nil }).prefix(24))
@@ -347,7 +367,12 @@ enum RecEngine {
         let final: (Channel) -> Double = { (personal ? affinity($0) * 2 : 0) + imdb($0) }
         let cm = candidates(m, 120, pre), cs = candidates(s, 120, pre)
         var out = RecShelves(personal: personal, movies: finish(cm, 7, final), series: finish(cs, 7, final), genres: [], candidates: cm + cs)
-        for (id, _) in w.sorted(by: { $0.value != $1.value ? $0.value > $1.value : $0.key < $1.key }).prefix(2) {
+        let ranked: [String] = w.keys.sorted { a, b in
+            let x = w[a] ?? 0, y = w[b] ?? 0
+            if x != y { return x > y }
+            return a < b
+        }
+        for id in ranked.prefix(2) {
             guard let label = table.first(where: { $0.0 == id })?.1 else { continue }
             let c = candidates((m + s).filter { genres($0).contains(id) }, 100, guess)
             out.genres.append(RecShelves.Genre(id: id, label: label, items: finish(c, 7.5, imdb)))

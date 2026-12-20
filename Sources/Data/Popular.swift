@@ -19,8 +19,14 @@ extension Store {
         var fresh: [String: Double] = [:]
         for (i, c) in newest.enumerated() { fresh[c.url] = Double(60 - i) / 30 }
         let watched = Set(recents.map { $0.channel.url })
-        let scored = items.map { c in (c, (watched.contains(c.url) ? 3 : 0) + min(9.5, c.rating) + (fresh[c.url] ?? 0)) }
-            .filter { $0.1 >= 6 }.sorted { $0.1 > $1.1 }.prefix(n * 3).map { $0.0 }
+        var points: [(Channel, Double)] = []
+        for c in items {
+            let seenHere: Double = watched.contains(c.url) ? 3 : 0
+            let p: Double = seenHere + min(9.5, c.rating) + (fresh[c.url] ?? 0)
+            if p >= 6 { points.append((c, p)) }
+        }
+        points.sort { $0.1 > $1.1 }
+        let scored: [Channel] = points.prefix(n * 3).map { $0.0 }
         var seen = Set<String>()
         return Array((scored + newest).filter { c in
             let k = Radio.norm(c.name).replacingOccurrences(of: #"\s*(4k|uhd|fhd|hd|\(\d{4}\))\s*"#, with: " ", options: .regularExpression).trimmed
