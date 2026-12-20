@@ -3,7 +3,7 @@ import SwiftUI
 /// Live TV or Radio: category chips + channel list.
 struct LiveView: View {
     let kind: Kind
-    /// v1.9 Canlı TV Kataloğu section: these items instead of every channel.
+    /// These items instead of every channel.
     var preset: [Channel]? = nil
     var title: String? = nil
     @EnvironmentObject private var store: Store
@@ -103,7 +103,6 @@ struct PosterGridView: View {
     @State private var query = ""
     @State private var sort = 0
     @ObservedObject private var versions = Versions.shared
-    @StateObject private var preview = VodPreviewModel()
 
     private var all: [Channel] { kind == .movie ? store.movies : store.seriesCards }
 
@@ -171,6 +170,7 @@ struct DetailView: View {
     @State private var age = ""
     @State private var freshEps: Set<String> = []
     @ObservedObject private var versions = Versions.shared
+    @StateObject private var preview = VodPreviewModel()
 
     private var isSeries: Bool { channel.isSeriesCard }
     /// 2.9: the film version being played (Dublaj / Altyazı / 4K); the one with a resume point first.

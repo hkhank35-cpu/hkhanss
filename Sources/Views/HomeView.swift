@@ -80,7 +80,6 @@ struct HomeView: View {
         case "live_sport": LiveSportsSection()
         case "pop_movies": if !popMovies.isEmpty { PosterRow(title: "🔥 Popüler Filmler", items: popMovies, ranked: true) }
         case "pop_series": if !popSeries.isEmpty { PosterRow(title: "🔥 Popüler Diziler", items: popSeries, ranked: true) }
-        case "catalog": CatalogHomeRow()
         case "recent": if !store.recentlyAdded.isEmpty { PosterRow(title: "Yeni Eklenenler", items: versions.merge(store.recentlyAdded)) }
         case "favorites": if !store.favoriteChannels.isEmpty { ChannelRow(title: "Favoriler", items: store.favoriteChannels) }
         case "discover": discoverCard

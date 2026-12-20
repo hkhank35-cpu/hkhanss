@@ -103,7 +103,7 @@ struct RootView: View {
         TabView(selection: $router.tab) {
             NavigationStack { HomeView() }
                 .tabItem { Label("Giriş", systemImage: "house.fill") }.tag(0)
-            NavigationStack { LiveCatalogView() }
+            NavigationStack { LiveView(kind: .live) }
                 .tabItem { Label("TV", systemImage: "tv.fill") }.tag(1)
             NavigationStack { PosterGridView(kind: .movie) }
                 .tabItem { Label("Film", systemImage: "film.fill") }.tag(2)

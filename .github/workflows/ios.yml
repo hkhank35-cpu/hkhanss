@@ -28,13 +28,20 @@ jobs:
 
       - name: Build (unsigned)
         run: |
-          set -o pipefail
+          set +e
           xcodebuild -project HKHAANNS.xcodeproj -target HKHAANNS \
             -configuration Release -sdk iphoneos \
             SYMROOT="$PWD/build" \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
-            build | tee build.log | grep -E "error:|warning: unre|BUILD" || true
-          test -d build/Release-iphoneos/HKHAANNS.app
+            build > build.log 2>&1
+          RC=$?
+          grep -E "error:|BUILD" build.log | sort -u | head -80
+          # A package without the executable was published as "successful" before: never again.
+          if [ $RC -ne 0 ] || [ ! -s build/Release-iphoneos/HKHAANNS.app/HKHAANNS ]; then
+            MSG=$(grep -E "error:" build.log | sed "s#$PWD/##g" | sort -u | head -60 | cut -c1-260 | awk '{printf "%s%%0A", $0}')
+            echo "::error title=Derleme hatasi (kod $RC)::${MSG:-uygulama dosyasi yok}"
+            exit 1
+          fi
 
       - name: Package .ipa
         run: |
@@ -49,7 +56,9 @@ jobs:
           name: HKHAANNS-ipa
           path: HKHAANNS.ipa
 
+      # "[deneme]" in the commit message: compile only.
       - name: Release
+        if: ${{ !contains(github.event.head_commit.message, '[deneme]') }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
