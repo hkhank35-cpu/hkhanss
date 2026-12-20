@@ -1,7 +1,7 @@
 {
-    "versionCode":  56,
-    "versionName":  "9.6.1",
-    "apk":  "HKHAANNS-v9.6.1.apk",
-    "sha256":  "3eb40618e9c2fdbdafc86194f91d8af29cb1fe9465def8f98e6f45d14176cc59",
-    "notes":  "Ses devam ederken goruntu donarsa uygulama bunu fark eder ve goruntuyu kendisi geri getirir. 4K agir gelip HD\u0027ye inildiginde artik kendiliginden 4K\u0027ya geri donmez."
+    "versionCode":  57,
+    "versionName":  "9.7.0",
+    "apk":  "HKHAANNS-v9.7.0.apk",
+    "sha256":  "0aa196ab4765b0af3e491187ecfa41e2df574b997e1570c4b96837289562b751",
+    "notes":  "• İzleme Listem artık televizyonda da ayrı bir sekme ve bütün cihazlarında aynı: telefonda eklediğin burada da görünür.\n• Sana özel: izlediklerinin türlerine göre, IMDb puanı yüksek film ve dizi önerileri.\n• Filmler ve Diziler: IMDb ya da TMDB puanına göre sıralama ve yapım yılına göre filtre.\n• IMDb puanı eksik olan film ve dizilerin çoğu tamamlandı (Türkçe adlar artık tanınıyor).\n• Sunucunun vermediği TMDB puanları için Ayarlar › Genel › TMDB anahtarı.\n• Canlı TV Kataloğu kaldırıldı; Canlı TV doğrudan kanallarla açılır."
 }
