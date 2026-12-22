@@ -163,7 +163,7 @@ struct WelcomeView: View {
                     .shadow(color: Color(red: 0.91, green: 0.78, blue: 0.43).opacity(0.35), radius: 24)
                 Text("GÖKTÜRKSS").font(.system(size: 36, weight: .bold, design: .serif))
                     .foregroundStyle(LinearGradient(colors: [Color(red: 1, green: 0.95, blue: 0.75), Color(red: 0.89, green: 0.73, blue: 0.35), Color(red: 0.61, green: 0.42, blue: 0.1)], startPoint: .top, endPoint: .bottom))
-                Text("IPTV PLAYER").font(hk.f(14, .semibold)).tracking(6).foregroundColor(hk.dim)
+                Text("STREAM").font(hk.f(14, .semibold)).tracking(8).foregroundColor(hk.dim)
                 Text("Başlamak için M3U listenizi veya Xtream hesabınızı ekleyin.")
                     .font(hk.f(16)).foregroundColor(hk.dim).multilineTextAlignment(.center)
                 Spacer()

@@ -232,6 +232,7 @@ struct AppearanceSettingsView: View {
             TmdbKeySection()
             Section(header: Text("Yenilikler"), footer: Text("Yaş etiketleri Wikidata'dan (IMDb kimliğiyle) gelir; içerik uyarıları filmin türüne göredir.")) {
                 NavigationLink { HomeSectionsEditor() } label: { Text("Ana sayfa bölümleri") }
+                NavigationLink { SpeedReportView() } label: { Text("⚡ Hız raporu") }
                 Toggle("Canlı TV önizleme", isOn: $livePreview)
                 Toggle("Film sürümlerini tek afişte topla", isOn: $mergeVersions)
                 Toggle("Yaş etiketleri ve içerik uyarıları", isOn: $ageLabels)

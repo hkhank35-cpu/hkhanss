@@ -16,7 +16,7 @@ targets:
       properties:
         CFBundleDevelopmentRegion: tr
         CFBundleLocalizations: [tr]
-        CFBundleDisplayName: "GÖKTÜRKSS IPTV PLAYER"
+        CFBundleDisplayName: "GÖKTÜRKSS STREAM"
         CFBundleShortVersionString: "$(MARKETING_VERSION)"
         CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
         UILaunchScreen:
@@ -58,8 +58,8 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.hkhaanns.ios
         PRODUCT_NAME: HKHAANNS
-        MARKETING_VERSION: "2.15.0"
-        CURRENT_PROJECT_VERSION: "25"
+        MARKETING_VERSION: "2.16.0"
+        CURRENT_PROJECT_VERSION: "26"
         TARGETED_DEVICE_FAMILY: "1,2"
         SWIFT_VERSION: "5.0"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon

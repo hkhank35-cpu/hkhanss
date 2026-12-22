@@ -38,6 +38,10 @@ final class PlayerModel: NSObject, ObservableObject {
     private var current: Channel?
     private var saveTick = 0
     private var retries = 0
+    // 2.16 hız raporu: ilk görüntüye kadar geçen süre.
+    private var speedStart = Date()
+    private var speedKind: SpeedKind?
+    private var pictureShown = false
     private var playingTicks = 0
     private var waitingSince: Date?
     private var lastPos: Double = -1
@@ -90,7 +94,16 @@ final class PlayerModel: NSObject, ObservableObject {
     }
 
     func play(_ c: Channel, resumeAt: Double? = nil, isRetry: Bool = false) {
-        if !isRetry { save(); retries = 0 }
+        if !isRetry {
+            save(); retries = 0
+            speedStart = Date()
+            switch c.kind {
+            case .radio: speedKind = nil
+            case .movie: speedKind = .movie
+            case .series: speedKind = .episode
+            case .live: speedKind = pictureShown ? .zap : .live
+            }
+        }
         current = c
         error = nil
         buffering = true
@@ -213,6 +226,7 @@ final class PlayerModel: NSObject, ObservableObject {
         let item = player.currentItem
         let status = player.timeControlStatus
         playing = status == .playing
+        if playing, let k = speedKind { SpeedLog.mark(k, Date().timeIntervalSince(speedStart)); speedKind = nil; pictureShown = true }
         buffering = status == .waitingToPlayAtSpecifiedRate && error == nil
         let t = player.currentTime().seconds
         position = t.isFinite ? t : 0

@@ -32,7 +32,8 @@ struct HomeView: View {
                     let featured = featuredPool(popMovies, popSeries)
                     let hidden = HomeSections.hidden(homeHidden)
                     if !hidden.contains("clock") && HomeSections.order(homeOrder).first == "clock" { HeaderClock() }
-                    if featured.isEmpty { hero } else { FeaturedCarousel(items: featured) }
+                    let resume = store.continueWatching.first
+                    if featured.isEmpty && resume == nil { hero } else { FeaturedCarousel(items: featured, resume: resume) }
                     // 2.9: bölümler kullanıcının seçtiği sırayla (Ayarlar › Ana sayfa bölümleri).
                     ForEach(HomeSections.order(homeOrder).filter { !hidden.contains($0) }, id: \.self) { id in
                         section(id, popMovies: popMovies, popSeries: popSeries, first: HomeSections.order(homeOrder).first == id)
@@ -67,6 +68,11 @@ struct HomeView: View {
             await newEps.refresh(store)
         }
         .task(id: Recommend.signature(store)) { await recs.refresh(store) }
+        .task(id: store.channels.count) {
+            guard !SpeedLog.homeMarked, !store.channels.isEmpty else { return }
+            SpeedLog.homeMarked = true
+            SpeedLog.mark(.home, Date().timeIntervalSince(SpeedLog.launch))
+        }
     }
 
     @ViewBuilder

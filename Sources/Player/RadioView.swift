@@ -142,13 +142,9 @@ struct RadioView: View {
 
     var body: some View {
         ZStack {
-            hk.bg.ignoresSafeArea()
-            // Blurred cover as the backdrop
-            if let url = radio.cover ?? URL(string: radio.current?.logo ?? "") {
-                AsyncImage(url: url) { img in img.resizable().scaledToFill() } placeholder: { Color.clear }
-                    .blur(radius: 60).opacity(0.45).ignoresSafeArea()
-            }
-            LinearGradient(colors: [.clear, hk.bg], startPoint: .top, endPoint: .bottom).ignoresSafeArea()
+            // 2.16 Aurora Premium: gece göğü, kuzey ışıkları, dönen spektrum.
+            AuroraView(playing: radio.playing, ring: 118)
+            LinearGradient(colors: [.clear, .clear, Color.black.opacity(0.55)], startPoint: .top, endPoint: .bottom).ignoresSafeArea()
 
             if let c = radio.current {
                 VStack(spacing: 22) {
@@ -163,16 +159,19 @@ struct RadioView: View {
 
                     Spacer(minLength: 0)
                     ZStack {
-                        RoundedRectangle(cornerRadius: 28).fill(hk.card)
+                        Circle().fill(RadialGradient(colors: [Color(hex: 0x1B1F2E), Color(hex: 0x0B0D16)], center: .center, startRadius: 0, endRadius: 110))
                         if let cover = radio.cover {
                             AsyncImage(url: cover) { $0.resizable().scaledToFill() } placeholder: { ProgressView() }
                         } else {
-                            RemoteImage(url: c.logo, fit: .fit, placeholder: "radio").padding(36)
+                            RemoteImage(url: c.logo, fit: .fit, placeholder: "radio").padding(34)
                         }
                     }
-                    .frame(maxWidth: 320, maxHeight: 320).aspectRatio(1, contentMode: .fit)
-                    .clipShape(RoundedRectangle(cornerRadius: 28))
-                    .shadow(color: hk.accent.opacity(0.35), radius: 30)
+                    .frame(width: 210, height: 210)
+                    .clipShape(Circle())
+                    .overlay(Circle().stroke(Color(hex: 0xE9C063), lineWidth: 4))
+                    .shadow(color: Color(red: 0.47, green: 0.55, blue: 1).opacity(0.5), radius: 34)
+                    .frame(maxWidth: .infinity)
+                    .frame(height: 300)
 
                     VStack(spacing: 8) {
                         Text(radio.song.isEmpty ? c.name : radio.song)

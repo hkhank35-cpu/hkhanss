@@ -232,7 +232,7 @@ enum IntroScene {
         let sy = titleY + fs * 0.95
         let lp = phase(t, 2.55, 0.8)
         if lp > 0 {
-            let sub = Text("IPTV PLAYER").font(.custom("Orbitron-Bold", size: small)).kerning(small * 0.18)
+            let sub = Text("STREAM").font(.custom("Orbitron-Bold", size: small)).kerning(small * 0.5)
             let resolved = ctx.resolve(sub.foregroundColor(.white))
             let sw = resolved.measure(in: CGSize(width: 10_000, height: 1_000)).width
             let gap = sw * 0.5 + fs * 0.12, len = fs * 1.6 * lp
