@@ -1,7 +1,7 @@
 {
-    "versionCode":  59,
-    "versionName":  "9.9.0",
-    "apk":  "HKHAANNS-v9.9.0.apk",
-    "sha256":  "1652051de892cb8c566d1276837b94d226a3f654d1474be5d5c19f474b792f91",
-    "notes":  "GÖKTÜRKSS STREAM: yeni isim ve Apple TV tarzı ana ekran. Kişisel vitrin: kaldığın film/bölüm vitrinin ilk karesinde. Yeni film sayfası (oyuncu avatarları, sürümler) ve yeni dizi sayfası (sezon seçici, geniş bölüm kartları, SIRADAKİ). Aurora Premium radyo görseli. Daha hızlı açılış ve İzle\u0027den önce bağlantı ısıtma. Hız raporu (⋯ menüsü ve Ayarlar)."
+    "versionCode":  60,
+    "versionName":  "9.10.0",
+    "apk":  "HKHAANNS-v9.10.0.apk",
+    "sha256":  "858d3baa7dfe406ab1f1b8c29ac8db4ee79297c4d2c94fa1417a1497bcaf223e",
+    "notes":  "Canlı yayında \u0027canlıdan geride\u0027 yazısı ve canlıya dönüş bildirimleri kaldırıldı. Yayın geride kalırsa kendiliğinden, sessizce canlıya döner. Elle geri sardığınızda veya 30 saniyeden uzun duraklattığınızda kaldığınız yerden devam eder."
 }
