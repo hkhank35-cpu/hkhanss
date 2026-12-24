@@ -58,7 +58,12 @@ final class PlayerModel: NSObject, ObservableObject {
 
     var behind: Double { liveEnd > 0 ? max(0, liveEnd - position) : 0 }
     var canRewind: Bool { liveEnd - liveStart > 15 }
-    var atLive: Bool { !paused && behind < 8 }
+    var atLive: Bool { !paused && !shifted }
+    /// 2.16.1: the user rewound (or paused for more than 30 s): stay there. Any other delay returns to live silently.
+    @Published var shifted = false
+    /// The channel's own distance from the end of its window (HLS never plays at the very end); 0 = not measured yet.
+    private var liveLag: Double = 0
+    private var pausedAt = Date.distantPast
 
     override init() {
         super.init()
@@ -112,6 +117,9 @@ final class PlayerModel: NSObject, ObservableObject {
         liveStart = 0
         liveEnd = 0
         paused = false
+        shifted = false
+        liveLag = 0
+        pausedAt = .distantPast
         waitingSince = nil
         frozenSince = nil
         lastPos = -1
@@ -246,6 +254,20 @@ final class PlayerModel: NSObject, ObservableObject {
             onSleep?()
         }
         watchdog(status)
+        keepLive()
+    }
+
+    /// 2.16.1: a live channel that fell behind (stall, slow connection) goes back to live by itself, without a message.
+    private func keepLive() {
+        guard current?.kind == .live, playing, !paused, !shifted, liveEnd > 0, playingTicks > 6 else { return }
+        if liveLag == 0 || behind < liveLag { liveLag = max(1, behind) }
+        if behind > liveLag + 15, Date().timeIntervalSince(lastSeek) > 30 { toLiveEdge() }
+    }
+
+    private func toLiveEdge() {
+        lastSeek = Date()
+        guard liveEnd > 0 else { return }
+        player.seek(to: CMTime(seconds: max(liveStart, liveEnd - liveLag), preferredTimescale: 600))
     }
 
     /// Takılma bekçisi: a stream that stops sending data (or freezes) without an error is reopened.
@@ -283,10 +305,14 @@ final class PlayerModel: NSObject, ObservableObject {
     func toggle() {
         if paused {
             paused = false
+            if current?.kind == .live, !shifted {
+                if Date().timeIntervalSince(pausedAt) > 30 { shifted = canRewind } else if behind > liveLag + 4 { toLiveEdge() }
+            }
             player.play()
             if current?.isVod == true, speed != 1 { player.rate = speed }
         } else {
             paused = true
+            pausedAt = Date()
             player.pause()
         }
     }
@@ -309,16 +335,20 @@ final class PlayerModel: NSObject, ObservableObject {
     /// Canlı yayında geri / ileri sar (yayının kayıt penceresi içinde).
     func liveSeek(_ by: Double) {
         guard liveEnd - liveStart > 3 else { notice = "Bu yayında geri sarılacak kayıt yok"; return }
-        seek(min(liveEnd, max(liveStart + 1, position + by)))
+        liveScrub(min(liveEnd, max(liveStart + 1, position + by)))
         if paused { toggle() }
     }
 
+    func liveScrub(_ to: Double) {
+        shifted = liveEnd - to > liveLag + 4
+        if shifted { seek(to) } else { toLiveEdge() }
+    }
+
     func goLive() {
-        lastSeek = Date()
-        if liveEnd > 0 { player.seek(to: CMTime(seconds: liveEnd, preferredTimescale: 600)) }
+        shifted = false
+        toLiveEdge()
         paused = false
         player.play()
-        notice = "Canlı yayına dönüldü"
     }
 
     func setSpeed(_ s: Float) {
@@ -612,7 +642,7 @@ struct PlayerView: View {
                 Slider(value: Binding(get: { scrubbing ?? model.position }, set: { scrubbing = $0 }),
                        in: model.liveStart...max(model.liveEnd, model.liveStart + 1),
                        onEditingChanged: { editing in
-                    if !editing, let s = scrubbing { model.seek(s); scrubbing = nil }
+                    if !editing, let s = scrubbing { model.liveScrub(s); scrubbing = nil }
                     scheduleHide()
                 })
                 .tint(.red)
@@ -623,13 +653,13 @@ struct PlayerView: View {
                         pill("gobackward.30", "30 sn") { model.liveSeek(-30) }
                     }
                     pill(model.paused ? "play.fill" : "pause.fill", model.paused ? "Devam" : "Duraklat") { model.toggle() }
-                    if model.canRewind && !model.atLive && model.behind > 8 {
+                    if model.canRewind && model.shifted {
                         pill("goforward.30", "30 sn") { model.liveSeek(30) }
                     }
                     if model.atLive {
                         pill("circle.fill", "CANLI", tint: .red) { model.goLive() }
                     } else {
-                        pill("forward.end.fill", "Canlıya dön −\(fmt(model.behind))", tint: hk.accent) { model.goLive() }
+                        pill("forward.end.fill", "Canlıya dön", tint: hk.accent) { model.goLive() }
                     }
                     if let job = rec.job(for: ch.url) {
                         pill("stop.fill", "Kaydı durdur \(fmt(Date().timeIntervalSince(job.startedAt)))", tint: .white, fill: .red) {
