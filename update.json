@@ -1,7 +1,7 @@
 {
-    "versionCode":  60,
-    "versionName":  "9.10.0",
-    "apk":  "HKHAANNS-v9.10.0.apk",
-    "sha256":  "858d3baa7dfe406ab1f1b8c29ac8db4ee79297c4d2c94fa1417a1497bcaf223e",
-    "notes":  "Canlı yayında \u0027canlıdan geride\u0027 yazısı ve canlıya dönüş bildirimleri kaldırıldı. Yayın geride kalırsa kendiliğinden, sessizce canlıya döner. Elle geri sardığınızda veya 30 saniyeden uzun duraklattığınızda kaldığınız yerden devam eder."
+    "versionCode":  62,
+    "versionName":  "9.12.0",
+    "apk":  "HKHAANNS-v9.12.0.apk",
+    "sha256":  "774fd81d5e3bf5078312000602445bdd52d70552577efb09ba9324dfb39c2fec",
+    "notes":  "231 koleksiyon ve logolari. Gunun populerleri gercek gundemden. Film ve dizilerde gercek kalite: 4K, 1080p, 720p, 480p. Logosu olmayan kanallara isimden logo. Daha hizli acilis ve akici kaydirma. 9.11.0 kalite motoru kaldirildi."
 }
