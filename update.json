@@ -1,7 +1,7 @@
 {
-    "versionCode":  62,
-    "versionName":  "9.12.0",
-    "apk":  "HKHAANNS-v9.12.0.apk",
-    "sha256":  "774fd81d5e3bf5078312000602445bdd52d70552577efb09ba9324dfb39c2fec",
-    "notes":  "231 koleksiyon ve logolari. Gunun populerleri gercek gundemden. Film ve dizilerde gercek kalite: 4K, 1080p, 720p, 480p. Logosu olmayan kanallara isimden logo. Daha hizli acilis ve akici kaydirma. 9.11.0 kalite motoru kaldirildi."
+    "versionCode":  63,
+    "versionName":  "9.13.0",
+    "apk":  "HKHAANNS-v9.13.0.apk",
+    "sha256":  "13fea10063547474bee5620571acaed6c7ff655c4a5e9c2f0227c57b60cc5126",
+    "notes":  "Popüler filmler ve diziler artık TMDB\u0027den geliyor: Bugün İlk 10, Popüler satırları, tepedeki büyük vitrin ve Sinema Modu her gün TMDB\u0027nin güncel listesiyle yenilenir. Bunun için Ayarlar\u0027da TMDB anahtarı kayıtlı olmalı; anahtar yoksa önceki kaynaklar kullanılır."
 }
