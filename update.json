@@ -1,7 +1,7 @@
 {
-    "versionCode":  63,
-    "versionName":  "9.13.0",
-    "apk":  "HKHAANNS-v9.13.0.apk",
-    "sha256":  "13fea10063547474bee5620571acaed6c7ff655c4a5e9c2f0227c57b60cc5126",
-    "notes":  "Popüler filmler ve diziler artık TMDB\u0027den geliyor: Bugün İlk 10, Popüler satırları, tepedeki büyük vitrin ve Sinema Modu her gün TMDB\u0027nin güncel listesiyle yenilenir. Bunun için Ayarlar\u0027da TMDB anahtarı kayıtlı olmalı; anahtar yoksa önceki kaynaklar kullanılır."
+    "versionCode":  64,
+    "versionName":  "9.14.0",
+    "apk":  "HKHAANNS-v9.14.0.apk",
+    "sha256":  "35367fef923c902be3ddb24b74080c43b11eab56eb4fd0dee0e9ed29e5d8278c",
+    "notes":  "Birlikte izle: oda koduyla uzaktaki biriyle ayni anda izle (telefon, TV ve bilgisayar birlikte). Cumleyle arama. Nerede kalmistik ozeti. Yillik izleme ozeti. Sararken sahne onizlemesi. Diyalog guclendirme. Hala izliyor musun. Begendim / Bana gore degil. Kulaklik tuslari."
 }
