@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-31T16:06:10Z",
+  "updated": "2026-12-31T16:07:43Z",
   "announcements": [
     {
       "id": "amybra6jd",
@@ -10,7 +10,7 @@
       "platforms": [
         "android"
       ],
-      "until": "2026-12-31T06:05"
+      "until": "2027-01-01T06:05"
     }
   ],
   "minVersion": {
