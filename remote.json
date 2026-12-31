@@ -1,12 +1,16 @@
 {
   "version": 1,
-  "updated": "2026-12-17T19:10:47Z",
+  "updated": "2026-12-31T16:06:10Z",
   "announcements": [
     {
-      "id": "amxrxpp97",
-      "title": "İYİ GECELER KURT AİLESİ",
-      "text": "GÖKTÜRKSS IPTV PLAYER  HAYIRLI CUMALAR DİLER.",
-      "level": "info"
+      "id": "amybra6jd",
+      "title": "MUTLU YILLAR",
+      "text": "YENİ YILINIZI KUTLAR  SAĞLIK HUZUR BEREKET GETİRMESİNİ  ALLAH'TAN  NİYAZ EDERİZ.",
+      "level": "info",
+      "platforms": [
+        "android"
+      ],
+      "until": "2026-12-31T06:05"
     }
   ],
   "minVersion": {
